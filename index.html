@@ -33,6 +33,8 @@
       font-size: 0.85rem;
     }
     details { margin-top: 1.5rem; }
+    details.tema { margin-top: 0; }
+    details.tema > summary { font-size: 1.5rem; }
     summary { cursor: pointer; font-weight: 600; }
     .nota { opacity: 0.75; font-size: 0.9rem; }
   </style>
@@ -41,7 +43,8 @@
   <h1>Donis Sousa</h1>
 
   <section>
-    <h2>Tema para o Windows Terminal</h2>
+    <details class="tema">
+      <summary>Tema para o Windows Terminal</summary>
     <p>Visual limpo e confortável: fonte maior, mais espaço entre as linhas, margem interna maior, cursor em barra e esquema de cores One Half Dark.</p>
     <p><a class="botao" href="instalar-tema.bat" download>Baixar instalar-tema.bat</a></p>
 
@@ -72,6 +75,7 @@
   "intenseTextStyle": "bold"
 }</pre>
       <p class="nota">Salve o arquivo. Se preferir outra fonte que já vem no Windows, use <code>Cascadia Code</code> ou <code>Consolas</code>. Evite fontes proporcionais, como a Segoe UI: as colunas ficam desalinhadas.</p>
+    </details>
     </details>
   </section>
 </body>
