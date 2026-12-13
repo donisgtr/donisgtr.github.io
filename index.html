@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Donis</title>
+  <title>Donis Sousa</title>
   <style>
     :root { color-scheme: light dark; }
     body {
@@ -11,23 +11,67 @@
       margin: 0 auto;
       padding: 3rem 1.25rem;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.5;
+      line-height: 1.6;
       overflow-wrap: anywhere;
     }
-    h1 { font-size: clamp(3rem, 15vw, 6rem); letter-spacing: -0.03em; margin: 0 0 1rem; text-align: center; }
-    ul { list-style: none; padding: 0; }
-    li { padding: 0.9rem 0; border-top: 1px solid #8884; }
-    p { margin: 0.2rem 0 0; opacity: 0.75; }
+    h1 { font-size: clamp(2.6rem, 12vw, 5rem); letter-spacing: -0.03em; margin: 0 0 2rem; text-align: center; }
+    section { border-top: 1px solid #8884; padding-top: 1.5rem; }
+    .botao {
+      display: inline-block;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0.5rem;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    pre {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      background: #8882;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+    details { margin-top: 1.5rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    .nota { opacity: 0.75; font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <h1>Donis</h1>
-  <main>
-    <h2>Projetos</h2>
-    <ul>
-      <li><a href="https://github.com/donisgtr/terminal-theme">terminal-theme</a><p>Tema limpo e confort&#225;vel para o Windows Terminal</p></li>
-      <li><a href="https://github.com/donisgtr/site-ETW-idioma">site-ETW-idioma</a></li>
-    </ul>
-  </main>
+  <h1>Donis Sousa</h1>
+
+  <section>
+    <h2>Tema para o Windows Terminal</h2>
+    <p>Visual limpo e confortável: fonte maior, mais espaço entre as linhas, margem interna maior, cursor em barra e esquema de cores One Half Dark.</p>
+
+    <h3>Instalar em 1 clique</h3>
+    <ol>
+      <li>Baixe o instalador: <a class="botao" href="instalar-tema.bat" download>Baixar instalar-tema.bat</a></li>
+      <li>Abra o arquivo baixado (dois cliques).</li>
+      <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
+      <li>Pronto! O tema aparece na hora no Windows Terminal.</li>
+    </ol>
+    <p class="nota">O instalador faz backup das suas configurações antes de mudar qualquer coisa e escolhe sozinho uma fonte disponível no seu PC. Para desfazer, renomeie o arquivo de backup para <code>settings.json</code>.</p>
+
+    <details>
+      <summary>Aplicar manualmente</summary>
+      <ol>
+        <li>No Windows Terminal, pressione <code>Ctrl + ,</code> e clique em <b>Abrir arquivo JSON</b> (canto inferior esquerdo).</li>
+        <li>Em <code>"profiles"</code>, substitua o conteúdo de <code>"defaults"</code> por este:</li>
+      </ol>
+      <pre>{
+  "font": {
+    "face": "Cascadia Mono",
+    "size": 14,
+    "cellHeight": "1.3"
+  },
+  "colorScheme": "One Half Dark",
+  "padding": "20, 16",
+  "cursorShape": "bar",
+  "intenseTextStyle": "bold"
+}</pre>
+      <p class="nota">Salve o arquivo. Se preferir outra fonte que já vem no Windows, use <code>Cascadia Code</code> ou <code>Consolas</code>. Evite fontes proporcionais, como a Segoe UI: as colunas ficam desalinhadas.</p>
+    </details>
+  </section>
 </body>
 </html>
