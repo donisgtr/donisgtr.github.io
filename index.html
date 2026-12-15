@@ -133,6 +133,9 @@
     }
 
     .nota { color: var(--suave); font-size: 0.92rem; }
+    main > details + details { margin-top: 1rem; }
+    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+    .acoes a:not(.botao) { color: var(--destaque); }
   </style>
 </head>
 <body>
@@ -177,6 +180,17 @@
         </details>
       </div>
     </details>
-  </main>
+
+    <details class="tema">
+      <summary>Leonida 100% Tracker — Guia GTA 6</summary>
+      <div class="conteudo">
+        <p>Checklist interativa com os 5 passos estratégicos para alcançar os 100% no GTA 6: barra de progresso em tempo real, contadores numéricos, busca, filtros rápidos (incluindo pendentes), backup em JSON e salvamento automático no navegador.</p>
+        <p class="acoes">
+          <a class="botao" href="https://donisgtr.github.io/gta6-100/">Abrir Leonida 100% Tracker</a>
+          <a href="https://github.com/donisgtr/gta6-100">Ver código no GitHub</a>
+        </p>
+        <p class="nota">O progresso fica salvo localmente no seu navegador (<code>localStorage</code>), funcionando tanto no PC quanto no celular.</p>
+      </div>
+    </details>  </main>
 </body>
 </html>
