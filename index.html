@@ -5,65 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donis Sousa</title>
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      color-scheme: light dark;
+      --fundo: #f7f7f8;
+      --cartao: #ffffff;
+      --texto: #1c1c21;
+      --suave: #62626b;
+      --borda: #e2e2e7;
+      --destaque: #2563eb;
+      --destaque-hover: #1d4ed8;
+      --codigo: #f0f0f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fundo: #0f1013;
+        --cartao: #17181c;
+        --texto: #ececf0;
+        --suave: #9a9aa5;
+        --borda: #2a2b31;
+        --destaque: #5b8def;
+        --destaque-hover: #7aa2f5;
+        --codigo: #1f2025;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
       overflow-wrap: anywhere;
     }
-    h1 { font-size: clamp(2.6rem, 12vw, 5rem); letter-spacing: -0.03em; margin: 0 0 2rem; text-align: center; }
-    section { border-top: 1px solid #8884; padding-top: 1.5rem; }
+
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 5rem;
+    }
+
+    h1 {
+      margin: 0 0 3rem;
+      text-align: center;
+      font-size: clamp(2.4rem, 10vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
+    p { margin: 0.75rem 0; }
+    ol { padding-left: 1.3rem; }
+    li { margin: 0.4rem 0; }
+
+    details {
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 0.9rem;
+      overflow: hidden;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      flex: none;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 2px solid var(--suave);
+      border-bottom: 2px solid var(--suave);
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+    details[open] > summary::after { transform: rotate(-135deg); }
+    summary:hover { background: var(--codigo); }
+    summary:focus-visible, .botao:focus-visible {
+      outline: 2px solid var(--destaque);
+      outline-offset: -2px;
+    }
+
+    details.tema > summary { font-size: 1.2rem; }
+
+    .conteudo { padding: 0 1.4rem 1.4rem; }
+    .conteudo > :first-child { margin-top: 0; }
+
     .botao {
       display: inline-block;
-      padding: 0.7rem 1.2rem;
-      border-radius: 0.5rem;
-      background: #2563eb;
+      padding: 0.7rem 1.3rem;
+      border-radius: 0.55rem;
+      background: var(--destaque);
       color: #fff;
       font-weight: 600;
       text-decoration: none;
+      transition: background 0.15s ease;
     }
+    .botao:hover { background: var(--destaque-hover); }
+
+    details details { margin-top: 1.5rem; background: var(--fundo); }
+    details details summary { font-size: 1rem; padding: 0.9rem 1.1rem; }
+    details details .conteudo { padding: 0 1.1rem 1.1rem; }
+
+    code, pre {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.88em;
+    }
+    code { padding: 0.1em 0.35em; border-radius: 0.3rem; background: var(--codigo); }
     pre {
+      margin: 0.75rem 0;
       padding: 1rem;
-      border-radius: 0.5rem;
-      background: #8882;
+      border-radius: 0.6rem;
+      background: var(--codigo);
       overflow-x: auto;
-      font-size: 0.85rem;
+      line-height: 1.5;
     }
-    details { margin-top: 1.5rem; }
-    details.tema { margin-top: 0; }
-    details.tema > summary { font-size: 1.5rem; }
-    summary { cursor: pointer; font-weight: 600; }
-    .nota { opacity: 0.75; font-size: 0.9rem; }
+
+    .nota { color: var(--suave); font-size: 0.92rem; }
   </style>
 </head>
 <body>
-  <h1>Donis Sousa</h1>
+  <main>
+    <h1>Donis Sousa</h1>
 
-  <section>
     <details class="tema">
       <summary>Tema para o Windows Terminal</summary>
-    <p>Visual limpo e confortável: fonte maior, mais espaço entre as linhas, margem interna maior, cursor em barra e esquema de cores One Half Dark.</p>
-    <p><a class="botao" href="instalar-tema.bat" download>Baixar instalar-tema.bat</a></p>
+      <div class="conteudo">
+        <p>Visual limpo e confortável: fonte maior, mais espaço entre as linhas, margem interna maior, cursor em barra e esquema de cores One Half Dark.</p>
+        <p><a class="botao" href="instalar-tema.bat" download>Baixar instalar-tema.bat</a></p>
 
-    <h3>Instalar em 1 clique</h3>
-    <ol>
-      <li>Baixe o instalador pelo botão acima.</li>
-      <li>Abra o arquivo baixado (dois cliques).</li>
-      <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
-      <li>Pronto! O tema aparece na hora no Windows Terminal.</li>
-    </ol>
-    <p class="nota">O instalador faz backup das suas configurações antes de mudar qualquer coisa e escolhe sozinho uma fonte disponível no seu PC. Para desfazer, renomeie o arquivo de backup para <code>settings.json</code>.</p>
+        <h3>Instalar em 1 clique</h3>
+        <ol>
+          <li>Baixe o instalador pelo botão acima.</li>
+          <li>Abra o arquivo baixado (dois cliques).</li>
+          <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
+          <li>Pronto! O tema aparece na hora no Windows Terminal.</li>
+        </ol>
+        <p class="nota">O instalador faz backup das suas configurações antes de mudar qualquer coisa e escolhe sozinho uma fonte disponível no seu PC. Para desfazer, renomeie o arquivo de backup para <code>settings.json</code>.</p>
 
-    <details>
-      <summary>Aplicar manualmente</summary>
-      <ol>
-        <li>No Windows Terminal, pressione <code>Ctrl + ,</code> e clique em <b>Abrir arquivo JSON</b> (canto inferior esquerdo).</li>
-        <li>Em <code>"profiles"</code>, substitua o conteúdo de <code>"defaults"</code> por este:</li>
-      </ol>
-      <pre>{
+        <details>
+          <summary>Aplicar manualmente</summary>
+          <div class="conteudo">
+            <ol>
+              <li>No Windows Terminal, pressione <code>Ctrl + ,</code> e clique em <b>Abrir arquivo JSON</b> (canto inferior esquerdo).</li>
+              <li>Em <code>"profiles"</code>, substitua o conteúdo de <code>"defaults"</code> por este:</li>
+            </ol>
+            <pre>{
   "font": {
     "face": "Cascadia Mono",
     "size": 14,
@@ -74,9 +172,11 @@
   "cursorShape": "bar",
   "intenseTextStyle": "bold"
 }</pre>
-      <p class="nota">Salve o arquivo. Se preferir outra fonte que já vem no Windows, use <code>Cascadia Code</code> ou <code>Consolas</code>. Evite fontes proporcionais, como a Segoe UI: as colunas ficam desalinhadas.</p>
+            <p class="nota">Salve o arquivo. Se preferir outra fonte que já vem no Windows, use <code>Cascadia Code</code> ou <code>Consolas</code>. Evite fontes proporcionais, como a Segoe UI: as colunas ficam desalinhadas.</p>
+          </div>
+        </details>
+      </div>
     </details>
-    </details>
-  </section>
+  </main>
 </body>
 </html>
