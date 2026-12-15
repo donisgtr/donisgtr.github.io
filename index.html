@@ -136,7 +136,12 @@
     main > details + details { margin-top: 1rem; }
     .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
     .acoes a:not(.botao) { color: var(--destaque); }
-  </style>
+    .futuros { margin-top: 2.5rem; }
+    .futuros h2 { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+    .futuros ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+    .futuros li { margin: 0; padding: 1.1rem 1.2rem; border: 1px dashed var(--borda); border-radius: 0.9rem; }
+    .futuros strong { display: block; }
+    .futuros span { font-size: 0.85rem; color: var(--suave); }  </style>
 </head>
 <body>
   <main>
@@ -191,6 +196,15 @@
         </p>
         <p class="nota">O progresso fica salvo localmente no seu navegador (<code>localStorage</code>), funcionando tanto no PC quanto no celular.</p>
       </div>
-    </details>  </main>
+    </details>
+
+    <section class="futuros">
+      <h2>Em breve</h2>
+      <ul>
+        <li><strong>Inglês</strong><span>Em breve</span></li>
+        <li><strong>Academia</strong><span>Em breve</span></li>
+        <li><strong>Contas</strong><span>Em breve</span></li>
+      </ul>
+    </section>  </main>
 </body>
 </html>
