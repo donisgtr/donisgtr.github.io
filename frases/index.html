@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas frases em inglês</title>
+<meta name="claude:search" content="Flashcards com repetição espaçada, parecido com o Anki, para guardar e revisar frases em inglês com tradução e dicas. Você adiciona frases, revisa os cartões do dia e marca Errei, Difícil, Bom ou Fácil. Visual limpo, em português.">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e6e1d8;--accent:#2f6f5e;--accent-ink:#fff;--soft:#e8f1ee;--bad:#b4442f;--warn:#b7791f;--good:#2f6f5e;--easy:#2b5fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#15181a;--card:#1e2225;--ink:#eceae5;--mute:#9aa1a9;--line:#2c3236;--accent:#5fb59b;--accent-ink:#0f1a16;--soft:#1f2c28;--bad:#e07a63;--warn:#e0b25a;--good:#5fb59b;--easy:#7aa7e6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;margin:0}
+.chip{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--card)}
+nav{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.counts{display:flex;gap:10px;margin-bottom:14px}
+.count{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.count b{display:block;font-size:22px}
+.count span{font-size:12px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.front{font-size:24px;font-weight:600;line-height:1.35}
+.label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ans{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.ans .en{font-size:22px;font-weight:600;color:var(--accent)}
+.tip{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px;text-align:left}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>*{flex:1}
+button.btn,.row button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.g{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+button.g small{font-weight:400;color:var(--mute);font-size:12px}
+.g0{border-color:var(--bad)!important;color:var(--bad)}.g1{border-color:var(--warn)!important;color:var(--warn)}.g2{border-color:var(--good)!important;color:var(--good)}.g3{border-color:var(--easy)!important;color:var(--easy)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon{flex:0 0 auto!important;padding:6px 10px!important;margin:0 auto}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:16px;margin:0 0 4px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.item .en{font-weight:600}.item .pt{color:var(--mute);font-size:14px}
+.item .meta{font-size:12px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item .acts{display:flex;gap:6px}
+.item .acts button{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:2px 4px}
+.item .acts button.del{color:var(--bad)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--mute);padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 Minhas frases em inglês</h1>
+    <a href="../" class="chip" style="text-decoration:none">← Voltar ao site</a>
+    <span class="chip" id="sync">Salvo só neste navegador</span>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SEED=[{"en": "I was just talking with Narcis.", "pt": "Eu estava conversando com o Narcis agora há pouco.", "tip": ""}, {"en": "We're on the right track.", "pt": "Estamos no caminho certo.", "tip": ""}, {"en": "I'm fine so far, thanks. How are you?", "pt": "Até agora estou bem, obrigado. E você, como está?", "tip": ""}, {"en": "I want to travel somewhere with lots to see.", "pt": "Quero viajar para um lugar com muita coisa para ver.", "tip": ""}, {"en": "But Argentina is beautiful.", "pt": "Mas a Argentina é linda.", "tip": "país sem 'the' — NÃO 'the Argentina'. Exceções: the USA, the UK, the Netherlands, the Philippines"}, {"en": "I want to buy cheaper iPhones.", "pt": "Quero comprar iPhones mais baratos.", "tip": "depois de 'to' o verbo fica na forma base — 'to buy', NUNCA 'to bought'. Adjetivo vem ANTES do substantivo: 'cheaper iPhones', não 'iPhones cheaper'"}, {"en": "Just to make sure, is the meeting at 3 pm?", "pt": "Só para confirmar, a reunião é às 15h?", "tip": "'just to make sure' — NÃO 'just to sure'. 'Sure' é adjetivo, precisa do verbo 'make'"}, {"en": "I'm meeting Wolfgang tomorrow.", "pt": "Vou encontrar o Wolfgang amanhã.", "tip": "nome de pessoa sem 'the' — NÃO 'the Wolfgang'. Em português dizemos 'o Wolfgang', em inglês não"}, {"en": "Can you comment on my idea?", "pt": "Você pode comentar sobre a minha ideia?", "tip": "'comment ON' algo — NÃO 'comment up'. Sem objeto, só 'comment': 'He didn't comment.'"}, {"en": "I don't work there anymore.", "pt": "Eu não trabalho mais lá.", "tip": "'no more' não serve para isso. Use 'anymore' ou 'not anymore' no fim da frase, ou 'no longer'"}, {"en": "This one wouldn't be automatic.", "pt": "Essa não seria automática.", "tip": "'wouldn't be' = 'não seria'. Não confunda com 'want to be' = 'quero ser'"}, {"en": "It's easier than I thought.", "pt": "É mais fácil do que eu pensava.", "tip": "'more easy' está errado. Conte as sílabas pelos sons de vogal. 1 som (big, small) ou 2 sons terminados em -y (easy, happy) → -er/-ier: bigger, easier. 3 ou mais sons (beau-ti-ful, ex-pen-sive) → 'more': more beautiful, more expensive"}, {"en": "I need to test it.", "pt": "Eu preciso testar isso.", "tip": "o verbo 'test' pede um objeto. Sem ele a frase fica incompleta, por isso falta o 'it'"}, {"en": "It remains the same.", "pt": "Continua o mesmo.", "tip": "'remain' = 'continuar' / 'permanecer'. Também dá para dizer: 'It's still the same.'"}];
+const LS='anki-frases-v1', LSS='anki-frases-cfg';
+const MIN=60e3, DAY=864e5;
+let cards=[], col=null, synced=false, tab='estudar', showAns=false, editing=null, confirmDel=null, query='';
+let cfg={dir:'pt-en'};
+try{cfg=Object.assign(cfg,JSON.parse(localStorage.getItem(LSS)||'{}'));}catch(e){}
+try{cards=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){cards=[];}
+
+const $=s=>document.querySelector(s);
+function el(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e;}
+function toast(t){const n=$('#toast');n.textContent=t;n.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove('on'),1800);}
+function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function writeLocal(){try{localStorage.setItem(LS,JSON.stringify(cards));}catch(e){}}
+function saveCfg(){try{localStorage.setItem(LSS,JSON.stringify(cfg));}catch(e){}}
+function persist(c){writeLocal();if(col){try{const p=col.doc(c.id).set(c);if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
+function remove(id){cards=cards.filter(c=>c.id!==id);writeLocal();if(col){try{const p=col.doc(id).delete();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
+function newCard(en,pt,tip){const now=Date.now();return{id:uid(),en:en.trim(),pt:(pt||'').trim(),tip:(tip||'').trim(),created:now,due:now,interval:0,ease:2.5,reps:0,lapses:0,last:0};}
+function addCard(en,pt,tip){if(!en||!en.trim())return false;if(cards.some(c=>c.en.toLowerCase()===en.trim().toLowerCase()))return false;const c=newCard(en,pt,tip);cards.push(c);persist(c);return true;}
+
+function sched(c,g,now){
+  let {interval,ease,reps,lapses}=c,due;
+  if(g===0){lapses++;reps=0;interval=0;ease=Math.max(1.3,ease-.2);due=now+MIN;}
+  else if(g===1&&reps===0){due=now+10*MIN;ease=Math.max(1.3,ease-.15);}
+  else{
+    if(g===1){interval=Math.max(1,Math.round(interval*1.2));ease=Math.max(1.3,ease-.15);}
+    else if(g===2){interval=reps===0?1:reps===1?3:Math.max(1,Math.round(interval*ease));}
+    else{interval=reps===0?4:Math.max(1,Math.round(interval*ease*1.3));ease+=.15;}
+    reps++;due=now+interval*DAY;
+  }
+  return Object.assign({},c,{interval,ease,reps,lapses,due,last:now});
+}
+function fmt(ms){const m=Math.round(ms/MIN);if(m<60)return Math.max(1,m)+' min';const h=Math.round(ms/36e5);if(h<24)return h+' h';const d=Math.round(ms/DAY);if(d<30)return d+' d';const mo=Math.round(d/30);return mo<12?mo+' mês':(Math.round(d/36.5)/10)+' ano';}
+function queue(){const lim=Date.now()+10*MIN;return cards.filter(c=>c.due<=lim).sort((a,b)=>a.due-b.due);}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+function renderTabs(){
+  const t=$('#tabs');t.replaceChildren(...[['estudar','Revisar'],['adicionar','Adicionar'],['frases','Frases ('+cards.length+')']].map(([k,l])=>el('button',{role:'tab','aria-selected':tab===k,onclick:()=>{tab=k;showAns=false;editing=null;render();}},l)));
+}
+function viewStudy(){
+  const q=queue(),now=Date.now();
+  const nNew=q.filter(c=>!c.last).length,nRev=q.length-nNew;
+  const box=el('div');
+  box.append(el('div',{class:'counts'},
+    el('div',{class:'count'},el('b',{},nNew),el('span',{},'novas')),
+    el('div',{class:'count'},el('b',{},nRev),el('span',{},'para revisar')),
+    el('div',{class:'count'},el('b',{},cards.length),el('span',{},'no total'))));
+  box.append(el('div',{style:'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px'},
+    el('span',{class:'hint'},'Mostrar primeiro:'),
+    el('span',{class:'seg'},
+      el('button',{'aria-pressed':cfg.dir==='pt-en',onclick:()=>{cfg.dir='pt-en';saveCfg();render();}},'Português → Inglês'),
+      el('button',{'aria-pressed':cfg.dir==='en-pt',onclick:()=>{cfg.dir='en-pt';saveCfg();render();}},'Inglês → Português'))));
+  if(!cards.length){box.append(el('div',{class:'empty'},'Você ainda não tem frases. ',el('br'),el('button',{class:'btn primary',style:'margin-top:12px',onclick:()=>{tab='adicionar';render();}},'Adicionar a primeira')));return box;}
+  if(!q.length){
+    const next=cards.slice().sort((a,b)=>a.due-b.due)[0];
+    box.append(el('div',{class:'card'},el('div',{class:'front'},'🎉 Tudo em dia!'),el('div',{class:'hint'},'Próxima revisão em '+fmt(Math.max(0,next.due-now))+'.')));
+    return box;
+  }
+  const c=q[0],ptFirst=cfg.dir==='pt-en';
+  const front=ptFirst?(c.pt||c.en):c.en;
+  const card=el('div',{class:'card'},
+    el('div',{class:'label'},ptFirst?'Como se diz em inglês?':'O que significa?'),
+    el('div',{class:'front'},front));
+  if(!ptFirst)card.append(el('button',{class:'btn icon',onclick:()=>speak(c.en),'aria-label':'Ouvir'},'🔊'));
+  if(showAns){
+    const ans=el('div',{class:'ans'});
+    ans.append(el('div',{class:'en'},c.en),el('button',{class:'btn icon',onclick:()=>speak(c.en),'aria-label':'Ouvir'},'🔊'));
+    if(ptFirst===false&&c.pt)ans.append(el('div',{},c.pt));
+    if(c.tip)ans.append(el('div',{class:'tip'},'💡 '+c.tip));
+    card.append(ans);
+  }
+  box.append(card);
+  if(!showAns){
+    box.append(el('div',{class:'row'},el('button',{class:'primary btn',onclick:()=>{showAns=true;render();}},'Mostrar resposta (espaço)')));
+  }else{
+    const labels=['Errei','Difícil','Bom','Fácil'];
+    box.append(el('div',{class:'row'},...labels.map((l,g)=>{const n=sched(c,g,now);return el('button',{class:'g g'+g,onclick:()=>grade(c,g)},l,el('small',{},fmt(n.due-now)));})));
+    box.append(el('div',{class:'hint',style:'text-align:center;margin-top:8px'},'Atalhos: 1 Errei · 2 Difícil · 3 Bom · 4 Fácil'));
+  }
+  return box;
+}
+function grade(c,g){const n=sched(c,g,Date.now());const i=cards.findIndex(x=>x.id===c.id);if(i<0)return;cards[i]=n;persist(n);showAns=false;render();}
+
+function viewAdd(){
+  const box=el('div');
+  const en=el('input',{id:'en',placeholder:'I want to buy cheaper iPhones.',autocomplete:'off',lang:'en'});
+  const pt=el('input',{id:'pt',placeholder:'Quero comprar iPhones mais baratos.',autocomplete:'off'});
+  const tip=el('input',{id:'tip',placeholder:'Ex.: adjetivo vem antes do substantivo',autocomplete:'off'});
+  const add=()=>{if(addCard(en.value,pt.value,tip.value)){toast('Frase adicionada ✓');en.value=pt.value=tip.value='';en.focus();renderTabs();}else toast(en.value.trim()?'Essa frase já existe':'Escreva a frase em inglês');};
+  [en,pt,tip].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')add();}));
+  box.append(el('div',{class:'panel'},el('h2',{},'Nova frase'),
+    el('label',{for:'en'},'Frase em inglês'),en,
+    el('label',{for:'pt'},'Tradução'),pt,
+    el('label',{for:'tip'},'Dica (opcional)'),tip,
+    el('div',{class:'row'},el('button',{class:'primary btn',onclick:add},'Adicionar'))));
+  const bulk=el('textarea',{placeholder:"It's easier than I thought. = É mais fácil do que eu pensava.\nI need to test it. = Eu preciso testar isso."});
+  box.append(el('div',{class:'panel'},el('h2',{},'Adicionar várias de uma vez'),el('p',{class:'hint'},'Uma por linha, no formato: frase em inglês = tradução'),bulk,
+    el('div',{class:'row'},el('button',{class:'btn',onclick:()=>{let n=0;bulk.value.split('\n').forEach(l=>{const [a,...b]=l.split('=');if(a&&addCard(a,b.join('='),''))n++;});bulk.value='';toast(n+' frase(s) adicionada(s)');renderTabs();}},'Adicionar todas'))));
+  const missing=SEED.filter(s=>!cards.some(c=>c.en.toLowerCase()===s.en.toLowerCase()));
+  if(missing.length)box.append(el('div',{class:'panel'},el('h2',{},'Minhas frases do chat'),el('p',{class:'hint'},missing.length+' frase(s) que você aprendeu na conversa ainda não estão aqui.'),
+    el('div',{class:'row'},el('button',{class:'primary btn',onclick:()=>{missing.forEach(s=>addCard(s.en,s.pt,s.tip));toast('Importadas ✓');render();}},'Importar '+missing.length+' frases'))));
+  const bk=el('textarea',{placeholder:'Cole aqui um backup para restaurar'});
+  box.append(el('div',{class:'panel'},el('h2',{},'Backup'),el('p',{class:'hint'},'Copie o backup para guardar ou levar para outro lugar. Para restaurar, cole abaixo.'),
+    el('div',{class:'row'},el('button',{class:'btn',onclick:async()=>{const t=JSON.stringify(cards);try{await navigator.clipboard.writeText(t);toast('Backup copiado ✓');}catch(e){bk.value=t;bk.select();toast('Copie o texto abaixo');}}},'Copiar backup')),
+    bk,el('div',{class:'row'},el('button',{class:'btn',onclick:()=>{try{const a=JSON.parse(bk.value);let n=0;a.forEach(c=>{if(c&&c.en&&!cards.some(x=>x.en.toLowerCase()===String(c.en).toLowerCase())){const k=Object.assign(newCard(String(c.en),String(c.pt||''),String(c.tip||'')),{due:+c.due||Date.now(),interval:+c.interval||0,ease:+c.ease||2.5,reps:+c.reps||0,lapses:+c.lapses||0,last:+c.last||0});cards.push(k);persist(k);n++;}});bk.value='';toast(n+' restaurada(s)');renderTabs();}catch(e){toast('Backup inválido');}}},'Restaurar'))));
+  return box;
+}
+function viewList(){
+  const box=el('div');
+  const s=el('input',{placeholder:'Buscar frase…',value:query,'aria-label':'Buscar'});
+  s.addEventListener('input',()=>{query=s.value;renderList();});
+  box.append(s,el('div',{id:'list',style:'margin-top:12px'}));
+  return box;
+}
+function renderList(){
+  const L=$('#list');if(!L)return;
+  const q=query.trim().toLowerCase(),now=Date.now();
+  const rows=cards.filter(c=>!q||(c.en+' '+c.pt).toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);
+  if(!rows.length){L.replaceChildren(el('div',{class:'empty'},q?'Nada encontrado.':'Sem frases ainda.'));return;}
+  L.replaceChildren(...rows.map(c=>{
+    if(editing===c.id){
+      const e1=el('input',{value:c.en}),e2=el('input',{value:c.pt}),e3=el('input',{value:c.tip||''});
+      return el('div',{class:'item'},el('label',{},'Inglês'),e1,el('label',{},'Tradução'),e2,el('label',{},'Dica'),e3,
+        el('div',{class:'row'},el('button',{class:'primary btn',onclick:()=>{if(!e1.value.trim())return;const n=Object.assign({},c,{en:e1.value.trim(),pt:e2.value.trim(),tip:e3.value.trim()});cards[cards.findIndex(x=>x.id===c.id)]=n;persist(n);editing=null;renderList();}},'Salvar'),el('button',{class:'btn',onclick:()=>{editing=null;renderList();}},'Cancelar')));
+    }
+    const due=c.due<=now?'para revisar agora':'próxima em '+fmt(c.due-now);
+    return el('div',{class:'item'},el('div',{class:'en'},c.en),el('div',{class:'pt'},c.pt),c.tip?el('div',{class:'hint'},'💡 '+c.tip):null,
+      el('div',{class:'meta'},el('span',{},c.last?due:'nova'),el('span',{class:'acts'},
+        el('button',{onclick:()=>speak(c.en)},'🔊'),
+        el('button',{onclick:()=>{editing=c.id;renderList();}},'Editar'),
+        el('button',{class:'del',onclick:()=>{if(confirmDel===c.id){confirmDel=null;remove(c.id);renderTabs();renderList();}else{confirmDel=c.id;renderList();}}},confirmDel===c.id?'Confirmar apagar':'Apagar'))));
+  }));
+}
+function render(){
+  renderTabs();
+  const m=$('#main');
+  m.replaceChildren(tab==='estudar'?viewStudy():tab==='adicionar'?viewAdd():viewList());
+  if(tab==='frases')renderList();
+  $('#sync').textContent=synced?'Salvo na sua conta ☁️':'Salvo só neste navegador';
+}
+document.addEventListener('keydown',e=>{
+  if(tab!=='estudar'||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;
+  const q=queue();if(!q.length)return;
+  if(!showAns&&(e.key===' '||e.key==='Enter')){e.preventDefault();showAns=true;render();}
+  else if(showAns&&'1234'.includes(e.key)&&e.key.length===1){grade(q[0],+e.key-1);}
+});
+render();
+
+(async()=>{
+  try{
+    if(typeof claude==='undefined')return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    col=db.collection('data/users/'+id+'/lists/cards');
+    let first=true;
+    col.onSnapshot(snap=>{
+      const fromCache=snap.metadata&&snap.metadata.fromCache;
+      const remote=snap.docs.map(d=>Object.assign({},d.data()));
+      if(fromCache&&!remote.length)return;
+      synced=true;
+      if(first&&!remote.length&&cards.length){first=false;cards.forEach(c=>persist(c));render();return;}
+      first=false;
+      if(editing)return;
+      cards=remote;writeLocal();render();
+    },()=>{});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
