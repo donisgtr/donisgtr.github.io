@@ -32,7 +32,7 @@ document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : mat
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:28px}
-body{font:500 15px/1.65 Manrope,system-ui,sans-serif;color:var(--text);background:var(--page);overflow-wrap:break-word}
+body{font:500 16px/1.65 Manrope,system-ui,sans-serif;color:var(--text);background:var(--page);overflow-wrap:break-word}
 a{color:var(--accent-ink);text-underline-offset:3px}
 h1,h2,h3,strong{color:var(--ink)}
 h1,h2,h3{text-wrap:balance}
@@ -60,7 +60,7 @@ main{background:var(--surface);border-radius:32px;padding:56px clamp(20px,5vw,72
 .hero p{font-size:17px;max-width:56ch;margin:20px 0 28px}
 .hero img{width:100%;aspect-ratio:1;border-radius:28px;object-fit:cover;display:block}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:11px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:11px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 .btn:hover{background:var(--accent-hover)}
 .btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.alt:hover{box-shadow:inset 0 0 0 1px var(--accent)}
@@ -117,6 +117,23 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 .certs li:first-child{padding-top:0}
 .certs small{display:block;font-size:13px;color:var(--muted)}
 .certs time{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.about p{font-size:17px}
+.facts{margin:24px 0 0}
+.facts div{padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:13.5px;color:var(--muted)}
+.facts dd{margin:0;color:var(--ink);font-weight:600}
+.courses summary{display:flex;align-items:center;gap:8px;min-height:48px;font-weight:600;color:var(--accent-ink);cursor:pointer;list-style:none}
+.courses summary::-webkit-details-marker{display:none}
+.courses summary .i{width:15px;transition:transform .2s}
+.courses[open] summary .i{transform:rotate(90deg)}
+.contact{background:var(--accent-soft);border-radius:24px;padding:36px clamp(22px,4vw,44px)}
+.contact h2{margin-bottom:8px}
+.contact p{margin-bottom:22px;max-width:56ch}
+.contact .btn.alt{box-shadow:inset 0 0 0 1px var(--muted)}
+.body h3 a{color:inherit;text-decoration:none}
+.body h3 a:hover{color:var(--accent-ink);text-decoration:underline}
+.skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
 .about h3{font-size:16px;margin-bottom:16px}
 .soon{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .soon li{border:1px dashed var(--muted);border-radius:12px;padding:10px 16px;font-weight:600;color:var(--ink)}
@@ -125,12 +142,14 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 @media(max-width:1080px){.projects,.about{grid-template-columns:1fr}.thumb{height:190px}}
 @media(max-width:820px){
   .shell{display:block;padding:0}
-  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 16px 10px}
+  html{scroll-padding-top:124px}
+  .side{position:sticky;top:0;z-index:5;background:var(--shell);overflow:visible;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 16px 4px}
   .me{margin:0;padding:0;flex:1}
   .theme{order:1;width:44px;height:44px;padding:0;justify-content:center;margin:0}
   .theme span{display:none}
-  .nav{order:2;width:100%;display:flex;margin-top:8px;gap:2px}
-  .nav a{width:auto;padding:0 12px;min-height:44px}
+  .nav{order:2;width:100%;display:flex;justify-content:space-between;margin-top:2px}
+  .nav a{width:auto;padding:0 10px;min-height:44px;white-space:nowrap}
+  .card .btn,.contact .btn{width:100%}
   .nav .i{display:none}
   main{border-radius:24px 24px 0 0;padding-top:32px}
   .hero{grid-template-columns:1fr;margin-bottom:56px}
@@ -145,11 +164,13 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
   <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.600-3.200A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
 
+<a class="skip" href="#projetos">Ir para os projetos</a>
 <div class="shell">
   <header class="side">
     <a class="me" href="#inicio"><img src="foto.jpg" alt="" width="42" height="42"><span>Donis Sousa<small>São Paulo, Brasil</small></span></a>
@@ -157,6 +178,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
       <a href="#projetos"><svg class="i"><use href="#grid"/></svg>Projetos</a>
       <a href="#sobre"><svg class="i"><use href="#user"/></svg>Sobre mim</a>
       <a href="#em-breve"><svg class="i"><use href="#clock"/></svg>Em breve</a>
+      <a href="#contato"><svg class="i"><use href="#mail"/></svg>Contato</a>
     </nav>
     <button class="theme" id="theme"><svg class="i"><use href="#moon"/></svg><span>Modo escuro</span></button>
   </header>
@@ -166,10 +188,10 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
       <div class="hero">
         <div>
           <h1>Trabalho com OutSystems e crio ferramentas para o dia a dia</h1>
-          <p>Sou o Donis, Especialista Sênior em OutSystems na Bosch. Aqui ficam os projetos que faço por conta própria, todos gratuitos.</p>
+          <p>Sou o Donis, Especialista Sênior em OutSystems na Bosch. Aqui você encontra os projetos que faço por conta própria. São gratuitos e não pedem cadastro.</p>
           <div class="row">
-            <a class="btn" href="https://www.linkedin.com/in/donis-sousa" target="_blank" rel="noopener">Falar no LinkedIn</a>
-            <a class="btn alt" href="https://github.com/donisgtr" target="_blank" rel="noopener">Ver GitHub</a>
+            <a class="btn" href="#projetos">Ver projetos</a>
+            <a class="btn alt" href="#contato">Entrar em contato</a>
           </div>
         </div>
         <img src="foto.jpg" alt="Foto de Donis Sousa" width="220" height="220">
@@ -182,11 +204,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
           <article class="card">
             <div class="thumb" aria-hidden="true"><div class="flash">I'm looking forward to it<small>Estou ansioso por isso</small><div><span>Errei</span><span>Difícil</span><span>Bom</span><span>Fácil</span></div></div></div>
             <div class="body">
-              <h3>Frases em inglês: flashcards</h3>
-              <p>Guarde e revise frases em inglês com tradução e dicas. Você avalia cada cartão e o site agenda a próxima revisão, no estilo do Anki. Também lê a frase em voz alta e tem busca, edição e backup.</p>
+              <h3><a href="frases/">Frases em inglês: flashcards</a></h3>
+              <p>Guarde frases em inglês e revise no momento certo. O site agenda cada revisão, no estilo do Anki, e lê a frase em voz alta.</p>
               <a class="btn" href="frases/">Abrir os flashcards</a>
             </div>
             <details class="more"><summary>Como funciona<svg class="i"><use href="#chev"/></svg></summary><div>
+              <p>Cada cartão tem tradução e dicas. Depois de responder, você escolhe Errei, Difícil, Bom ou Fácil, e o site marca a próxima revisão. Também dá para buscar, editar e fazer backup.</p>
               <p>As frases ficam salvas localmente no seu navegador (<code>localStorage</code>). Para levar para outro aparelho, use <strong>Copiar backup</strong>.</p>
               <p>Para começar com as frases de exemplo, vá em <strong>Adicionar</strong> e clique em <strong>Importar frases</strong>.</p>
             </div></details>
@@ -195,12 +218,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
           <article class="card">
             <div class="thumb" aria-hidden="true"><div class="mini"><div class="vid"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></div><ul><li>Aula 01</li><li>Aula 02</li><li>Aula 03</li></ul></div></div>
             <div class="body">
-              <h3>Curso de Inglês: página de aulas</h3>
-              <p>Página de curso online com módulos, aulas em vídeo, progresso e modo escuro.</p>
+              <h3><a href="meu-curso/">Curso de Inglês: página de aulas</a></h3>
+              <p>Página de curso online com módulos, aulas em vídeo e progresso. Ainda em construção: as aulas são de exemplo.</p>
               <a class="btn" href="meu-curso/">Abrir o curso</a>
             </div>
-            <details class="more"><summary>Em construção<svg class="i"><use href="#chev"/></svg></summary><div>
-              <p>As aulas ainda são de exemplo. O progresso fica salvo só no seu navegador.</p>
+            <details class="more"><summary>Como funciona<svg class="i"><use href="#chev"/></svg></summary><div>
+              <p>Escolha uma aula no menu e marque como concluída para acompanhar o progresso, que fica salvo só no seu navegador.</p>
             </div></details>
           </article>
 
@@ -208,7 +231,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
             <div class="thumb" aria-hidden="true"><ul class="lists"><li>Inglês</li><li class="off">Assistir depois</li><li>OutSystems</li></ul></div>
             <div class="body">
               <h3>Ocultar Playlists: extensão para Chrome</h3>
-              <p>Esconde do YouTube só as playlists que você escolher, sem apagar nada. Elas somem do menu lateral, da página de playlists, da página inicial e da busca. Uma chave mostra tudo de novo sem perder a seleção.</p>
+              <p>Esconde do YouTube as playlists que você escolher, sem apagar nada. Uma chave mostra tudo de novo quando você quiser.</p>
               <div class="row"><a class="btn" href="ocultar-playlists.zip" download>Baixar a extensão</a><a href="https://claude.ai/artifact/9tVzGCJwXXcCJvj25aeE6P">Política de privacidade</a></div>
             </div>
             <details class="more"><summary>Como instalar<svg class="i"><use href="#chev"/></svg></summary><div>
@@ -218,6 +241,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
                 <li>Clique em <strong>Carregar sem compactação</strong> e selecione a pasta extraída.</li>
                 <li>Para deixar o ícone à vista, clique no quebra-cabeça do Chrome e fixe a extensão.</li>
               </ol>
+              <p class="note">As playlists somem do menu lateral, da página de playlists, da página inicial e da busca.</p>
               <p class="note">Em breve também na Chrome Web Store. A seleção fica salva só no seu navegador. Projeto independente, sem vínculo com o YouTube ou o Google.</p>
             </div></details>
           </article>
@@ -226,7 +250,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
             <div class="thumb" aria-hidden="true"><div class="term"><b>donis</b> <i>~/projetos</i><br>&gt; git status<u></u></div></div>
             <div class="body">
               <h3>Tema para o Windows Terminal</h3>
-              <p>Visual limpo e confortável: fonte maior, mais espaço entre as linhas, margem interna maior, cursor em barra e esquema de cores One Half Dark.</p>
+              <p>Deixa o terminal mais confortável de ler, com fonte maior, mais espaço entre as linhas e cores One Half Dark.</p>
               <a class="btn" href="instalar-tema.bat" download>Baixar o instalador</a>
             </div>
             <details class="more"><summary>Instalar em 1 clique<svg class="i"><use href="#chev"/></svg></summary><div>
@@ -264,8 +288,14 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
         <h2>Sobre mim</h2>
         <div class="about">
           <div>
-            <p>Trabalho com OutSystems há mais de 7 anos, hoje como Especialista Sênior na Bosch, em São Paulo. Falo português e inglês avançado.</p>
-            <p>De vez em quando escrevo sobre o que resolvo no trabalho, como neste artigo: <a href="https://pt.linkedin.com/pulse/como-resolver-o-sql-injection-warning-em-outsystems-donis-sousa" target="_blank" rel="noopener">Como resolver o SQL Injection Warning em OutSystems</a>.</p>
+            <p>Trabalho com OutSystems há mais de 7 anos, hoje como Especialista Sênior na Bosch.</p>
+            <dl class="facts">
+              <div><dt>Empresa atual</dt><dd>Bosch</dd></div>
+              <div><dt>Formação</dt><dd>Centro Universitário Ítalo Brasileiro</dd></div>
+              <div><dt>Idiomas</dt><dd>Português nativo e inglês avançado</dd></div>
+              <div><dt>Onde moro</dt><dd>São Paulo, Brasil</dd></div>
+              <div><dt>Artigo</dt><dd><a href="https://pt.linkedin.com/pulse/como-resolver-o-sql-injection-warning-em-outsystems-donis-sousa" target="_blank" rel="noopener">Como resolver o SQL Injection Warning em OutSystems</a></dd></div>
+            </dl>
           </div>
           <div>
             <h3>Certificações</h3>
@@ -276,6 +306,15 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
               <li><span><strong>Associate Reactive Developer</strong><small>OutSystems</small></span><time datetime="2022-06">jun. 2022</time></li>
               <li><span><strong>Technology Associate T-SQL</strong><small>Microsoft</small></span><time datetime="2017-03">mar. 2017</time></li>
             </ul>
+            <details class="courses"><summary>Ver cursos<svg class="i"><use href="#chev"/></svg></summary>
+              <ul class="certs">
+                <li><span><strong>Introduction to Artificial Intelligence</strong><small>LinkedIn</small></span><time datetime="2024-04">abr. 2024</time></li>
+                <li><span><strong>Influência, Persuasão e Liderança</strong><small>Udemy</small></span><time datetime="2023-11">nov. 2023</time></li>
+                <li><span><strong>Curso de MySQL</strong><small>Curso em Vídeo</small></span><time datetime="2016-07">jul. 2016</time></li>
+                <li><span><strong>SQL completo</strong><small>Softblue</small></span><time datetime="2016-07">jul. 2016</time></li>
+                <li><span><strong>kapi.academy</strong><small>LinkApi</small></span></li>
+              </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -286,6 +325,15 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
           <li>Inglês</li><li>Academia</li><li>Contas</li><li>Bot WhatsApp</li>
           <li>Transcrever reuniões<small>No lugar do Notion ou da tradução simultânea</small></li>
         </ul>
+      </section>
+
+      <section id="contato" class="contact">
+        <h2>Contato</h2>
+        <p>Quer falar sobre OutSystems ou algum dos projetos? Me mande uma mensagem no LinkedIn.</p>
+        <div class="row">
+          <a class="btn" href="https://www.linkedin.com/in/donis-sousa" target="_blank" rel="noopener">Falar no LinkedIn</a>
+          <a class="btn alt" href="https://github.com/donisgtr" target="_blank" rel="noopener">Ver GitHub</a>
+        </div>
       </section>
     </div>
   </main>
