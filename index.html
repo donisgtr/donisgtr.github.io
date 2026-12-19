@@ -297,7 +297,17 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
         <div class="theme-group">
           <h3 data-i="12">Automação</h3>
           <div class="projects">
-          <div class="item soon"><div><h4 data-i="50">Bot WhatsApp</h4></div><span data-i="14">Em breve</span></div>
+          <details class="item">
+            <summary><h4 data-i="50">Bot WhatsApp: cofre de frases (FrasesZap)</h4><svg class="i"><use href="#chev"/></svg></summary>
+            <div class="open">
+              <p data-i="96">Salve frases enviando mensagens pelo WhatsApp usando a API oficial da Meta. Organiza automaticamente por <code>#tags</code> e autor, com painel web e banco SQLite.</p>
+              <a data-i="97" class="btn" href="https://github.com/donisgtr/frases-whatsapp" target="_blank" rel="noopener">Ver no GitHub</a>
+            <h5 data-i="18">Como funciona</h5>
+              <p data-i="98">Envie qualquer texto no WhatsApp (com <code>#tags</code> e <code>— Autor</code> opcionais) e o bot salva no seu cofre. Também responde a comandos direto no chat, como <code>/buscar</code>, <code>/aleatoria</code>, <code>/tags</code> e <code>/favoritas</code>.</p>
+              <p data-i="99">Feito em Node.js + SQLite nativo, sem dependências externas. Inclui simulador de WhatsApp integrado para testar localmente e arquivos prontos para subir no Render, Railway ou Docker.</p>
+              <p data-i="100" class="note">Projeto aberto no GitHub. Requer conta gratuita no Meta for Developers para conectar à API oficial do WhatsApp.</p>
+            </div>
+          </details>
           <div class="item soon"><div><h4 data-i="51">Transcrever reuniões</h4><p data-i="52">No lugar do Notion ou da tradução simultânea</p></div><span data-i="14">Em breve</span></div>
           </div>
         </div>
@@ -443,7 +453,7 @@ const EN = [
   "In Windows Terminal, press <code>Ctrl + ,<\/code> and click <strong>Open JSON file<\/strong> (bottom left corner).",
   "Under <code>\"profiles\"<\/code>, replace the contents of <code>\"defaults\"<\/code> with this:",
   "Save the file. If you prefer another font that comes with Windows, use <code>Cascadia Code<\/code> or <code>Consolas<\/code>. Avoid proportional fonts such as Segoe UI: columns will be misaligned.",
-  "WhatsApp bot",
+  "WhatsApp bot: phrase vault (FrasesZap)",
   "Meeting transcription",
   "Instead of Notion or live translation",
   "Gym",
@@ -488,7 +498,12 @@ const EN = [
   "Spec-Driven Development with Mentor and OpenSpec",
   "With Rôney Rocha and Santiago Dávila, Nov 2026 (in Portuguese)",
   "Low-Code, High-Context: O11 now talks to your AI",
-  "With Beatriz, Oct 2026 (in Portuguese)"
+  "With Beatriz, Oct 2026 (in Portuguese)",
+  "Save phrases by sending WhatsApp messages through Meta's official Cloud API. Automatically organizes them by <code>#tags<\/code> and author, with a web dashboard and SQLite database.",
+  "View on GitHub",
+  "Send any text on WhatsApp (with optional <code>#tags<\/code> and <code>— Author<\/code>) and the bot saves it to your vault. It also replies to chat commands like <code>/buscar<\/code>, <code>/aleatoria<\/code>, <code>/tags<\/code> and <code>/favoritas<\/code>.",
+  "Built with Node.js and native SQLite, with zero external dependencies. Includes a built-in WhatsApp simulator for local testing and ready-to-deploy configs for Render, Railway or Docker.",
+  "Open-source on GitHub. Requires a free Meta for Developers account to connect to the official WhatsApp Cloud API."
 ];
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
