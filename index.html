@@ -107,6 +107,14 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 
 .sub code,.sub pre{background:var(--surface)}
 
+/* IA */
+.lead{font-size:17px;max-width:62ch;margin-bottom:28px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:14px 22px;color:var(--text);text-decoration:none}
+.go:hover{background:var(--soft)}
+.go strong{display:block;font-size:18px;letter-spacing:-.015em;line-height:1.35}
+.go small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.go .i{color:var(--muted)}
+
 /* Sobre */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px}
 .about p+p{margin-top:14px}
@@ -160,6 +168,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.600-3.200A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
@@ -175,6 +184,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
     <a class="me" href="#inicio"><img src="perfil.jpg" alt="" width="42" height="42"><span>Donis Sousa<small data-i="1">São Paulo, Brasil</small></span></a>
     <nav class="nav" aria-label="Menu principal">
       <a href="#projetos"><svg class="i"><use href="#grid"/></svg><span data-i="2">Projetos</span></a>
+      <a href="#ia"><svg class="i"><use href="#spark"/></svg><span data-i="79">IA</span></a>
       <a href="#sobre"><svg class="i"><use href="#user"/></svg><span data-i="3">Sobre mim</span></a>
       <a href="#contato"><svg class="i"><use href="#mail"/></svg><span data-i="4">Contato</span></a>
     </nav>
@@ -296,6 +306,32 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
           <div class="projects">
           <div class="item soon"><div><h4 data-i="53">Academia</h4></div><span data-i="14">Em breve</span></div>
           <div class="item soon"><div><h4 data-i="54">Contas</h4></div><span data-i="14">Em breve</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ia">
+        <h2 data-i="80">IA, Claude Code e OutSystems</h2>
+        <p class="lead" data-i="81">Acompanho como a IA muda o trabalho com OutSystems: agentes no ODC, o Mentor e o Claude Code conectado por MCP. Compartilho isso em vídeos e nos encontros do User Group São Paulo, que ajudo a organizar.</p>
+        <div class="theme-group">
+          <h3>Claude Code</h3>
+          <div class="projects">
+            <a class="item go" href="https://github.com/OutSystems/outsystems-mcp" target="_blank" rel="noopener"><span><strong data-i="82">OutSystems MCP no Claude Code</strong><small data-i="83">Plugin oficial da OutSystems que conecta o Claude Code ao seu ambiente</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a class="item go" href="https://github.com/donisgtr/donisgtr.github.io" target="_blank" rel="noopener"><span><strong data-i="84">Este site</strong><small data-i="85">Feito com o Claude Code, com o código aberto no GitHub</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </div>
+        <div class="theme-group">
+          <h3 data-i="86">Vídeos</h3>
+          <div class="projects">
+            <a class="item go" href="https://www.youtube.com/watch?v=zo5jCMGc1mA" target="_blank" rel="noopener"><span><strong data-i="87">Agente de IA com OutSystems</strong><small data-i="88">Série em 4 vídeos no canal DonisCodes</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </div>
+        <div class="theme-group">
+          <h3 data-i="89">Encontros</h3>
+          <div class="projects">
+            <a class="item go" href="https://usergroups.outsystems.com/events/details/outsystems-inc-sao-paulo-presents-outsystems-odc-mentor-amp-claude-mcp-com-rafaoutsystems-user-group-sao-paulo/" target="_blank" rel="noopener"><span><strong data-i="90">OutSystems ODC Mentor e Claude MCP</strong><small data-i="91">Com RafaOutSystems, dez. 2026</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a class="item go" href="https://usergroups.outsystems.com/events/details/outsystems-inc-sao-paulo-presents-spec-driven-development-com-mentor-openspec-guiando-outsystems-odc-com-roney-rocha-e-santiago-davila-user-group-sao-paulo/" target="_blank" rel="noopener"><span><strong data-i="92">Spec-Driven Development com Mentor e OpenSpec</strong><small data-i="93">Com Rôney Rocha e Santiago Dávila, nov. 2026</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a class="item go" href="https://usergroups.outsystems.com/events/details/outsystems-inc-sao-paulo-presents-low-code-high-context-o-o11-agora-fala-com-a-sua-ia-com-beatriz-user-group-sao-paulo/" target="_blank" rel="noopener"><span><strong data-i="94">Low-Code, High-Context: o O11 agora fala com a sua IA</strong><small data-i="95">Com Beatriz, out. 2026</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </div>
       </section>
@@ -435,7 +471,24 @@ const EN = [
   "Mar 2017",
   "Apr 2024",
   "Nov 2023",
-  "Jul 2016"
+  "Jul 2016",
+  "AI",
+  "AI, Claude Code and OutSystems",
+  "I follow how AI is changing OutSystems work: agents in ODC, Mentor, and Claude Code connected through MCP. I share it in videos and at the São Paulo User Group meetups, which I help organize.",
+  "OutSystems MCP in Claude Code",
+  "OutSystems' official plugin that connects Claude Code to your environment",
+  "This website",
+  "Built with Claude Code, with the source on GitHub",
+  "Videos",
+  "AI agent with OutSystems",
+  "4-part series on the DonisCodes channel (in Portuguese)",
+  "Meetups",
+  "OutSystems ODC Mentor and Claude MCP",
+  "With RafaOutSystems, Dec 2026 (in Portuguese)",
+  "Spec-Driven Development with Mentor and OpenSpec",
+  "With Rôney Rocha and Santiago Dávila, Nov 2026 (in Portuguese)",
+  "Low-Code, High-Context: O11 now talks to your AI",
+  "With Beatriz, Oct 2026 (in Portuguese)"
 ];
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
