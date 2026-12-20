@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Academia: plano de 2 semanas | Donis Sousa</title>
-<meta name="description" content="Plano de 2 semanas (20/12/2026 a 03/01/2027) para perder gordura, principalmente da barriga, de forma sustentável: metas diárias, rotina de refeições, treino e o que evitar.">
+<title>Academia: foco no abdômen | Donis Sousa</title>
+<meta name="description" content="Plano de 2 semanas (20/12/2026 a 03/01/2027) com foco no abdômen: perder gordura de forma sustentável, treino de 5 dias, abdômen 3x por semana, metas diárias e checklist.">
 <link rel="icon" href="../perfil.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +73,25 @@ ul.list li{margin:6px 0}
 .ok h3{color:var(--accent-ink)}
 .weigh{display:flex;flex-wrap:wrap;gap:10px}
 .weigh span{padding:6px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:700}
+.week{list-style:none;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.week li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:baseline;padding:13px 22px;border-top:1px solid var(--line)}
+.week li:first-child{border-top:0}
+.week b{color:var(--ink)}
+.week li.rest{background:var(--soft);color:var(--muted)}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:700;vertical-align:1px}
+.focus{background:var(--accent-soft);border-color:transparent}
+.ex{list-style:none;padding:0;display:grid;gap:8px;margin-top:10px}
+.ex li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--surface)}
+.ex li span{color:var(--ink);font-weight:700;white-space:nowrap}
+.check{list-style:none;padding:0;display:grid;gap:8px}
+.check label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;color:var(--ink);font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.check small{display:block;font-weight:500;color:var(--muted);text-decoration:none}
+.progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media(max-width:560px){
   .day li{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
@@ -92,9 +111,9 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
   <a class="back" href="../#projetos">← Voltar ao site</a>
 
   <header>
-    <h1>Academia: plano de 2 semanas</h1>
+    <h1>Academia: foco no abdômen</h1>
     <span class="period">20/12/2026 a 03/01/2027</span>
-    <p>Objetivo: perder gordura, principalmente da barriga, de forma sustentável.</p>
+    <p>Objetivo: deixar o abdômen trincado aparecer. Para isso, perder gordura do corpo todo de forma sustentável, sem perder músculo, e fortalecer o abdômen.</p>
   </header>
 
   <main>
@@ -118,6 +137,49 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
       </div>
     </section>
 
+    <section aria-labelledby="abdomen">
+      <h2 id="abdomen">Foco: abdômen trincado</h2>
+      <div class="card focus">
+        <h3>Como ele aparece</h3>
+        <p>O abdômen só fica visível quando a gordura do corpo todo baixa (em homens, por volta de 10–12%). Abdominal fortalece o músculo, mas quem tira a gordura de cima dele é a dieta com o cardio.</p>
+      </div>
+      <div class="card">
+        <h3>Treino de abdômen: seg, qua e sex, 15 min no fim do treino</h3>
+        <ul class="ex">
+          <li>Prancha <span>3 × 30–45 s</span></li>
+          <li>Elevação de pernas <span>3 × 12</span></li>
+          <li>Abdominal na polia, com carga <span>3 × 12</span></li>
+          <li>Abdominal bicicleta <span>3 × 20</span></li>
+        </ul>
+      </div>
+      <div class="two" style="margin-top:12px">
+        <div class="card">
+          <h3>Prazo realista</h3>
+          <p>Em 2 semanas a barriga desincha e diminui. Trincado de verdade costuma levar de 2 a 4 meses de constância.</p>
+        </div>
+        <div class="card">
+          <h3>Não corte mais comida</h3>
+          <p>Comer menos que isso faz perder músculo, inclusive o do abdômen, e não acelera o resultado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hoje">
+      <h2 id="hoje">Checklist de hoje</h2>
+      <div class="progress"><span id="hoje-data"></span><span><b id="hoje-n">0</b> de <b id="hoje-t">0</b></span></div>
+      <div class="bar"><i id="hoje-bar"></i></div>
+      <ul class="check" id="checklist">
+        <li><label><input type="checkbox" data-k="kcal"><span>Fiquei em ~1.700 kcal<small>Nunca abaixo de 1.500</small></span></label></li>
+        <li><label><input type="checkbox" data-k="prot"><span>Bati ~130 g de proteína</span></label></li>
+        <li><label><input type="checkbox" data-k="agua"><span>Bebi ~3 L de água</span></label></li>
+        <li><label><input type="checkbox" data-k="passos"><span>Andei 8–10 mil passos</span></label></li>
+        <li data-days="1,2,3,5,6"><label><input type="checkbox" data-k="treino"><span>Treino + cardio<small>Musculação e depois escada + esteira</small></span></label></li>
+        <li data-days="1,3,5"><label><input type="checkbox" data-k="abs"><span>Abdômen (15 min)</span></label></li>
+        <li><label><input type="checkbox" data-k="sono"><span>Dormi 7–8 h</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:10px">Fica salvo só neste navegador e zera a cada dia.</p>
+    </section>
+
     <section aria-labelledby="rotina">
       <h2 id="rotina">Rotina do dia</h2>
       <ol class="day">
@@ -133,8 +195,8 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
         </li>
         <li>
           <strong>Treino</strong>
-          <span class="what">1 h de musculação + cardio</span>
-          <span class="kcal none">1 h</span>
+          <span class="what">1 h de musculação + ~40 min de cardio (seg, ter, qua, sex e sáb)</span>
+          <span class="kcal none">~1h40</span>
         </li>
         <li>
           <strong>Pós-treino</strong>
@@ -157,17 +219,26 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
 
     <section aria-labelledby="treino">
       <h2 id="treino">Treino</h2>
-      <div class="card">
-        <h3>Musculação</h3>
-        <p>4 vezes por semana, 1 hora por treino.</p>
-      </div>
-      <div class="card">
+      <ol class="week">
+        <li><b>Seg</b><span>Peito + tríceps + cardio <span class="tag">abdômen</span></span></li>
+        <li><b>Ter</b><span>Costas + bíceps + cardio</span></li>
+        <li><b>Qua</b><span>Pernas + cardio leve, só esteira <span class="tag">abdômen</span></span></li>
+        <li class="rest"><b>Qui</b><span>Descanso (caminhada opcional)</span></li>
+        <li><b>Sex</b><span>Ombro + cardio <span class="tag">abdômen</span></span></li>
+        <li><b>Sáb</b><span>Corpo inteiro, mais leve + cardio</span></li>
+        <li class="rest"><b>Dom</b><span>Descanso</span></li>
+      </ol>
+      <div class="card" style="margin-top:12px">
         <h3>Cardio, depois da musculação</h3>
         <ul class="list">
           <li><strong>Escada:</strong> 10–15 min, num ritmo em que dá para conversar.</li>
-          <li><strong>Esteira:</strong> 20–30 min, velocidade 5,5 e inclinação 8.</li>
+          <li><strong>Depois, esteira:</strong> 20–30 min a 5,5 km/h e inclinação 8.</li>
           <li>Se terminar bem, +5 min de cardio por semana.</li>
         </ul>
+      </div>
+      <div class="card">
+        <h3>Sinais de exagero</h3>
+        <p>Dor nas articulações, cansaço que não passa, sono ruim ou fome descontrolada. Se aparecerem, volte para 4 dias de treino.</p>
       </div>
       <div class="card">
         <h3>Regra de ouro</h3>
@@ -216,6 +287,10 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
         <p class="weigh" style="margin-top:10px"><span>20/12/2026</span><span>03/01/2027</span></p>
       </div>
       <div class="card">
+        <h3>Foto da barriga</h3>
+        <p>Tire uma hoje e outra a cada 2 semanas, no mesmo lugar e com a mesma luz. Para o abdômen, a foto mostra o progresso melhor que a balança.</p>
+      </div>
+      <div class="card">
         <h3>O que esperar</h3>
         <p>Perda de cerca de <strong>1,5 a 3 kg</strong> em 2 semanas.</p>
         <p class="note" style="margin-top:8px">Sem diurético, laxante ou jejum longo.</p>
@@ -227,5 +302,36 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
     Plano pessoal. Não substitui a orientação de um nutricionista ou de um médico.
   </footer>
 </div>
+<script>
+(() => {
+  const now = new Date();
+  const key = 'academia.check.' + now.toLocaleDateString('sv-SE');
+  const dia = now.getDay(); // 0 = domingo
+  const list = document.getElementById('checklist');
+  list.querySelectorAll('li[data-days]').forEach(li => {
+    if (!li.dataset.days.split(',').includes(String(dia))) li.remove();
+  });
+  let salvo = {};
+  try { salvo = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  const boxes = [...list.querySelectorAll('input')];
+  const nome = now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  document.getElementById('hoje-data').textContent = nome.charAt(0).toUpperCase() + nome.slice(1);
+  const atualizar = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById('hoje-n').textContent = n;
+    document.getElementById('hoje-t').textContent = boxes.length;
+    document.getElementById('hoje-bar').style.width = (n / boxes.length * 100) + '%';
+  };
+  boxes.forEach(b => {
+    b.checked = !!salvo[b.dataset.k];
+    b.addEventListener('change', () => {
+      salvo[b.dataset.k] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(salvo)); } catch {}
+      atualizar();
+    });
+  });
+  atualizar();
+})();
+</script>
 </body>
 </html>
