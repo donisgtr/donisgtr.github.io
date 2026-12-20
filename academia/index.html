@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia: plano de 2 semanas | Donis Sousa</title>
+<meta name="description" content="Plano de 2 semanas (20/12/2026 a 03/01/2027) para perder gordura, principalmente da barriga, de forma sustentável: metas diárias, rotina de refeições, treino e o que evitar.">
+<link rel="icon" href="../perfil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+// Usa o tema escolhido na página inicial ou o do sistema.
+(() => { let t; try { t = JSON.parse(localStorage.getItem('curso.tema')); } catch {}
+document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; })();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f0f2f4; --surface:#fff; --soft:#f6f8f9;
+  --ink:#15181c; --text:#4b5159; --muted:#6a717a; --line:#e4e7ea;
+  --accent:#3f7c92; --accent-ink:#33687b; --accent-soft:#e6f0f3;
+  --stop:#a3432c; --stop-soft:#fbeeea;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#0a0c0e; --surface:#191e22; --soft:#1f252a;
+  --ink:#f1f3f5; --text:#bcc3ca; --muted:#969ea7; --line:#2d343a;
+  --accent:#3f7c92; --accent-ink:#8cc3d6; --accent-soft:#1d333c;
+  --stop:#e58b73; --stop-soft:#2c1f1b;
+}
+*{box-sizing:border-box;margin:0}
+body{font:500 16px/1.65 Manrope,system-ui,sans-serif;color:var(--text);background:var(--page);overflow-wrap:break-word}
+a{color:var(--accent-ink);text-underline-offset:3px}
+h1,h2,h3,strong{color:var(--ink)}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;text-decoration:none}
+.back:hover{text-decoration:underline}
+header{margin:8px 0 28px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.period{display:inline-block;margin:14px 0 10px;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:14px}
+header p{max-width:60ch}
+section{margin-top:40px}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card+.card{margin-top:12px}
+.card h3{font-size:16px;margin-bottom:8px}
+.me{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.me dt{font-size:13.5px;color:var(--muted)}
+.me dd{margin:0;color:var(--ink);font-weight:600}
+.goals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.goal b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.goal span{font-size:14px;color:var(--muted)}
+.day{list-style:none;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.day li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 22px;border-top:1px solid var(--line)}
+.day li:first-child{border-top:0}
+.day strong{font-size:15px}
+.day .kcal{font-weight:700;color:var(--accent-ink);white-space:nowrap}
+.day .kcal.none{color:var(--muted);font-weight:600}
+.total{margin-top:12px;font-size:14px;color:var(--muted)}
+.total strong{color:var(--ink)}
+ul.list{padding-left:20px}
+ul.list li{margin:6px 0}
+.note{font-size:14px;color:var(--muted)}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.two .card+.card{margin-top:0}
+.out{background:var(--stop-soft);border-color:transparent}
+.out h3{color:var(--stop)}
+.ok{background:var(--accent-soft);border-color:transparent}
+.ok h3{color:var(--accent-ink)}
+.weigh{display:flex;flex-wrap:wrap;gap:10px}
+.weigh span{padding:6px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:700}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:560px){
+  .day li{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
+  .day strong{grid-column:1}
+  .day .kcal{grid-column:2;grid-row:1}
+  .day span.what{grid-column:1/-1}
+}
+@media print{
+  :root,:root[data-theme=dark]{--page:#fff;--surface:#fff;--soft:#fff;--ink:#000;--text:#222;--muted:#444;--line:#bbb;--accent-ink:#000;--accent-soft:#fff;--stop:#000;--stop-soft:#fff}
+  .back{display:none}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../#projetos">← Voltar ao site</a>
+
+  <header>
+    <h1>Academia: plano de 2 semanas</h1>
+    <span class="period">20/12/2026 a 03/01/2027</span>
+    <p>Objetivo: perder gordura, principalmente da barriga, de forma sustentável.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="dados">
+      <h2 id="dados">Ponto de partida</h2>
+      <div class="card">
+        <dl class="me">
+          <div><dt>Altura, peso e idade</dt><dd>1,72 m · 70 kg · 32 anos</dd></div>
+          <div><dt>Gasto por dia</dt><dd>~2.172 kcal sem treino<br>~2.500 kcal com o treino abaixo</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="metas">
+      <h2 id="metas">Metas diárias</h2>
+      <div class="goals">
+        <div class="goal"><b>1.700 kcal</b><span>Nunca abaixo de 1.500</span></div>
+        <div class="goal"><b>~130 g</b><span>de proteína</span></div>
+        <div class="goal"><b>~3 L</b><span>de água (xixi clarinho = ok)</span></div>
+        <div class="goal"><b>8–10 mil</b><span>passos</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rotina">
+      <h2 id="rotina">Rotina do dia</h2>
+      <ol class="day">
+        <li>
+          <strong>Café</strong>
+          <span class="what">Shake com 1 banana + 30 g de whey + 200 ml de leite (desnatado ou zero lactose) + aveia</span>
+          <span class="kcal">~330 kcal</span>
+        </li>
+        <li>
+          <strong>Almoço</strong>
+          <span class="what">100–150 g de macarrão + 100–120 g de patinho + salada</span>
+          <span class="kcal">~450 kcal</span>
+        </li>
+        <li>
+          <strong>Treino</strong>
+          <span class="what">1 h de musculação + cardio</span>
+          <span class="kcal none">1 h</span>
+        </li>
+        <li>
+          <strong>Pós-treino</strong>
+          <span class="what">Shake de whey + 1 banana + leite, batido com gelo, até 1 h depois do treino</span>
+          <span class="kcal">~300 kcal</span>
+        </li>
+        <li>
+          <strong>Janta leve</strong>
+          <span class="what">Frango, ovos ou peixe + legumes ou salada</span>
+          <span class="kcal">~400 kcal</span>
+        </li>
+        <li>
+          <strong>Doce</strong>
+          <span class="what">Gelatina zero ou 2 bolas de sorvete zero</span>
+          <span class="kcal">~100 kcal</span>
+        </li>
+      </ol>
+      <p class="total">As refeições somam <strong>~1.580 kcal</strong>. A folga até a meta de ~1.700 kcal é para óleo, molhos e pequenos extras.</p>
+    </section>
+
+    <section aria-labelledby="treino">
+      <h2 id="treino">Treino</h2>
+      <div class="card">
+        <h3>Musculação</h3>
+        <p>4 vezes por semana, 1 hora por treino.</p>
+      </div>
+      <div class="card">
+        <h3>Cardio, depois da musculação</h3>
+        <ul class="list">
+          <li><strong>Escada:</strong> 10–15 min, num ritmo em que dá para conversar.</li>
+          <li><strong>Esteira:</strong> 20–30 min, velocidade 5,5 e inclinação 8.</li>
+          <li>Se terminar bem, +5 min de cardio por semana.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Regra de ouro</h3>
+        <p>Não comer de volta as calorias gastas no treino.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="comida">
+      <h2 id="comida">O que sai e o que fica</h2>
+      <div class="two">
+        <div class="card out">
+          <h3>Fora por 2 semanas</h3>
+          <ul class="list">
+            <li>Leite condensado</li>
+            <li>Milk-shake</li>
+            <li>Outback</li>
+            <li>McDonald's</li>
+            <li>Refrigerante e Monster (versões normais)</li>
+            <li>Comer direto do pote</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h3>Liberado</h3>
+          <p>1 lanche livre por semana, dentro do controle.</p>
+          <p class="note">Exemplo: Subway 30 cm de frango proteico.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="desinchar">
+      <h2 id="desinchar">Para desinchar</h2>
+      <div class="card">
+        <ul class="list">
+          <li>Menos sal.</li>
+          <li>Leite zero lactose, e whey isolado se o leite der gases.</li>
+          <li>Dormir 7–8 h por noite.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="pesagem">
+      <h2 id="pesagem">Pesagem e expectativa</h2>
+      <div class="card">
+        <h3>Pesagem</h3>
+        <p>Só nestes dois dias, de manhã e em jejum:</p>
+        <p class="weigh" style="margin-top:10px"><span>20/12/2026</span><span>03/01/2027</span></p>
+      </div>
+      <div class="card">
+        <h3>O que esperar</h3>
+        <p>Perda de cerca de <strong>1,5 a 3 kg</strong> em 2 semanas.</p>
+        <p class="note" style="margin-top:8px">Sem diurético, laxante ou jejum longo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Plano pessoal. Não substitui a orientação de um nutricionista ou de um médico.
+  </footer>
+</div>
+</body>
+</html>
