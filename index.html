@@ -50,6 +50,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav a:hover{background:var(--raised)}
 .nav a[aria-current]{background:var(--raised);color:var(--ink);box-shadow:0 1px 4px #00000014}
 .nav a[aria-current] .i{color:var(--accent-ink)}
+.nav-div{height:1px;background:var(--line);margin:10px 13px;border:0}
 .tools{position:absolute;top:28px;right:36px;z-index:6;display:flex;align-items:center;gap:8px}
 .tools button{font:inherit;font-weight:700;font-size:13px;color:var(--muted);background:none;border:0;cursor:pointer;display:grid;place-items:center;height:36px;min-width:44px;border-radius:9px;padding:0 10px}
 .tools button:hover{color:var(--ink)}
@@ -151,7 +152,8 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   .lang{background:none;padding:0}
   .tools .theme{background:none;height:40px}
   .me{padding-right:150px;white-space:nowrap}
-  .nav{order:2;width:100%;display:flex;justify-content:space-between;margin-top:2px}
+  .nav{order:2;width:100%;display:flex;justify-content:space-between;gap:4px;overflow-x:auto;margin-top:2px}
+  .nav-div{width:1px;height:20px;margin:auto 4px;flex:none}
   .nav a{width:auto;padding:0 10px;min-height:44px;white-space:nowrap}
   .open .btn,.contact .btn{width:100%}
   .nav .i{display:none}
@@ -176,6 +178,9 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M16 12h5"/><circle cx="17" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
 </svg>
 
 <a data-i="0" class="skip" href="#projetos">Ir para os projetos</a>
@@ -187,6 +192,10 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
       <a href="#ia"><svg class="i"><use href="#spark"/></svg><span data-i="79">IA</span></a>
       <a href="#sobre"><svg class="i"><use href="#user"/></svg><span data-i="3">Sobre mim</span></a>
       <a href="#contato"><svg class="i"><use href="#mail"/></svg><span data-i="4">Contato</span></a>
+      <hr class="nav-div" aria-hidden="true">
+      <a href="metas-2027/" target="_blank" rel="noopener"><svg class="i"><use href="#target"/></svg><span data-i="109">Objetivos 2027</span></a>
+      <a href="financas-2027/" target="_blank" rel="noopener"><svg class="i"><use href="#wallet"/></svg><span data-i="106">Finanças 2027</span></a>
+      <a href="frases/" target="_blank" rel="noopener"><svg class="i"><use href="#book"/></svg><span data-i="111">Frases em inglês</span></a>
     </nav>
   </header>
 
@@ -520,7 +529,8 @@ const EN = [
   "Personal financial planner (password-protected)",
   "Goals",
   "Goals 2027",
-  "Quarterly plan, goals and habit tracker (password-protected)"
+  "Quarterly plan, goals and habit tracker (password-protected)",
+  "English phrases"
 ];
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
@@ -555,7 +565,7 @@ btn.onclick = () => {
 setLang(lang);
 
 // Destaca no menu a seção que está na tela.
-const links = [...document.querySelectorAll('.nav a')], secs = links.map(a => document.querySelector(a.hash));
+const links = [...document.querySelectorAll('.nav a[href^="#"]')], secs = links.map(a => document.querySelector(a.hash));
 function mark(){
   const end = innerHeight + scrollY >= document.body.scrollHeight - 4;
   const at = end ? secs.length - 1 : secs.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4);
