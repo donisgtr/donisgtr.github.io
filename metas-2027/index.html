@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https://financas-donis.donisgtr.workers.dev; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self';" />
+  <title>Objetivos 2027</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --surface: #eef1f5;
+      --hover: #f2f4f8;
+      --border: #dde2ea;
+      --border-soft: #eaedf2;
+      --fg: #111827;
+      --muted: #5f6b7a;
+      --primary: #3f7c92;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    [data-theme="dark"] {
+      --bg: #0e1116;
+      --card: #161b22;
+      --surface: #1f2630;
+      --hover: #1b212a;
+      --border: #2c3543;
+      --border-soft: #232b36;
+      --fg: #eef2f6;
+      --muted: #8b97a8;
+      --primary: #4a8ba2;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    input, select, button, textarea { font: inherit; color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .login-card h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .field-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+    .input-sm { padding: 6px 8px; font-size: 13px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary); opacity: 0.92; }
+    .btn-full { width: 100%; padding: 10px 14px; font-size: 14px; margin-top: 12px; }
+    .login-error { margin-top: 10px; font-size: 12px; color: var(--error); }
+
+    /* Main Container */
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    @media (min-width: 640px) { .container { padding: 24px 20px 48px; } }
+    .stack > * + * { margin-top: 16px; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+    }
+    .sync-saving .sync-dot { background: var(--warning); }
+    .sync-error .sync-dot { background: var(--error); }
+
+    /* Pills Nav */
+    .filter-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pill:hover { background: var(--surface); color: var(--fg); }
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .nav-sep { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; margin: 0 2px; }
+
+    /* Summary Cards */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .card-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .card-foot { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .bar-fill.done { background: var(--success); }
+    .q-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .q-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .q-chip strong { display: block; font-size: 13px; color: var(--fg); }
+
+    /* Add Form */
+    .add-form { border-color: var(--primary); }
+    .add-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) {
+      .add-grid { grid-template-columns: 4fr 3fr 2fr; align-items: end; }
+    }
+    .add-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Pillar Groups */
+    .group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .group-head {
+      padding: 12px 14px;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .group-title-wrap { min-width: 0; flex: 1; }
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .group-title { font-size: 14px; font-weight: 700; color: var(--fg); }
+    .group-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .mini-bar {
+      width: 64px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+
+    .task-row {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .task-row:hover { background: var(--hover); }
+    .task-done { opacity: 0.56; }
+    .task-done .task-title { text-decoration: line-through; }
+    .chk {
+      width: 17px;
+      height: 17px;
+      margin-top: 4px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-main { flex: 1; min-width: 0; }
+    .task-title {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+    .task-title:focus { background: var(--bg); border-color: var(--primary); }
+    .task-note {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      outline: none;
+    }
+    .task-note:focus { background: var(--bg); border-color: var(--primary); color: var(--fg); }
+    .q-select {
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .icon-btn:hover { background: var(--surface); color: var(--fg); }
+    .icon-btn.del:hover { color: var(--error); }
+
+    /* Habits */
+    .habit-row {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .habit-row:hover { background: var(--hover); }
+    .habit-name {
+      flex: 1;
+      min-width: 160px;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+    .habit-name:focus { background: var(--bg); border-color: var(--primary); }
+    .habit-days {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .day-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .day-btn.on {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .habit-count {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 44px;
+      text-align: right;
+      color: var(--muted);
+    }
+    .habit-count.hit { color: var(--success); }
+
+    /* Notes */
+    .notes-area {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      margin-top: 8px;
+    }
+    .notes-area:focus { border-color: var(--primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <h1>Objetivos 2027</h1>
+      <p>Digite sua senha para carregar seu painel de metas da Cloudflare.</p>
+      <label class="field-label" for="login-pass">Senha de acesso</label>
+      <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="Digite a senha" required />
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:10px;cursor:pointer;">
+        <input id="login-remember" type="checkbox" class="chk" style="margin-top:0;" checked />
+        Manter conectado neste aparelho
+      </label>
+      <button id="login-btn" class="btn btn-primary btn-full" type="submit">Entrar</button>
+      <div id="login-error" class="login-error hidden"></div>
+    </form>
+  </div>
+
+  <!-- APP SCREEN -->
+  <div id="app-screen" class="container stack hidden">
+    <header class="header">
+      <div>
+        <h1>Objetivos 2027</h1>
+        <div class="header-sub">Plano trimestral, metas por pilar e hábitos semanais sincronizados</div>
+      </div>
+      <div class="header-actions">
+        <span id="sync-badge" class="sync-badge"><span class="sync-dot"></span><span id="sync-text">Sincronizado</span></span>
+        <button id="btn-add" type="button" class="btn btn-primary">+ Nova meta</button>
+        <a href="../" class="btn">Início</a>
+        <button id="btn-theme" type="button" class="btn" title="Alternar claro/escuro">Tema</button>
+        <button id="btn-reset" type="button" class="btn">Resetar</button>
+        <button id="btn-logout" type="button" class="btn">Sair</button>
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="grid-3">
+      <div class="card">
+        <div class="card-head">
+          <span>Progresso Geral 2027</span>
+          <span id="kpi-count" class="tabular">0 / 0</span>
+        </div>
+        <div id="kpi-pct" class="card-val tabular">0%</div>
+        <div class="bar-track"><div id="kpi-bar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Metas por Trimestre</span><span>Concluídas</span></div>
+        <div id="q-strip" class="q-strip tabular"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span>Hábitos da Semana</span>
+          <button id="btn-new-week" type="button" class="btn" style="padding:3px 8px;font-size:11px;">Nova semana</button>
+        </div>
+        <div id="kpi-habits" class="card-val tabular">0 / 0</div>
+        <div id="kpi-habits-sub" class="card-foot">Metas semanais batidas</div>
+      </div>
+    </section>
+
+    <!-- FILTER NAV -->
+    <nav id="filter-nav" class="filter-nav" aria-label="Filtrar metas"></nav>
+
+    <!-- ADD GOAL FORM -->
+    <form id="add-form" class="card add-form hidden">
+      <div class="add-grid">
+        <div>
+          <label class="field-label" for="new-title">Nova meta</label>
+          <input id="new-title" type="text" required maxlength="280" placeholder="Ex.: Publicar artigo sobre Agentic AI..." class="input input-sm" />
+        </div>
+        <div>
+          <label class="field-label" for="new-pillar">Pilar</label>
+          <select id="new-pillar" class="input input-sm"></select>
+        </div>
+        <div>
+          <label class="field-label" for="new-quarter">Trimestre</label>
+          <select id="new-quarter" class="input input-sm">
+            <option value="Q1">Q1 (Jan–Mar)</option>
+            <option value="Q2">Q2 (Abr–Jun)</option>
+            <option value="Q3">Q3 (Jul–Set)</option>
+            <option value="Q4">Q4 (Out–Dez)</option>
+            <option value="Ano">Ano todo</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="field-label" for="new-note">Detalhe / critério de sucesso (opcional)</label>
+        <input id="new-note" type="text" maxlength="450" placeholder="Como medir se foi concluída..." class="input input-sm" />
+      </div>
+      <div class="add-foot">
+        <span style="font-size:12px;color:var(--muted);">Salva automaticamente na Cloudflare</span>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-cancel-add" type="button" class="btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- PILLARS -->
+    <main id="pillars-wrap" class="stack"></main>
+
+    <!-- HABITS -->
+    <section class="group-card">
+      <div class="group-head">
+        <div class="group-title-wrap">
+          <div class="cat-tag">Consistência</div>
+          <div class="group-title">Hábitos da Semana</div>
+          <div class="group-sub">Marque os dias cumpridos (Seg a Dom) e acompanhe se bateu a meta semanal</div>
+        </div>
+        <button id="btn-add-habit" type="button" class="btn">+ Hábito</button>
+      </div>
+      <form id="habit-form" class="hidden" style="padding:10px 14px;border-top:1px solid var(--border-soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input id="new-habit-title" type="text" maxlength="120" required placeholder="Nome do hábito..." class="input input-sm" style="flex:1;min-width:180px;" />
+        <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+          Meta/sem:
+          <input id="new-habit-target" type="number" min="1" max="7" value="4" class="input input-sm tabular" style="width:58px;text-align:center;" />
+        </label>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <button id="btn-cancel-habit" type="button" class="btn">Cancelar</button>
+      </form>
+      <div id="habits-list"></div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="card">
+      <div class="card-head">
+        <strong style="color:var(--fg);font-size:13px;">Notas &amp; Revisões Trimestrais</strong>
+        <span>Auto-salvo na Cloudflare</span>
+      </div>
+      <textarea id="notes-input" class="notes-area" maxlength="4900" placeholder="Anote aprendizados, ajustes de rota e evidências importantes de 2027..."></textarea>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (() => {
+      const API_BASE = 'https://financas-donis.donisgtr.workers.dev';
+      const PASS_KEY = 'metas_2027_token';
+      const THEME_KEY = 'curso.tema';
+      const DAYS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+      const FILTERS = [
+        { id: 'all', label: 'Todas' },
+        { id: 'Q1', label: 'Q1' },
+        { id: 'Q2', label: 'Q2' },
+        { id: 'Q3', label: 'Q3' },
+        { id: 'Q4', label: 'Q4' },
+        { id: 'sep' },
+        { id: 'pending', label: 'Pendentes' },
+        { id: 'done', label: 'Concluídas' }
+      ];
+
+      let token = '';
+      let state = null;
+      let saveTimer = null;
+      let confirmReset = false;
+
+      // Theme (syncs with main site preference)
+      function initTheme() {
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(THEME_KEY)); } catch {}
+        const dark = saved === 'dark' || saved === 'light'
+          ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      }
+      initTheme();
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, JSON.stringify(next)); } catch {}
+      });
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function setSyncStatus(mode, text) {
+        const badge = document.getElementById('sync-badge');
+        badge.className = 'sync-badge' + (mode === 'saving' ? ' sync-saving' : mode === 'error' ? ' sync-error' : '');
+        document.getElementById('sync-text').textContent = text;
+      }
+
+      function scheduleSave() {
+        setSyncStatus('saving', 'Salvando...');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(pushState, 550);
+      }
+
+      async function pushState() {
+        if (!token || !state) return;
+        try {
+          const res = await fetch(`${API_BASE}/api/metas`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ state })
+          });
+          if (res.status === 401) {
+            logout('Sessão expirada. Entre novamente.');
+            return;
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncStatus('ok', 'Sincronizado');
+        } catch {
+          setSyncStatus('error', 'Erro ao salvar');
+        }
+      }
+
+      async function fetchState(pass) {
+        const res = await fetch(`${API_BASE}/api/metas`, {
+          headers: { 'Authorization': `Bearer ${pass}` }
+        });
+        if (res.status === 401) throw new Error('senha_incorreta');
+        if (res.status === 429) throw new Error('muitas_tentativas');
+        if (!res.ok) throw new Error('erro_servidor');
+        return res.json();
+      }
+
+      function emptyState() {
+        return { filterQuarter: 'all', pillars: [], habits: [], notes: '' };
+      }
+
+      function showApp() {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        renderAll();
+      }
+
+      function logout(msg) {
+        localStorage.removeItem(PASS_KEY);
+        sessionStorage.removeItem(PASS_KEY);
+        token = '';
+        state = null;
+        document.getElementById('app-screen').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('login-pass').value = '';
+        const err = document.getElementById('login-error');
+        if (msg) {
+          err.textContent = msg;
+          err.classList.remove('hidden');
+        } else {
+          err.classList.add('hidden');
+        }
+      }
+
+      function renderSummary() {
+        let total = 0, done = 0;
+        const qStats = { Q1: [0, 0], Q2: [0, 0], Q3: [0, 0], Q4: [0, 0] };
+        for (const p of state.pillars) {
+          for (const t of p.tasks) {
+            total++;
+            if (t.done) done++;
+            if (qStats[t.quarter]) {
+              qStats[t.quarter][1]++;
+              if (t.done) qStats[t.quarter][0]++;
+            }
+          }
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('kpi-count').textContent = `${done} / ${total}`;
+        document.getElementById('kpi-pct').textContent = `${pct}%`;
+        const bar = document.getElementById('kpi-bar');
+        bar.style.width = `${pct}%`;
+        bar.className = 'bar-fill' + (pct === 100 && total > 0 ? ' done' : '');
+
+        document.getElementById('q-strip').innerHTML = ['Q1', 'Q2', 'Q3', 'Q4'].map(q => {
+          const [d, tot] = qStats[q];
+          return `<div class="q-chip"><span>${q}</span><strong>${d}/${tot}</strong></div>`;
+        }).join('');
+
+        const habits = state.habits || [];
+        let hit = 0;
+        for (const h of habits) {
+          const count = (h.days || []).filter(Boolean).length;
+          if (count >= h.target) hit++;
+        }
+        document.getElementById('kpi-habits').textContent = `${hit} / ${habits.length}`;
+        document.getElementById('kpi-habits-sub').textContent =
+          habits.length && hit === habits.length ? 'Semana fechada com 100%!' : 'Metas semanais batidas';
+      }
+
+      function renderFilters() {
+        const nav = document.getElementById('filter-nav');
+        const cur = state.filterQuarter || 'all';
+        nav.innerHTML = FILTERS.map(f => {
+          if (f.id === 'sep') return '<span class="nav-sep"></span>';
+          return `<button type="button" data-filter="${f.id}" class="pill ${cur === f.id ? 'active' : ''}">${f.label}</button>`;
+        }).join('');
+        nav.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filterQuarter = btn.dataset.filter;
+            renderFilters();
+            renderPillars();
+          });
+        });
+      }
+
+      function populatePillarSelect() {
+        const sel = document.getElementById('new-pillar');
+        sel.innerHTML = state.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.category)} — ${esc(p.title)}</option>`).join('');
+      }
+
+      function matchesFilter(t) {
+        const f = state.filterQuarter || 'all';
+        if (f === 'all') return true;
+        if (f === 'pending') return !t.done;
+        if (f === 'done') return t.done;
+        return t.quarter === f;
+      }
+
+      function renderPillars() {
+        const wrap = document.getElementById('pillars-wrap');
+        let html = '';
+
+        for (const p of state.pillars) {
+          const allCount = p.tasks.length;
+          const doneCount = p.tasks.filter(t => t.done).length;
+          const pct = allCount ? Math.round((doneCount / allCount) * 100) : 0;
+          const visible = p.tasks.filter(matchesFilter);
+
+          if ((state.filterQuarter || 'all') !== 'all' && !visible.length) continue;
+
+          html += `
+            <section class="group-card" data-pillar="${esc(p.id)}">
+              <div class="group-head">
+                <div class="group-title-wrap">
+                  <div class="cat-tag">${esc(p.category)}</div>
+                  <div class="group-title">${esc(p.title)}</div>
+                  <div class="group-sub">${esc(p.summary)}</div>
+                </div>
+                <div class="group-meta tabular">
+                  <span>${doneCount}/${allCount}</span>
+                  <div class="mini-bar"><span style="width:${pct}%"></span></div>
+                </div>
+              </div>
+              ${visible.length ? visible.map(t => `
+                <div class="task-row ${t.done ? 'task-done' : ''}" data-task="${esc(t.id)}">
+                  <input type="checkbox" class="chk inp-done" ${t.done ? 'checked' : ''} aria-label="Concluir meta" />
+                  <div class="task-main">
+                    <input type="text" class="task-title inp-title" maxlength="280" value="${esc(t.title)}" aria-label="Título da meta" />
+                    <input type="text" class="task-note inp-note" maxlength="450" value="${esc(t.note || '')}" placeholder="Adicionar nota ou evidência..." aria-label="Nota" />
+                  </div>
+                  <select class="q-select inp-q" aria-label="Trimestre">
+                    ${['Q1', 'Q2', 'Q3', 'Q4', 'Ano'].map(q => `<option value="${q}" ${t.quarter === q ? 'selected' : ''}>${q}</option>`).join('')}
+                  </select>
+                  <button type="button" class="icon-btn del btn-del-task" title="Remover meta">×</button>
+                </div>
+              `).join('') : `<div style="padding:12px 14px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--muted);">Nenhuma meta neste filtro.</div>`}
+            </section>
+          `;
+        }
+
+        if (!html) {
+          html = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Nenhuma meta encontrada para este filtro.</div>`;
+        }
+        wrap.innerHTML = html;
+      }
+
+      function renderHabits() {
+        const list = document.getElementById('habits-list');
+        const habits = state.habits || [];
+        if (!habits.length) {
+          list.innerHTML = `<div style="padding:12px 14px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--muted);">Nenhum hábito cadastrado.</div>`;
+          return;
+        }
+        list.innerHTML = habits.map(h => {
+          const count = (h.days || []).filter(Boolean).length;
+          const hit = count >= h.target;
+          return `
+            <div class="habit-row" data-habit="${esc(h.id)}">
+              <input type="text" class="habit-name inp-habit-title" maxlength="120" value="${esc(h.title)}" aria-label="Nome do hábito" />
+              <div class="habit-days">
+                ${DAYS.map((d, idx) => `<button type="button" class="day-btn ${h.days && h.days[idx] ? 'on' : ''}" data-day="${idx}" title="Dia ${idx + 1}">${d}</button>`).join('')}
+              </div>
+              <span class="habit-count tabular ${hit ? 'hit' : ''}">${count}/${h.target}</span>
+              <button type="button" class="icon-btn del btn-del-habit" title="Remover hábito">×</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderNotes() {
+        const el = document.getElementById('notes-input');
+        if (document.activeElement !== el) {
+          el.value = state.notes || '';
+        }
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderFilters();
+        populatePillarSelect();
+        renderPillars();
+        renderHabits();
+        renderNotes();
+      }
+
+      // Event Delegation: Pillars & Tasks
+      document.getElementById('pillars-wrap').addEventListener('change', e => {
+        const row = e.target.closest('.task-row');
+        const sec = e.target.closest('[data-pillar]');
+        if (!row || !sec) return;
+        const p = state.pillars.find(x => x.id === sec.dataset.pillar);
+        const t = p && p.tasks.find(x => x.id === row.dataset.task);
+        if (!t) return;
+
+        if (e.target.classList.contains('inp-done')) {
+          t.done = e.target.checked;
+          scheduleSave();
+          renderSummary();
+          renderPillars();
+        } else if (e.target.classList.contains('inp-q')) {
+          t.quarter = e.target.value;
+          scheduleSave();
+          renderSummary();
+          renderPillars();
+        }
+      });
+
+      document.getElementById('pillars-wrap').addEventListener('input', e => {
+        const row = e.target.closest('.task-row');
+        const sec = e.target.closest('[data-pillar]');
+        if (!row || !sec) return;
+        const p = state.pillars.find(x => x.id === sec.dataset.pillar);
+        const t = p && p.tasks.find(x => x.id === row.dataset.task);
+        if (!t) return;
+
+        if (e.target.classList.contains('inp-title')) {
+          t.title = e.target.value;
+          scheduleSave();
+        } else if (e.target.classList.contains('inp-note')) {
+          t.note = e.target.value;
+          scheduleSave();
+        }
+      });
+
+      document.getElementById('pillars-wrap').addEventListener('click', e => {
+        if (!e.target.classList.contains('btn-del-task')) return;
+        const row = e.target.closest('.task-row');
+        const sec = e.target.closest('[data-pillar]');
+        const p = state.pillars.find(x => x.id === sec.dataset.pillar);
+        if (!p) return;
+        p.tasks = p.tasks.filter(x => x.id !== row.dataset.task);
+        scheduleSave();
+        renderSummary();
+        renderPillars();
+        toast('Meta removida');
+      });
+
+      // Add Goal
+      document.getElementById('btn-add').addEventListener('click', () => {
+        const form = document.getElementById('add-form');
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) {
+          populatePillarSelect();
+          document.getElementById('new-title').focus();
+        }
+      });
+
+      document.getElementById('btn-cancel-add').addEventListener('click', () => {
+        document.getElementById('add-form').classList.add('hidden');
+      });
+
+      document.getElementById('add-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('new-title').value.trim();
+        const pillarId = document.getElementById('new-pillar').value;
+        const quarter = document.getElementById('new-quarter').value;
+        const note = document.getElementById('new-note').value.trim();
+        if (!title) return;
+        const p = state.pillars.find(x => x.id === pillarId) || state.pillars[0];
+        if (!p) return;
+        p.tasks.push({
+          id: 't-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+          quarter,
+          done: false,
+          title,
+          note
+        });
+        document.getElementById('new-title').value = '';
+        document.getElementById('new-note').value = '';
+        document.getElementById('add-form').classList.add('hidden');
+        scheduleSave();
+        renderSummary();
+        renderPillars();
+        toast('Meta adicionada');
+      });
+
+      // Habits
+      document.getElementById('habits-list').addEventListener('click', e => {
+        const row = e.target.closest('.habit-row');
+        if (!row) return;
+        const h = (state.habits || []).find(x => x.id === row.dataset.habit);
+        if (!h) return;
+
+        if (e.target.classList.contains('day-btn')) {
+          const idx = Number(e.target.dataset.day);
+          h.days[idx] = !h.days[idx];
+          scheduleSave();
+          renderSummary();
+          renderHabits();
+        } else if (e.target.classList.contains('btn-del-habit')) {
+          state.habits = state.habits.filter(x => x.id !== h.id);
+          scheduleSave();
+          renderSummary();
+          renderHabits();
+          toast('Hábito removido');
+        }
+      });
+
+      document.getElementById('habits-list').addEventListener('input', e => {
+        if (!e.target.classList.contains('inp-habit-title')) return;
+        const row = e.target.closest('.habit-row');
+        const h = (state.habits || []).find(x => x.id === row.dataset.habit);
+        if (!h) return;
+        h.title = e.target.value;
+        scheduleSave();
+      });
+
+      document.getElementById('btn-add-habit').addEventListener('click', () => {
+        const form = document.getElementById('habit-form');
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) document.getElementById('new-habit-title').focus();
+      });
+
+      document.getElementById('btn-cancel-habit').addEventListener('click', () => {
+        document.getElementById('habit-form').classList.add('hidden');
+      });
+
+      document.getElementById('habit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('new-habit-title').value.trim();
+        const target = Math.min(7, Math.max(1, Number(document.getElementById('new-habit-target').value) || 4));
+        if (!title) return;
+        state.habits = state.habits || [];
+        state.habits.push({
+          id: 'h-' + Date.now().toString(36),
+          title,
+          target,
+          days: [false, false, false, false, false, false, false]
+        });
+        document.getElementById('new-habit-title').value = '';
+        document.getElementById('habit-form').classList.add('hidden');
+        scheduleSave();
+        renderSummary();
+        renderHabits();
+        toast('Hábito adicionado');
+      });
+
+      document.getElementById('btn-new-week').addEventListener('click', () => {
+        for (const h of state.habits || []) {
+          h.days = [false, false, false, false, false, false, false];
+        }
+        scheduleSave();
+        renderSummary();
+        renderHabits();
+        toast('Semana zerada');
+      });
+
+      // Notes
+      document.getElementById('notes-input').addEventListener('input', e => {
+        state.notes = e.target.value;
+        scheduleSave();
+      });
+
+      // Reset (2-step confirm)
+      document.getElementById('btn-reset').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-reset');
+        if (!confirmReset) {
+          confirmReset = true;
+          btn.textContent = 'Confirmar?';
+          setTimeout(() => { confirmReset = false; btn.textContent = 'Resetar'; }, 3500);
+          return;
+        }
+        confirmReset = false;
+        btn.textContent = 'Resetar';
+        setSyncStatus('saving', 'Resetando...');
+        try {
+          const res = await fetch(`${API_BASE}/api/metas/reset`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (!res.ok) throw new Error();
+          const data = await res.json();
+          state = data.state || emptyState();
+          setSyncStatus('ok', 'Sincronizado');
+          renderAll();
+          toast('Plano restaurado para o original');
+        } catch {
+          setSyncStatus('error', 'Erro ao resetar');
+          toast('Não foi possível resetar');
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => logout(''));
+
+      // Login
+      async function tryLogin(pass, remember) {
+        const btn = document.getElementById('login-btn');
+        const err = document.getElementById('login-error');
+        err.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Verificando...';
+        try {
+          const data = await fetchState(pass);
+          token = pass;
+          state = data.state || emptyState();
+          if (remember) {
+            localStorage.setItem(PASS_KEY, pass);
+            sessionStorage.removeItem(PASS_KEY);
+          } else {
+            sessionStorage.setItem(PASS_KEY, pass);
+            localStorage.removeItem(PASS_KEY);
+          }
+          setSyncStatus('ok', 'Sincronizado');
+          showApp();
+        } catch (e) {
+          const msg = e.message === 'senha_incorreta'
+            ? 'Senha incorreta.'
+            : e.message === 'muitas_tentativas'
+            ? 'Muitas tentativas. Aguarde 15 minutos.'
+            : 'Erro ao conectar na Cloudflare.';
+          err.textContent = msg;
+          err.classList.remove('hidden');
+          localStorage.removeItem(PASS_KEY);
+          sessionStorage.removeItem(PASS_KEY);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Entrar';
+        }
+      }
+
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const pass = document.getElementById('login-pass').value;
+        const remember = document.getElementById('login-remember').checked;
+        if (pass) tryLogin(pass, remember);
+      });
+
+      const savedToken = localStorage.getItem(PASS_KEY) || sessionStorage.getItem(PASS_KEY);
+      if (savedToken) {
+        tryLogin(savedToken, Boolean(localStorage.getItem(PASS_KEY)));
+      }
+    })();
+  </script>
+</body>
+</html>
