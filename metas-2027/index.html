@@ -244,7 +244,7 @@
       margin-top: 10px;
     }
 
-    /* Pillar Groups */
+    /* Pillar Groups (Accordions) */
     .group-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -255,11 +255,18 @@
       padding: 12px 14px;
       background: var(--surface);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      transition: background 0.15s;
     }
+    .group-head::-webkit-details-marker { display: none; }
+    .group-head:hover { background: var(--hover); }
+    .group-card:not([open]) > .group-head { background: var(--card); }
+    .group-card:not([open]) > .group-head:hover { background: var(--hover); }
     .group-title-wrap { min-width: 0; flex: 1; }
     .cat-tag {
       display: inline-block;
@@ -280,11 +287,19 @@
       font-weight: 600;
       flex-shrink: 0;
     }
+    .chev {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .group-card[open] > .group-head .chev { transform: rotate(180deg); }
     .mini-bar {
-      width: 64px;
+      width: 56px;
       height: 6px;
       border-radius: 999px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       overflow: hidden;
     }
@@ -511,7 +526,10 @@
     </section>
 
     <!-- FILTER NAV -->
-    <nav id="filter-nav" class="filter-nav" aria-label="Filtrar metas"></nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <nav id="filter-nav" class="filter-nav" aria-label="Filtrar metas" style="padding-bottom:0;"></nav>
+      <button id="btn-toggle-all" type="button" class="btn" style="flex-shrink:0;">Expandir tudo</button>
+    </div>
 
     <!-- ADD GOAL FORM -->
     <form id="add-form" class="card add-form hidden">
@@ -552,13 +570,19 @@
     <main id="pillars-wrap" class="stack"></main>
 
     <!-- HABITS -->
-    <section class="group-card">
-      <div class="group-head">
+    <details id="sec-habits" class="group-card">
+      <summary class="group-head">
         <div class="group-title-wrap">
           <div class="cat-tag">Consistência</div>
           <div class="group-title">Hábitos da Semana</div>
-          <div class="group-sub">Marque os dias cumpridos (Seg a Dom) e acompanhe se bateu a meta semanal</div>
+          <div class="group-sub">Marque os dias cumpridos (Seg a Dom) e acompanhe a meta semanal</div>
         </div>
+        <div class="group-meta">
+          <span id="habits-badge" class="tabular" style="color:var(--muted);">0/0</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </summary>
+      <div style="padding:8px 14px;border-top:1px solid var(--border-soft);display:flex;justify-content:flex-end;gap:6px;">
         <button id="btn-add-habit" type="button" class="btn">+ Hábito</button>
       </div>
       <form id="habit-form" class="hidden" style="padding:10px 14px;border-top:1px solid var(--border-soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -571,16 +595,24 @@
         <button id="btn-cancel-habit" type="button" class="btn">Cancelar</button>
       </form>
       <div id="habits-list"></div>
-    </section>
+    </details>
 
     <!-- NOTES -->
-    <section class="card">
-      <div class="card-head">
-        <strong style="color:var(--fg);font-size:13px;">Notas &amp; Revisões Trimestrais</strong>
-        <span>Auto-salvo na Cloudflare</span>
+    <details id="sec-notes" class="group-card">
+      <summary class="group-head">
+        <div class="group-title-wrap">
+          <div class="cat-tag">Revisão</div>
+          <div class="group-title">Notas &amp; Revisões Trimestrais</div>
+          <div class="group-sub">Aprendizados, ajustes de rota e evidências importantes de 2027</div>
+        </div>
+        <div class="group-meta">
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </summary>
+      <div style="padding:10px 14px 14px;border-top:1px solid var(--border-soft);">
+        <textarea id="notes-input" class="notes-area" style="margin-top:0;" maxlength="4900" placeholder="Anote aprendizados, ajustes de rota e evidências importantes de 2027..."></textarea>
       </div>
-      <textarea id="notes-input" class="notes-area" maxlength="4900" placeholder="Anote aprendizados, ajustes de rota e evidências importantes de 2027..."></textarea>
-    </section>
+    </details>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -606,6 +638,7 @@
       let state = null;
       let saveTimer = null;
       let confirmReset = false;
+      const openPillars = new Set();
 
       // Theme (syncs with main site preference)
       function initTheme() {
@@ -740,8 +773,14 @@
           if (count >= h.target) hit++;
         }
         document.getElementById('kpi-habits').textContent = `${hit} / ${habits.length}`;
+        document.getElementById('habits-badge').textContent = `${hit}/${habits.length}`;
         document.getElementById('kpi-habits-sub').textContent =
           habits.length && hit === habits.length ? 'Semana fechada com 100%!' : 'Metas semanais batidas';
+      }
+
+      function updateToggleAllLabel() {
+        const allOpen = state && state.pillars.length > 0 && state.pillars.every(p => openPillars.has(p.id));
+        document.getElementById('btn-toggle-all').textContent = allOpen ? 'Recolher tudo' : 'Expandir tudo';
       }
 
       function renderFilters() {
@@ -754,8 +793,12 @@
         nav.querySelectorAll('button').forEach(btn => {
           btn.addEventListener('click', () => {
             state.filterQuarter = btn.dataset.filter;
+            if (state.filterQuarter !== 'all') {
+              for (const p of state.pillars) openPillars.add(p.id);
+            }
             renderFilters();
             renderPillars();
+            updateToggleAllLabel();
           });
         });
       }
@@ -785,9 +828,10 @@
 
           if ((state.filterQuarter || 'all') !== 'all' && !visible.length) continue;
 
+          const isOpen = openPillars.has(p.id);
           html += `
-            <section class="group-card" data-pillar="${esc(p.id)}">
-              <div class="group-head">
+            <details class="group-card" data-pillar="${esc(p.id)}" ${isOpen ? 'open' : ''}>
+              <summary class="group-head">
                 <div class="group-title-wrap">
                   <div class="cat-tag">${esc(p.category)}</div>
                   <div class="group-title">${esc(p.title)}</div>
@@ -796,8 +840,9 @@
                 <div class="group-meta tabular">
                   <span>${doneCount}/${allCount}</span>
                   <div class="mini-bar"><span style="width:${pct}%"></span></div>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
-              </div>
+              </summary>
               ${visible.length ? visible.map(t => `
                 <div class="task-row ${t.done ? 'task-done' : ''}" data-task="${esc(t.id)}">
                   <input type="checkbox" class="chk inp-done" ${t.done ? 'checked' : ''} aria-label="Concluir meta" />
@@ -811,7 +856,7 @@
                   <button type="button" class="icon-btn del btn-del-task" title="Remover meta">×</button>
                 </div>
               `).join('') : `<div style="padding:12px 14px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--muted);">Nenhuma meta neste filtro.</div>`}
-            </section>
+            </details>
           `;
         }
 
@@ -819,6 +864,15 @@
           html = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Nenhuma meta encontrada para este filtro.</div>`;
         }
         wrap.innerHTML = html;
+        wrap.querySelectorAll('details[data-pillar]').forEach(det => {
+          det.addEventListener('toggle', () => {
+            const id = det.dataset.pillar;
+            if (det.open) openPillars.add(id);
+            else openPillars.delete(id);
+            updateToggleAllLabel();
+          });
+        });
+        updateToggleAllLabel();
       }
 
       function renderHabits() {
@@ -942,6 +996,7 @@
           title,
           note
         });
+        openPillars.add(p.id);
         document.getElementById('new-title').value = '';
         document.getElementById('new-note').value = '';
         document.getElementById('add-form').classList.add('hidden');
@@ -949,6 +1004,20 @@
         renderSummary();
         renderPillars();
         toast('Meta adicionada');
+      });
+
+      document.getElementById('btn-toggle-all').addEventListener('click', () => {
+        const allOpen = state.pillars.length > 0 && state.pillars.every(p => openPillars.has(p.id));
+        if (allOpen) {
+          openPillars.clear();
+          document.getElementById('sec-habits').open = false;
+          document.getElementById('sec-notes').open = false;
+        } else {
+          for (const p of state.pillars) openPillars.add(p.id);
+          document.getElementById('sec-habits').open = true;
+          document.getElementById('sec-notes').open = true;
+        }
+        renderPillars();
       });
 
       // Habits
