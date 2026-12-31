@@ -167,7 +167,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .course-section{margin:0 0 72px;padding:30px 32px 32px;border:1px solid var(--line);border-radius:24px;background:var(--soft)}
 .course-section>h2{margin:0 0 22px;font-size:24px}
-.course-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .course-card{display:flex;align-items:flex-start;flex-direction:column;min-height:230px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 .course-card.main{border-color:var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 75%)}
 .course-kicker{color:var(--accent-ink);font-size:11px;font-weight:800;letter-spacing:.12em}
@@ -253,6 +253,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
       <h3 data-i="120">Mentoria em OutSystems</h3>
       <p data-i="121">Acompanhamento individual para tirar dúvidas e avançar no seu projeto.</p>
       <a class="btn alt" data-i="122" href="#contato">Conversar no LinkedIn</a>
+    </article>
+    <article class="course-card ai">
+      <span class="course-kicker" data-i="123">NOVA PREPARAÇÃO</span>
+      <h3 data-i="124">Agentic AI Specialist</h3>
+      <p data-i="125">Preparação para a certificação de agentes de IA da OutSystems.</p>
+      <a class="btn alt" data-i="126" href="agentic-ai/">Ver preparação</a>
     </article>
   </div>
 </section>
@@ -572,6 +578,10 @@ EN[119] = "MENTORSHIP";
 EN[120] = "OutSystems mentorship";
 EN[121] = "One-on-one support to answer questions and move your project forward.";
 EN[122] = "Talk on LinkedIn";
+EN[123] = "NEW PREPARATION";
+EN[124] = "Agentic AI Specialist";
+EN[125] = "Preparation for the OutSystems AI agent certification.";
+EN[126] = "View preparation";
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
   en: ['Donis Sousa | OutSystems, courses and mentorship', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Programming courses, mentorship, personal projects and contact.', 'Main menu', 'Photo of Donis Sousa']
