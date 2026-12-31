@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donis Sousa | OutSystems e projetos pessoais</title>
-<meta name="description" content="Donis Sousa, Especialista Sênior em OutSystems em São Paulo. Projetos pessoais, certificações e contato.">
+<title>Donis Sousa | OutSystems, cursos e mentoria</title>
+<meta name="description" content="Donis Sousa, Especialista Sênior em OutSystems em São Paulo. Cursos de programação, mentoria, projetos pessoais e contato.">
 <meta property="og:title" content="Donis Sousa">
-<meta property="og:description" content="Especialista Sênior em OutSystems. Projetos pessoais, certificações e contato.">
+<meta property="og:description" content="Especialista Sênior em OutSystems. Cursos de programação, mentoria e projetos pessoais.">
 <meta property="og:image" content="https://donisgtr.github.io/perfil.jpg">
 <link rel="icon" href="perfil.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,6 +165,21 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   section{margin-top:56px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.course-section{margin:0 0 72px;padding:30px 32px 32px;border:1px solid var(--line);border-radius:24px;background:var(--soft)}
+.course-section>h2{margin:0 0 22px;font-size:24px}
+.course-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+.course-card{display:flex;align-items:flex-start;flex-direction:column;min-height:230px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.course-card.main{border-color:var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 75%)}
+.course-kicker{color:var(--accent-ink);font-size:11px;font-weight:800;letter-spacing:.12em}
+.course-card h3{margin:12px 0 8px;font-size:22px;letter-spacing:-.025em}
+.course-card p{max-width:44ch;margin:0 0 16px;font-size:14px}
+.course-price{display:flex;align-items:baseline;gap:10px;margin:0 0 17px}
+.course-price strong{font-size:28px;letter-spacing:-.04em;color:var(--accent-ink)}
+.course-price span{font-size:12px;color:var(--muted)}
+.course-card .btn{margin-top:auto}
+.course-card.mentor{background:var(--surface)}
+@media(max-width:820px){.course-section{padding:24px 20px}.course-grid{grid-template-columns:1fr}.course-card{min-height:0}.course-card .btn{margin-top:12px}}
+@media(max-width:560px){.course-section{padding:20px 15px;border-radius:18px}.course-section>h2{font-size:22px}.course-card{padding:20px}.course-card h3{font-size:20px}.course-price{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -188,6 +203,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   <header class="side">
     <a class="me" href="#inicio"><img src="perfil.jpg" alt="" width="42" height="42"><span>Donis Sousa<small data-i="1">São Paulo, Brasil</small></span></a>
     <nav class="nav" aria-label="Menu principal">
+      <a href="#cursos"><svg class="i"><use href="#grid"/></svg><span data-i="112">Cursos</span></a>
       <a href="#projetos"><svg class="i"><use href="#grid"/></svg><span data-i="2">Projetos</span></a>
       <a href="#ia"><svg class="i"><use href="#spark"/></svg><span data-i="79">IA</span></a>
       <a href="#sobre"><svg class="i"><use href="#user"/></svg><span data-i="3">Sobre mim</span></a>
@@ -209,9 +225,9 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
       <div class="hero">
         <div>
           <h1 data-i="5">Trabalho com OutSystems e crio ferramentas para o dia a dia</h1>
-          <p data-i="6">Sou o Donis, Especialista Sênior em OutSystems na Bosch. Aqui você encontra os projetos que faço por conta própria. São gratuitos e não pedem cadastro.</p>
+          <p data-i="6">Sou o Donis, Especialista Sênior em OutSystems na Bosch. Aqui você encontra meus projetos pessoais, conteúdos e cursos de programação.</p>
           <div class="row">
-            <a data-i="7" class="btn" href="#projetos">Ver projetos</a>
+            <a data-i="7" class="btn" href="#cursos">Ver cursos e mentoria</a>
             <a data-i="8" class="btn alt" href="#contato">Entrar em contato</a>
           </div>
           <div class="row social">
@@ -222,20 +238,30 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
         <img src="perfil.jpg" alt="Foto de Donis Sousa" width="200" height="200">
       </div>
 
+<section id="cursos" class="course-section">
+  <h2 data-i="113">Curso e mentoria</h2>
+  <div class="course-grid">
+    <article class="course-card main">
+      <span class="course-kicker" data-i="114">CURSO ONLINE</span>
+      <h3 data-i="115">Donis Academy</h3>
+      <p data-i="116">Aprenda programação com aulas práticas. Comece grátis e avance para o curso completo.</p>
+      <div class="course-price"><strong>R$ 200</strong><span data-i="117">curso completo · 7 aulas grátis</span></div>
+      <a class="btn" data-i="118" href="donis-academy/">Conhecer o curso</a>
+    </article>
+    <article class="course-card mentor">
+      <span class="course-kicker" data-i="119">MENTORIA</span>
+      <h3 data-i="120">Mentoria em OutSystems</h3>
+      <p data-i="121">Acompanhamento individual para tirar dúvidas e avançar no seu projeto.</p>
+      <a class="btn alt" data-i="122" href="#contato">Conversar no LinkedIn</a>
+    </article>
+  </div>
+</section>
+
       <section id="projetos">
         <h2 data-i="104">Projetos / Produtos</h2>
         <div class="theme-group">
-          <h3 data-i="10">Curso de inglês de graça que funciona</h3>
+          <h3 data-i="10">Produtos</h3>
           <div class="projects">
-          <details class="item">
-            <summary><h4 data-i="22">Curso de Inglês: página de aulas</h4><svg class="i"><use href="#chev"/></svg></summary>
-            <div class="open">
-              <p data-i="23">Página de curso online com módulos, aulas em vídeo e progresso. Ainda em construção: as aulas são de exemplo.</p>
-              <a data-i="24" class="btn" href="meu-curso/">Abrir o curso</a>
-            <h5 data-i="18">Como funciona</h5>
-              <p data-i="25">Escolha uma aula no menu e marque como concluída para acompanhar o progresso, que fica salvo só no seu navegador.</p>
-            </div>
-          </details>
           <details class="item">
             <summary><h4 data-i="50">Bot WhatsApp: cofre de frases (FrasesZap)</h4><svg class="i"><use href="#chev"/></svg></summary>
             <div class="open">
@@ -425,11 +451,11 @@ const EN = [
   "About me",
   "Contact",
   "I work with OutSystems and build everyday tools",
-  "I'm Donis, a Senior OutSystems Specialist at Bosch. Here you'll find the projects I build on my own. They're free and need no sign-up.",
-  "See projects",
+  "I'm Donis, a Senior OutSystems Specialist at Bosch. Here you'll find my personal projects, programming content, and courses.",
+  "Explore courses and mentorship",
   "Get in touch",
   "DonisCodes on YouTube",
-  "A free English course that works",
+  "Products",
   "Tools",
   "Automation",
   "Everyday life",
@@ -532,9 +558,23 @@ const EN = [
   "Quarterly plan, goals and habit tracker (password-protected)",
   "English phrases"
 ];
+EN[111] = "English phrases";
+EN[10] = "Products";
+EN[7] = "Explore courses and mentorship";
+EN[112] = "Courses";
+EN[113] = "Course and mentorship";
+EN[114] = "ONLINE COURSE";
+EN[115] = "Donis Academy";
+EN[116] = "Learn programming with practical lessons. Start for free and continue with the full course.";
+EN[117] = "full course · 7 free lessons";
+EN[118] = "Explore the course";
+EN[119] = "MENTORSHIP";
+EN[120] = "OutSystems mentorship";
+EN[121] = "One-on-one support to answer questions and move your project forward.";
+EN[122] = "Talk on LinkedIn";
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
-  en: ['Donis Sousa | OutSystems and personal projects', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Personal projects, certifications and contact.', 'Main menu', 'Photo of Donis Sousa']
+  en: ['Donis Sousa | OutSystems, courses and mentorship', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Programming courses, mentorship, personal projects and contact.', 'Main menu', 'Photo of Donis Sousa']
 };
 const texts = [...document.querySelectorAll('[data-i]')].map(el => ({ el, pt: el.innerHTML, en: EN[el.dataset.i] }));
 let lang = new URLSearchParams(location.search).get('lang');
