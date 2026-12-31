@@ -218,6 +218,19 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
 .course-card{align-items:stretch}
 @media(min-width:1101px){.course-card:not(.main){padding-bottom:calc(clamp(16px,1.6vw,24px) + 35px)}}
 @media(max-width:500px){.hero h1{font-size:clamp(31px,9vw,42px)}}
+
+.hero{margin-bottom:32px}
+.hero p{margin:18px 0;font-weight:700;color:var(--ink)}
+.course-section{margin-bottom:32px}
+.more{margin:0;border-top:1px solid var(--line)}
+.more>details>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:18px 0;list-style:none}
+.more>details>summary::-webkit-details-marker{display:none}
+.more>details>summary:after{content:"+";color:var(--accent-ink);font-size:24px}
+.more>details[open]>summary:after{content:"−"}
+.more>details>summary h2{font-size:18px}
+.more>details[open]{padding-bottom:24px}
+.contact{margin-top:24px}
+@media(max-width:820px){.course-card{padding:16px}.course-section{padding-top:18px}}
 </style>
 </head>
 <body>
@@ -236,14 +249,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
   <symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
 </svg>
 
-<a data-i="0" class="skip" href="#projetos">Ir para os projetos</a>
+<a data-i="0" class="skip" href="#cursos">Ir para os produtos</a>
 <div class="shell">
   <header class="side">
     <a class="me" href="#inicio"><img src="perfil.jpg" alt="" width="42" height="42"><span>Donis Sousa<small data-i="1">São Paulo, Brasil</small></span></a>
     <nav class="nav" aria-label="Menu principal">
-      <a href="#cursos"><svg class="i"><use href="#grid"/></svg><span data-i="112">Cursos</span></a>
-      <a href="#projetos"><svg class="i"><use href="#grid"/></svg><span data-i="2">Projetos</span></a>
-      <a href="#ia"><svg class="i"><use href="#spark"/></svg><span data-i="79">IA</span></a>
+      <a href="#cursos"><svg class="i"><use href="#grid"/></svg><span data-i="112">Produtos</span></a>
       <a href="#sobre"><svg class="i"><use href="#user"/></svg><span data-i="3">Sobre mim</span></a>
       <a href="#contato"><svg class="i"><use href="#mail"/></svg><span data-i="4">Contato</span></a>
     </nav>
@@ -258,49 +269,43 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
     <div class="in">
       <div class="hero">
         <div>
-          <div class="course-kicker">DONIS ACADEMY</div><h1 data-i="127">Economize com assinaturas e crie seu próprio app com IA</h1>
-          <div class="role" data-i="5">Com Donis Sousa, especialista sênior em OutSystems na Bosch</div>
-          <p data-i="6">Aprenda a criar um app de finanças pessoais no OutSystems com o apoio do Claude Code. Experimente as 7 primeiras aulas grátis. O curso completo custa R$ 200.</p>
+          <div class="course-kicker">DONIS ACADEMY · OUTSYSTEMS</div><h1 data-i="127">Economize com assinaturas e crie seu próprio app com IA</h1>
+          <p data-i="6">Curso de OutSystems · 36 aulas · R$ 200</p>
           <div class="row">
             <a data-i="7" class="btn" href="https://donisgtr.github.io/meu-curso/#aulas">Começar as 7 aulas grátis</a>
-            <a data-i="8" class="btn alt" href="#cursos">Comparar opções</a>
-          </div>
-          <div class="row social">
-            <a href="https://www.outsystems.com/profile/1wrljjjtyv/overview" target="_blank" rel="noopener"><svg class="i"><use href="#award"/></svg>OutSystems Champion</a>
-            <a href="https://www.youtube.com/@doniscodes" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg><span data-i="9">Canal DonisCodes no YouTube</span></a>
+            <a data-i="8" class="btn alt" href="#cursos">Ver produtos</a>
           </div>
         </div>
         <div class="portrait"><img src="perfil.jpg" alt="Foto de Donis Sousa" width="260" height="260" fetchpriority="high"></div>
       </div>
 
 <section id="cursos" class="course-section">
-  <h2 data-i="113">Qual é o seu próximo passo?</h2>
+  <h2 data-i="113">Curso, mentoria e certificação</h2>
   <div class="course-grid">
     <article class="course-card main">
       <span class="course-kicker" data-i="114">CURSO ONLINE</span>
       <h3 data-i="115">Curso de OutSystems</h3>
-      <p data-i="116">Para quem está começando. Aprenda a modelar dados, validar entradas e organizar a arquitetura do seu app em 7 módulos.</p>
-      <div class="course-price"><strong>R$ 200</strong><span data-i="117">curso completo</span></div>
-      <a class="btn" data-i="118" href="https://www.linkedin.com/in/donis-sousa">Pedir matrícula no LinkedIn</a>
+      <p data-i="116">Crie um app de finanças pessoais do zero.</p>
+      <div class="course-price"><strong>R$ 200</strong><span data-i="117">7 aulas grátis</span></div>
+      <a class="btn" data-i="118" href="https://www.linkedin.com/in/donis-sousa">Pedir matrícula</a>
       <a class="syllabus" data-i="128" href="https://donisgtr.github.io/meu-curso/#trilha">Ver as 36 aulas</a>
     </article>
     <article class="course-card mentor">
-      <span class="course-kicker" data-i="119">MENTORIA</span>
-      <h3 data-i="120">Mentoria em OutSystems</h3>
-      <p data-i="121">Já tem um projeto? Traga sua dúvida e trabalhe comigo, em uma sessão individual, para definir o próximo passo.</p>
-      <a class="btn alt" data-i="122" href="https://www.linkedin.com/in/donis-sousa">Conversar no LinkedIn</a>
+      <span class="course-kicker" data-i="119">INDIVIDUAL</span>
+      <h3 data-i="120">Mentoria</h3>
+      <p data-i="121">Resolva dúvidas do seu projeto comigo.</p>
+      <a class="btn alt" data-i="122" href="https://www.linkedin.com/in/donis-sousa">Falar no LinkedIn</a>
     </article>
     <article class="course-card ai">
       <span class="course-kicker" data-i="123">CERTIFICAÇÃO</span>
       <h3 data-i="124">Agentic AI Specialist</h3>
-      <p data-i="125">Vai fazer a prova? Revise IA generativa, RAG e a criação de agentes no OutSystems ODC.</p>
+      <p data-i="125">Prepare-se para a prova com foco em agentes de IA no ODC.</p>
       <a class="btn alt" data-i="126" href="agentic-ai/">Ver preparação</a>
     </article>
   </div>
 </section>
 
-      <section id="projetos">
-        <h2 data-i="104">Projetos / Produtos</h2>
+      <section id="projetos" class="more"><details><summary><h2 data-i="104">Projetos pessoais</h2></summary>
         <div class="theme-group">
           <h3 data-i="10">Produtos</h3>
           <div class="projects">
@@ -348,10 +353,9 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
           <div class="item soon"><div><h4 data-i="51">Transcrever reuniões</h4><p data-i="52">No lugar do Notion ou da tradução simultânea</p></div><span data-i="14">Em breve</span></div>
           </div>
         </div>
-      </section>
+      </details></section>
 
-      <section id="ia">
-        <h2 data-i="80">IA, Claude Code e OutSystems</h2>
+      <section id="ia" class="more"><details><summary><h2 data-i="80">Conteúdos sobre IA</h2></summary>
         <p class="lead" data-i="81">Acompanho como a IA muda o trabalho com OutSystems: agentes no ODC, o Mentor e o Claude Code conectado por MCP. Compartilho isso em vídeos e nos encontros do User Group São Paulo, que ajudo a organizar.</p>
         <div class="theme-group">
           <h3>Claude Code</h3>
@@ -428,10 +432,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
             <a class="item go" href="https://usergroups.outsystems.com/events/details/outsystems-inc-sao-paulo-presents-low-code-high-context-o-o11-agora-fala-com-a-sua-ia-com-beatriz-user-group-sao-paulo/" target="_blank" rel="noopener"><span><strong data-i="94">Low-Code, High-Context: o O11 agora fala com a sua IA</strong><small data-i="95">Com Beatriz, out. 2026</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </div>
-      </section>
+      </details></section>
 
-      <section id="sobre">
-        <h2 data-i="3">Sobre mim</h2>
+      <section id="sobre" class="more"><details><summary><h2 data-i="3">Sobre mim</h2></summary><div class="row social">
+            <a href="https://www.outsystems.com/profile/1wrljjjtyv/overview" target="_blank" rel="noopener"><svg class="i"><use href="#award"/></svg>OutSystems Champion</a>
+            <a href="https://www.youtube.com/@doniscodes" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg><span data-i="9">Canal DonisCodes no YouTube</span></a>
+          </div>
         <div class="about">
           <div>
             <p data-i="55">Trabalho com OutSystems há mais de 7 anos, hoje como Especialista Sênior na Bosch.</p>
@@ -465,11 +471,11 @@ pre{background:var(--soft);border-radius:12px;padding:14px;overflow-x:auto;line-
             </details>
           </div>
         </div>
-      </section>
+      </details></section>
 
       <section id="contato" class="contact">
         <h2 data-i="4">Contato</h2>
-        <p data-i="67">Quer falar sobre OutSystems ou algum dos projetos? Me mande uma mensagem no LinkedIn.</p>
+        <p data-i="67">Dúvidas sobre o curso ou a mentoria?</p>
         <div class="row">
           <a data-i="68" class="btn" href="https://www.linkedin.com/in/donis-sousa" target="_blank" rel="noopener">Falar no LinkedIn</a>
           <a data-i="69" class="btn alt" href="https://github.com/donisgtr" target="_blank" rel="noopener">Ver GitHub</a>
@@ -602,35 +608,44 @@ const EN = [
 ];
 EN[111] = "English phrases";
 EN[10] = "Products";
-EN[7] = "Explore courses and mentorship";
-EN[112] = "Courses";
-EN[113] = "Course and mentorship";
+
+
+
 EN[114] = "ONLINE COURSE";
 EN[115] = "OutSystems course";
-EN[116] = "Learn OutSystems through practical lessons, from the basics to building applications.";
-EN[117] = "full course · 7 free lessons";
-EN[118] = "View course";
-EN[119] = "MENTORSHIP";
-EN[120] = "OutSystems mentorship";
-EN[121] = "One-on-one support to answer questions and move your project forward.";
-EN[122] = "Talk on LinkedIn";
-EN[123] = "NEW PREPARATION";
+
+
+
+
+
+
+
+
 EN[124] = "Agentic AI Specialist";
-EN[125] = "Preparation for the OutSystems AI agent certification.";
-EN[126] = "View preparation";
+
+
 EN[5] = "With Donis Sousa, Senior OutSystems Specialist at Bosch";
-EN[6] = "Learn to build a personal finance app in OutSystems with help from Claude Code. Try the first 7 lessons for free. The full course costs R$ 200.";
-EN[7] = "Start 7 free lessons";
-EN[8] = "Compare options";
-EN[113] = "What’s your next step?";
-EN[116] = "For beginners. Learn data modeling, input validation and app architecture across 7 modules.";
-EN[117] = "full course";
-EN[118] = "Request enrollment on LinkedIn";
-EN[121] = "Already building an app? Bring your questions to a one-on-one session and plan your next step with me.";
 EN[123] = "CERTIFICATION";
-EN[125] = "Preparing for the exam? Review generative AI, RAG and building agents in OutSystems ODC.";
 EN[127] = "Save on subscriptions and build your own app with AI";
 EN[128] = "Explore all 36 lessons";
+EN[0] = "Skip to products";
+EN[6] = "OutSystems course · 36 lessons · R$ 200";
+EN[7] = "Start 7 free lessons";
+EN[8] = "View products";
+EN[112] = "Products";
+EN[113] = "Course, mentoring and certification";
+EN[116] = "Build a personal finance app from scratch.";
+EN[117] = "7 free lessons";
+EN[118] = "Request enrollment";
+EN[119] = "ONE-ON-ONE";
+EN[120] = "Mentoring";
+EN[121] = "Get personal help with your project.";
+EN[122] = "Chat on LinkedIn";
+EN[125] = "Study AI agents in ODC for the exam.";
+EN[126] = "Explore exam prep";
+EN[67] = "Questions about the course or mentoring?";
+EN[104] = "Personal projects";
+EN[80] = "AI resources";
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
   en: ['Donis Sousa | OutSystems, courses and mentorship', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Programming courses, mentorship, personal projects and contact.', 'Main menu', 'Photo of Donis Sousa']
@@ -662,6 +677,13 @@ btn.onclick = () => {
   save('curso.tema', JSON.stringify(root.dataset.theme)); paint();
 };
 setLang(lang);
+function revealSection(){
+  const section = document.getElementById(location.hash.slice(1));
+  if (section?.classList.contains("more")) section.querySelector("details").open = true;
+}
+addEventListener("hashchange", revealSection);
+document.querySelector('a[href="#sobre"]').addEventListener("click",()=>document.querySelector("#sobre details").open=true);
+revealSection();
 
 // Destaca no menu a seção que está na tela.
 const links = [...document.querySelectorAll('.nav a[href^="#"]')], secs = links.map(a => document.querySelector(a.hash));
