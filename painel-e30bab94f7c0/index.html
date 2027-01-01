@@ -24,10 +24,6 @@ h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.04em;line-height:1.2;margin:0
 p{margin:0;font-size:15px;color:#354944}
 @media(max-width:640px){nav{grid-template-columns:1fr;gap:12px}a{padding:22px 48px 22px 76px}svg{position:absolute;left:17px;top:22px;width:42px;height:42px}span{right:14px;top:20px;width:28px;height:28px;font-size:17px}time{font-size:12px}p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
-.section{font:normal clamp(27px,4vw,36px)/1.15 Georgia,serif;margin:44px 0 22px;letter-spacing:-.035em}
-.labs h3{font-size:21px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}
-.labs strong{display:block;font-size:14px;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
-@media(min-width:641px){.labs{grid-template-columns:repeat(3,minmax(0,1fr))}.labs a{display:flex;flex-direction:column;padding:22px}.labs p{flex:1}.labs svg{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -47,18 +43,6 @@ p{margin:0;font-size:15px;color:#354944}
 <a href="/metas-2027/" style="--bg:#efe6bb">
 <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M41 21a19 19 0 1 1-14-14M33 24a11 11 0 1 1-10-10M22 26l13-13m-4 4V9l8-7v8h7l-7 7z"/><circle cx="22" cy="26" r="3"/></svg>
 <span aria-hidden="true">↗</span><h2>Objetivos 2027</h2><p>Revisar metas do trimestre e registrar hábitos.</p></a>
-</nav>
-<h2 class="section">Projetos da Rocketseat</h2>
-<nav class="labs" aria-label="Projetos da Rocketseat">
-<a href="https://github.com/donisgtr/nlw-06-nodejs" style="--bg:#e6e2f5">
-<svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43 6 25C-5 11 13 0 24 13 35 0 53 11 42 25Z M14 23h6l3-6 4 12 3-6h5"/></svg>
-<span aria-hidden="true">↗</span><h3>NLW · Valoriza</h3><p>API em Node.js para trocar elogios entre colegas de equipe.</p><strong>Ver no GitHub</strong></a>
-<a href="https://github.com/donisgtr/nlw-06-origin" style="--bg:#d6e9e8">
-<svg aria-hidden="true" viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="5"/><path d="M3 16h42M10 11h1m5 0h1m5 0h1M18 23l-6 6 6 6m12-12 6 6-6 6m-8 1 4-14"/></svg>
-<span aria-hidden="true">↗</span><h3>NLW · OriginSix</h3><p>Site de um salão de beleza com serviços e depoimentos.</p><strong>Ver no GitHub</strong></a>
-<a href="/maratona-discover/" style="--bg:#e5edcc">
-<svg aria-hidden="true" viewBox="0 0 48 48"><path d="M5 6v36h38M12 34v-8h6v8zm11 0V20h6v14zm11 0V14h6v20zM11 18 23 8l6 3 11-8"/></svg>
-<span aria-hidden="true">↗</span><h3>Maratona Discover</h3><p>Controle de entradas, saídas e saldo no dev.finance$.</p><strong>Abrir aplicativo</strong></a>
 </nav>
 </main>
 <script>document.querySelector('time').textContent=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})</script>
