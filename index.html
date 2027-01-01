@@ -6,7 +6,7 @@
 <title>Curso de OutSystems e mentoria | Donis Sousa</title>
 <meta name="description" content="Aprenda OutSystems com Donis Sousa. Crie um app de finanças pessoais com 7 aulas grátis e conheça a mentoria individual.">
 <meta property="og:title" content="Donis Sousa">
-<meta property="og:description" content="Especialista Sênior em OutSystems. Cursos de programação, mentoria e projetos pessoais.">
+<meta property="og:description" content="Especialista Sênior em OutSystems. Cursos de programação, mentoria e ferramentas.">
 <meta property="og:image" content="https://donisgtr.github.io/perfil.jpg">
 <link rel="icon" href="perfil.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,9 +270,9 @@ html{scroll-padding-top:20px}
         <details><summary data-i="133">Posso experimentar antes de pagar?</summary><p data-i="134">Sim. As 7 primeiras aulas são grátis. O curso completo tem 36 aulas em 7 módulos e custa R$ 200.</p></details>
         <details><summary data-i="135">Como faço a matrícula?</summary><p data-i="136">Clique em “Pedir matrícula” e me envie uma mensagem no LinkedIn para combinar o pagamento e o acesso.</p></details>
       </section>
-      <section id="projetos" class="more"><details><summary><h2 data-i="104">Projetos pessoais</h2></summary>
+      <section id="projetos" class="more"><details><summary><h2 data-i="104">Outros projetos</h2></summary>
         <div class="theme-group">
-          <h3 data-i="10">Produtos</h3>
+          <h3 data-i="10">Código aberto</h3>
           <div class="projects">
           <details class="item">
             <summary><h4 data-i="50">Bot WhatsApp: cofre de frases (FrasesZap)</h4><svg class="i"><use href="#chev"/></svg></summary>
@@ -285,31 +285,6 @@ html{scroll-padding-top:20px}
               <p data-i="100" class="note">Projeto aberto no GitHub. Requer conta gratuita no Meta for Developers para conectar à API oficial do WhatsApp.</p>
             </div>
           </details>
-          </div>
-        </div>
-        <div class="theme-group">
-          <h3 data-i="105">Academia</h3>
-          <div class="projects">
-          <details class="item">
-            <summary><h4 data-i="53">Academia: foco no abdômen</h4><svg class="i"><use href="#chev"/></svg></summary>
-            <div class="open">
-              <p data-i="101">Meu plano de 2 semanas, de 20/12/2026 a 03/01/2027, com foco no abdômen: perder gordura de forma sustentável e fortalecer o abdômen. Tem treino de 5 dias, abdômen 3x por semana, metas diárias, refeições e um checklist do dia.</p>
-              <a data-i="102" class="btn" href="academia/">Abrir o plano</a>
-              <p data-i="103" class="note">Por dia: ~1.700 kcal, ~130 g de proteína, ~3 L de água e 8–10 mil passos.</p>
-            </div>
-          </details>
-          </div>
-        </div>
-        <div class="theme-group">
-          <h3 data-i="54">Contas</h3>
-          <div class="projects">
-            <a class="item go" href="financas-2027/"><span><strong data-i="106">Finanças 2027</strong><small data-i="107">Planejamento financeiro pessoal (acesso restrito por senha)</small></span><svg class="i"><use href="#chev"/></svg></a>
-          </div>
-        </div>
-        <div class="theme-group">
-          <h3 data-i="108">Metas</h3>
-          <div class="projects">
-            <a class="item go" href="metas-2027/"><span><strong data-i="109">Objetivos 2027</strong><small data-i="110">Plano trimestral, metas e hábitos (acesso restrito por senha)</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </div>
         <div class="theme-group">
@@ -574,7 +549,7 @@ const EN = [
   "English phrases"
 ];
 EN[111] = "English phrases";
-EN[10] = "Products";
+EN[10] = "Open source";
 
 
 
@@ -611,7 +586,7 @@ EN[122] = "Chat on LinkedIn";
 EN[125] = "Study AI agents in ODC for the exam.";
 EN[126] = "Explore exam prep";
 EN[67] = "Questions about the course or mentoring?";
-EN[104] = "Personal projects";
+EN[104] = "Other projects";
 EN[80] = "AI resources";
 EN[129] = "Download ZIP";
 EN[130]="FAQ";
@@ -630,7 +605,7 @@ EN[142]="OutSystems ODC series";
 EN[143]="AI agent with OutSystems";
 const META = {
   pt: [document.title, document.querySelector('meta[name=description]').content, 'Menu principal', 'Foto de Donis Sousa'],
-  en: ['Donis Sousa | OutSystems, courses and mentorship', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Programming courses, mentorship, personal projects and contact.', 'Main menu', 'Photo of Donis Sousa']
+  en: ['Donis Sousa | OutSystems, courses and mentorship', 'Donis Sousa, Senior OutSystems Specialist in São Paulo. Programming courses, mentorship, tools and contact.', 'Main menu', 'Photo of Donis Sousa']
 };
 const texts = [...document.querySelectorAll('[data-i]')].map(el => ({ el, pt: el.innerHTML, en: EN[el.dataset.i] }));
 let lang = new URLSearchParams(location.search).get('lang');
