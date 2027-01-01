@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="estatico">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#5793a8; --accent-dark:#477f93; --accent-soft:#e6f0f3;
+  --ink:#15181c; --text:#4b5159; --muted:#858b93; --line:#e8eaed;
+  --shell:#f0f2f4; --radius:18px;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;font-size:14px;color:var(--text);background:var(--page);height:100vh;height:100dvh;padding:12px 0 10px;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{color:var(--ink);font-weight:600}
+
+.shell{height:100%;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--shell);border-radius:44px;padding:6px 5px 6px 0;transition:grid-template-columns .2s}
+.shell.collapsed{grid-template-columns:0 minmax(0,1fr);padding-left:5px}
+.shell.collapsed .sidebar{visibility:hidden;padding:0}
+
+/* Menu lateral */
+.sidebar{display:flex;flex-direction:column;padding:30px 20px 18px 13px;overflow:hidden auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}
+.brand{display:flex;align-items:center;gap:11px;padding-left:8px;margin-bottom:24px}
+.brand-logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px #0001}
+.brand small{display:block;font-size:10.5px;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.brand strong{color:var(--ink);font-size:14.5px;font-weight:600}
+.course{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-weight:500;color:var(--ink)}
+.course .i{margin-left:auto;width:16px;color:var(--muted)}
+.sidebar hr{border:0;border-top:1px solid var(--line);margin:8px 0 6px}
+.nav{display:flex;flex-direction:column}
+.nav-item{display:flex;align-items:center;gap:13px;width:100%;height:40px;margin-bottom:1px;padding:0 13px;border-radius:10px;font-weight:500}
+.nav-item .i{color:var(--icon)}
+.nav-item:hover{background:var(--raised)}
+.nav-item.active{background:var(--raised);color:var(--ink);box-shadow:0 1px 4px #00000012}
+.nav-item.active .i{color:var(--accent)}
+.sub{list-style:none;padding:0 0 1px 35px}
+.sub li{position:relative;height:33.5px}
+.sub li::before{content:"";position:absolute;left:-14px;top:-4px;width:23px;height:21px;border:solid var(--rail);border-width:0 0 1px 1px}
+.sub li+li::before{top:-17px;height:34px}
+.sub button{position:relative;display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border-radius:8px;color:var(--faint);font-weight:500}
+.sub .on{background:var(--raised);color:var(--accent-dark)}
+.sub .i{width:14px;height:14px}
+.sub button:disabled{cursor:not-allowed}
+.legal{margin-top:auto;padding-top:8px;text-align:center;font-size:10.5px;line-height:20px;color:var(--muted)}
+.legal a:hover{text-decoration:underline}
+
+/* Área principal */
+.main{background:var(--surface);border-radius:38px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 24px;padding:28px 28px 0;min-height:0;overflow:hidden}
+.content{min-height:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:18px;height:38px;margin-bottom:18px;flex:none}
+.icon-btn{display:grid;place-items:center;padding:4px;border-radius:8px;color:var(--icon)}
+.icon-btn:hover{background:var(--shell)}
+.topbar>.icon-btn{margin-left:-4px;margin-right:-4px}
+.crumbs{display:flex;gap:9px;font-size:13.5px;color:var(--muted);white-space:nowrap;min-width:0}
+.crumbs span{color:var(--faint)}
+.crumbs b{color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;height:32px;padding:0 10px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.pill .i{width:15px;height:15px}
+.topbar .pill{margin-left:auto}.topbar .pill .i{color:var(--accent)}
+.scroll{overflow-y:auto;min-height:0;scrollbar-width:none;padding-bottom:28px}
+.scroll::-webkit-scrollbar{display:none}
+
+/* Player */
+.player{position:relative;aspect-ratio:882/496;border-radius:18px;overflow:hidden;container-type:inline-size;font-family:"Barlow Semi Condensed",sans-serif;box-shadow:0 8px 20px #00000014;background:#152544}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.slide-bar{position:absolute;inset:0 0 auto;height:5.3%;display:flex;align-items:center;gap:2.5cqw;padding:0 3cqw 0 1.4cqw;background:#ffffffa8;color:#4c4c50;font-size:1.5cqw;font-weight:600}
+.slide-bar .push{margin-left:auto}
+.slide-bar .i{width:1.6cqw;height:1.6cqw;stroke-width:2.4}
+.duo{display:inline-flex}
+.duo svg{width:1.9em;height:1.9em}.duo svg+svg{margin-left:-.35em}
+.slide{position:absolute;left:1.5%;top:8.9%;width:62%;height:100%;background:#fff;border-radius:1cqw;text-align:center;overflow:hidden}
+.slide-brand{display:flex;justify-content:center;align-items:center;gap:.9cqw;margin-top:2.6cqw;font-size:2.2cqw;color:#26292d}
+.slide h2{position:relative;font-size:5.6cqw;line-height:6.6cqw;font-weight:700;color:#0d818e;margin-top:5.5cqw;letter-spacing:-.01em}
+.ribbon{position:relative;display:inline-block;margin-top:1.9cqw;background:#c8323a;color:#fff;font-size:3.5cqw;line-height:5.4cqw;font-weight:600;padding:0 4.4cqw;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.statue{position:absolute;left:3%;bottom:8%;width:26%;opacity:.5}
+.lesson-head{display:flex;justify-content:space-between;gap:16px;margin:20px 0}
+.lesson-head h1{font-size:25.5px;line-height:36px;letter-spacing:-.02em}
+.lesson-head p{color:var(--muted);margin-top:4px}
+.lesson-head .pill{height:37px;padding:0 12px;margin-top:2px}
+.pill:is(button):hover{border-color:var(--accent);color:var(--accent-dark)}
+.about{border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);padding:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.about h2{font-size:15px;margin-bottom:4px}
+
+/* Coluna direita */
+.side{display:flex;flex-direction:column;min-height:0;padding-bottom:18px}
+.actions{display:flex;align-items:center;gap:14px;height:38px;margin-bottom:18px;flex:none}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;border-radius:99px;height:38px;padding:0 16px;box-shadow:0 4px 10px #5793a840;white-space:nowrap}
+.primary:hover{background:var(--accent-hover)}
+.primary .i{fill:currentColor}
+.actions .icon-btn:first-of-type{margin-left:0}
+.actions .primary+.icon-btn{margin-left:auto}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+.card{border:1px solid var(--line);border-radius:var(--radius)}
+.progress{padding:17px 18px;margin-bottom:14px;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row h2{font-size:15px}
+.row small{font-size:12.5px;color:var(--muted)}
+.track{flex:1;height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress .row+.row{margin-top:13px}
+.progress b{font-size:12.5px;color:var(--ink)}
+.modules{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.modules header{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent-dark);margin-top:4px}
+.list{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}
+.module{border-bottom:1px solid var(--line)}
+.mod-head{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;min-height:67px}
+.mod-head:hover{background:var(--soft)}
+.num{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.num .i{width:14px}
+.locked .num{background:#8b909b}
+.mod-head h3{font-size:14px}
+.mod-head small{font-size:12px;color:var(--muted)}
+.mod-head>.i{margin-left:auto;width:16px;color:var(--muted);transition:transform .2s}
+.open .mod-head>.i{transform:rotate(90deg)}
+.lessons{list-style:none;padding:0 0 7px;display:none}
+.open .lessons{display:block}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;height:37px;padding:0 16px 0 56px;font-size:13px;font-weight:500}
+.lesson:hover{background:var(--soft)}
+.lesson span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson time{font-size:12px;color:var(--muted)}
+.dot{width:18px;height:18px;border:1px solid var(--rail);border-radius:50%;display:grid;place-items:center;flex:none}
+.lesson.current{background:var(--accent-soft);color:var(--accent-dark);box-shadow:inset 3px 0 var(--accent)}
+.lesson.current time{color:var(--accent-dark)}
+.current .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 3px,var(--surface) 3.6px)}
+.done .dot{background:var(--accent);border-color:var(--accent)}
+.done .dot::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:translateY(-1px) rotate(45deg)}
+.modules footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.modules footer button{height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600}
+.modules footer .i{width:14px;fill:none}
+#prev{border:1px solid var(--line)}
+#prev:hover{border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.sub button:disabled,.mod-head:disabled{opacity:1}
+
+.main.theater{display:block;overflow-y:auto}
+.main.theater .scroll{overflow:visible}
+.main.theater .player{max-height:calc(100vh - 150px);margin:auto}
+.main.theater .modules{max-height:560px}
+
+@media(max-width:1180px){
+  .main{display:block;overflow-y:auto}
+  .scroll{overflow:visible}
+  .modules{max-height:600px}
+}
+@media(max-width:760px){
+  body{padding:0}
+  .shell,.shell.collapsed{display:block;border-radius:0;padding:0;position:relative}
+  .sidebar{position:absolute;z-index:5;inset:0 auto 0 0;width:260px;background:var(--shell);box-shadow:0 0 40px #0003}
+  .shell.collapsed .sidebar{display:none}
+  .shell:not(.collapsed) .main{padding-left:276px;overflow:hidden}
+  .main{height:100%;border-radius:0;padding:16px 16px 0}
+  .crumbs>:not(b),.topbar .pill{display:none}
+  .lesson-head,.about{flex-direction:column;align-items:flex-start}
+  .bar .opt{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Modo escuro */
+[hidden]{display:none!important}
+:root{color-scheme:light;--page:#fff;--surface:#fff;--raised:#fff;--soft:#fafbfc;--icon:#646b73;--faint:#8f959c;--rail:#b9bec4;--thumb:#d5d8dc;--accent-hover:#477f93;--danger:#b93640}
+:root[data-theme=dark]{color-scheme:dark;--page:#0a0c0e;--shell:#111518;--surface:#191e22;--raised:#262d33;--soft:#1f252a;--ink:#f1f3f5;--text:#bcc3ca;--muted:#939ba4;--line:#2d343a;--icon:#a4acb4;--faint:#7f8790;--rail:#48515a;--thumb:#3d464e;--accent-dark:#8cc3d6;--accent-soft:#1d333c;--danger:#f0858c}
+
+/* Player com vídeo real */
+.media{position:absolute;inset:0;z-index:2;background:#000}
+.media iframe,.media video{width:100%;height:100%;border:0;display:block}
+.slide h2{white-space:pre-line}
+.slide h2.auto{font-size:4.4cqw;line-height:5.2cqw;padding:0 3cqw}
+.about p{white-space:pre-line;overflow-wrap:anywhere}
+.about .pill{flex:none}
+.materials{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.materials:empty{display:none}
+.materials a{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.empty{padding:32px 18px;text-align:center;color:var(--muted)}
+.brand-logo b{display:grid;place-items:center;width:100%;height:100%;border-radius:10px;background:var(--accent);color:#fff;font-size:18px}
+.brand-logo img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.actions{gap:8px}
+
+/* Painel ADM */
+.admin{padding-bottom:32px}
+.main:has(.admin:not([hidden])){display:block;overflow-y:auto}
+.admin-in{max-width:980px;margin:auto}
+.admin-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.admin-top h1{font-size:24px;letter-spacing:-.02em;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.main-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main-btn:hover{background:var(--accent-hover)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{padding:10px 0;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;font-weight:600;font-size:13px;color:var(--muted)}
+.chip .i{width:13px}
+.chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-dark)}
+.a-mod{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.a-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px 6px 16px}
+.a-row+.a-row{border-top:1px solid var(--line)}
+.a-row:first-child{background:var(--soft);min-height:60px}
+.a-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500;color:var(--ink)}
+.a-name small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.a-row:first-child .a-name{font-weight:600}
+.num.off{background:#8b909b}
+.tools{display:flex;flex:none}
+.tools button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--icon)}
+.tools button:hover:not(:disabled){background:var(--accent-soft);color:var(--accent-dark)}
+.tools button.del:hover{color:var(--danger)}
+.tools button:disabled{opacity:.3}
+.tools .i{width:16px;height:16px}
+.add{color:var(--accent-dark);font-weight:600;font-size:13px;padding:8px 0}
+.add:hover{text-decoration:underline}
+.form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;align-content:start;font-weight:600;font-size:13px;color:var(--ink)}
+.field small{font-weight:500;color:var(--muted)}
+.field .err{color:var(--danger)}
+.field :is(input,textarea,select){width:100%;font:500 14px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.field textarea{resize:vertical;min-height:84px}
+.field [aria-invalid=true]{border-color:var(--danger)}
+.checkline{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;color:var(--ink)}
+.checkline input{width:18px;height:18px;accent-color:var(--accent)}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.box h2{font-size:15px;margin-bottom:4px}
+.box p{margin-bottom:14px}
+.logo-edit{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=file]{max-width:100%;font:inherit}
+dialog{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);padding:22px}
+dialog::backdrop{background:#0009}
+dialog h2{font-size:18px;margin-bottom:18px}
+.form-err{color:var(--danger);font-weight:600;margin-top:14px}
+.dlg-note{margin:-8px 0 16px}
+.secret{display:block;font:600 18px ui-monospace,Consolas,monospace;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;user-select:all}
+.dlg-actions .left{margin-right:auto}
+.btn:disabled{opacity:.6}
+.dlg-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;display:flex;gap:16px;align-items:center;background:#20262b;color:#fff;border:1px solid #444d55;padding:11px 16px;border-radius:12px;font-weight:500;width:max-content;max-width:calc(100vw - 24px)}
+.toast button{color:#9fd3e4;font-weight:700}
+/* Registro de estudos */
+.log{max-width:760px}
+.log-intro{font-size:15px;line-height:1.6;margin-bottom:18px;max-width:60ch}
+.log .bar-row{margin-bottom:24px}
+.entry{border-top:1px solid var(--line);padding:20px 0 24px}
+.entry header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.entry h2{font-size:17px}
+.entry h2::first-letter{text-transform:uppercase}
+.entry h3{font-size:13px;color:var(--muted);margin:14px 0 4px}
+.entry ul{list-style:none;padding:0}
+.entry li{padding:5px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.entry li a{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.entry li b{display:block;color:var(--ink);font-weight:600}
+.entry p{font-size:15px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.phr-text{font-size:17px;font-weight:600;line-height:1.5;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.phr{display:flex;gap:12px;align-items:flex-start}
+.phr>div:first-child{flex:1;min-width:0}
+.phr .on{color:var(--accent-dark)}
+.phr .on .i{fill:currentColor}
+.phr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px;font-size:13px;color:var(--muted)}
+.phr-meta button{padding:4px 0;color:var(--accent-dark);font-weight:600}
+.phr-search{flex:1 1 220px;min-width:0;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:14px}
+.phr-pick{border:1px solid var(--accent);border-radius:14px;padding:20px;margin-bottom:24px}
+.phr-pick .bar-row{margin:16px 0 0}
+.log-backup{border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:760px){
+  .two{grid-template-columns:1fr}
+  .a-row{flex-wrap:wrap;padding:10px 12px}
+  .a-name{flex-basis:60%}
+  .tools{margin-left:auto}
+}
+</style>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('curso.tema'))||'light'}catch{document.documentElement.dataset.theme='light'}</script>
+</head>
+<body>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="chev-d" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 2v20M16 9l-3 3 3 3"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M10 7.5v5l4-2.5z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="playlist" viewBox="0 0 24 24"><path d="M2 5h13M2 12h11M2 19h9M20 16V5l2 1"/><circle cx="17.500" cy="17" r="2.500"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-5 4v-4H3zM8 9h8M8 13h5"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.800 5.700 6.200.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.700L21 8M21 3v5h-5"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c2 0 2.500-1.500 1.700-2.800C12.500 17 14 15 16 15h2.500a3.500 3.500 0 0 0 3.500-3.500C22 6 17.500 2 12 2z"/><path d="M7 12h.01M9 7.500h.01M14 6.500h.01M17.500 10h.01" stroke-width="2.600"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M3 21l1-5a9.500 9.500 0 1 1 4 4zM9.500 9a2.600 2.600 0 1 1 3.500 2.500c-.8.4-1 .9-1 1.700M12 16.500h.01"/></symbol>
+  <symbol id="login" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="m2 6 5 5 5-8 5 8 5-5-2 11H4zM4 21h16"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.500-4.500"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8M10 21h4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.500" r="4.500"/><path d="m11 13 10-10M16 8l3 3M19 5l2 2"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="rect" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 5.500a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 10a2.500 2.500 0 1 0 0 4M17 10a2.500 2.500 0 1 0 0 4"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200 7 7M17 17l2.800 2.800M4.200 19.800 7 17M17 7l2.800-2.800" stroke-width="3.500"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M6 20a10 10 0 1 1 12 0M12 13l4-5"/></symbol>
+  <symbol id="pip" viewBox="0 0 24 24"><path d="M10 19H2V4h20v7"/><rect x="13" y="14" width="9" height="6" fill="currentColor"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 3l6 6M21 3l-6 6M21 21l-6-6M3 21l6-6"/></symbol>
+  <symbol id="us" viewBox="0 0 32 32"><clipPath id="c1"><circle cx="16" cy="15" r="14"/></clipPath><path d="M5 22 3 31l9-3z" fill="#23232b"/><g clip-path="url(#c1)"><path fill="#fff" d="M0 0h32v32H0z"/><path stroke="#cf3340" stroke-width="3.200" d="M0 3h32M0 9.500h32M0 16h32M0 22.500h32M0 29h32"/><path fill="#2c4a8e" d="M0 0h17v15H0z"/><path d="M5 6h.1M10 6h.1M14 6h.1M5 11h.1M10 11h.1M14 11h.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><circle cx="16" cy="15" r="14" fill="none" stroke="#23232b" stroke-width="2"/></symbol>
+  <symbol id="uk" viewBox="0 0 32 32"><clipPath id="c2"><circle cx="16" cy="15" r="14"/></clipPath><path d="m27 22 2 9-9-3z" fill="#23232b"/><g clip-path="url(#c2)"><path fill="#2c4a8e" d="M0 0h32v32H0z"/><path stroke="#fff" stroke-width="6" d="m0-1 32 32M32-1 0 31"/><path stroke="#cf3340" stroke-width="2" d="m0-1 32 32M32-1 0 31"/><path stroke="#fff" stroke-width="9" d="M16 0v32M0 15h32"/><path stroke="#cf3340" stroke-width="5" d="M16 0v32M0 15h32"/></g><circle cx="16" cy="15" r="14" fill="none" stroke="#23232b" stroke-width="2"/></symbol>
+</svg>
+
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-logo">
+        <img id="logoImg" alt="" hidden><b id="logoLetter"></b>
+      </span>
+      <span><small data-small></small><strong data-brand></strong></span>
+    </a>
+
+    <button class="course">
+      <svg width="19" height="13" viewBox="0 0 19 13" aria-hidden="true"><path fill="#fff" d="M0 0h19v13H0z"/><path stroke="#d0343f" stroke-width="1.500" d="M0 .8h19M0 3.600h19M0 6.500h19M0 9.400h19M0 12.200h19"/><path fill="#2c4a8e" d="M0 0h9v7H0z"/></svg>
+      <span data-course></span> <svg class="i"><use href="#chev-d"/></svg>
+    </button>
+    <hr>
+    <nav class="nav" aria-label="Menu principal">
+      <a class="nav-item active" id="navAulas" href="#aulas"><svg class="i"><use href="#screen"/></svg>Aulas</a>
+      <ul class="sub" id="tracks"></ul>
+      <a class="nav-item" href="#"><svg class="i"><use href="#home"/></svg>Meu Progresso</a>
+      <button class="nav-item" data-account><svg class="i"><use href="#user"/></svg>Meu Perfil</button>
+      <a class="nav-item" href="#"><svg class="i"><use href="#playlist"/></svg>Playlist</a>
+      <a class="nav-item" id="navRegistro" href="#registro"><svg class="i"><use href="#book"/></svg>Registro de estudos</a>
+      <a class="nav-item" id="navFrases" href="#frases"><svg class="i"><use href="#quote"/></svg>Frases</a>
+      <a class="nav-item" href="https://ankiweb.net/decks" target="_blank" rel="noopener" title="Abrir o AnkiWeb em outra aba"><svg class="i"><use href="#refresh"/></svg>SRS (AnkiWeb)</a>
+      <button class="nav-item" id="visual"><svg class="i"><use href="#palette"/></svg>Visual</button>
+      <a class="nav-item" id="support" href="#"><svg class="i"><use href="#help"/></svg>Suporte</a>
+      <button class="nav-item" id="navLogin"><svg class="i"><use href="#login"/></svg><span>Entrar/Criar conta</span></button>
+      <a class="nav-item" id="navAdmin" href="#admin"><svg class="i"><use href="#sliders"/></svg>Painel ADM</a>
+    </nav>
+    <div class="legal"><a id="terms" href="#">Termos de Uso</a> &nbsp;·&nbsp; <a id="privacy" href="#">Política de Privacidade</a><br><a href="#">Preferências de cookies</a></div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="content">
+      <div class="topbar">
+        <button class="icon-btn" data-toggle aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true"><svg class="i"><use href="#panel"/></svg></button>
+        <nav class="crumbs" aria-label="Você está em"><a href="#">Home</a><span>/</span><a href="#" data-course></a><span>/</span><a href="#" data-module></a><span>/</span><b data-title></b></nav>
+        <div class="pill"><svg class="i"><use href="#check"/></svg>Revisões em dia</div>
+      </div>
+
+      <div class="scroll">
+        <!-- A capa ilustrada aparece quando a aula não tem vídeo. -->
+        <div class="player" id="player">
+          <div class="media" id="media" hidden></div>
+          <svg class="scene" viewBox="0 0 882 496" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9fdbe2"/><stop offset="1" stop-color="#e3f1ef"/></linearGradient><linearGradient id="gold"><stop stop-color="#8b5a25"/><stop offset=".4" stop-color="#e0ad5c"/><stop offset="1" stop-color="#70431f"/></linearGradient></defs>
+            <path fill="url(#sky)" d="M0 0h882v496H0z"/>
+            <path fill="#7c1f3c" d="M0 0h170l420 150v60L0 60z"/><path fill="#b23a50" d="M0 20 590 190v20L0 60z"/><path fill="#26375e" d="M0 60 600 215v281H0z"/><path fill="#2f7f93" d="m555 200 200 70v226H555z"/>
+            <path fill="url(#gold)" d="M756 60 775 26h62l19 34v436H756z"/><path fill="#593619" d="M750 56h112v7H750zM750 140h112v7H750z"/><path stroke="#593619" stroke-width="3" d="M772 147v349M789 147v349M806 147v349M823 147v349M840 147v349"/>
+            <circle cx="806" cy="100" r="32" fill="#f7eed5" stroke="#51361d" stroke-width="4"/><circle cx="806" cy="100" r="25" fill="none" stroke="#51361d" stroke-width="3" stroke-dasharray="2 11"/><path d="m806 100-12-6M806 100l3 22" stroke="#222" stroke-width="3"/>
+            <path fill="#452a1c" d="M868 20h14v476h-14z"/>
+          </svg>
+          <div class="slide-bar"><span class="duo"><svg><use href="#us"/></svg><svg><use href="#uk"/></svg></span><span data-course></span><span class="push" data-brand></span><svg class="i"><use href="#rect"/></svg><svg class="i"><use href="#search"/></svg><svg class="i"><use href="#vol"/></svg><svg class="i"><use href="#screen"/></svg></div>
+          <div class="slide">
+            <svg class="statue" viewBox="0 0 140 190" aria-hidden="true"><g fill="#c9ccd0"><path d="M30 88 2 62l34 14L22 34l26 34L50 14l16 50L70 2l4 62 16-50 2 54 26-34-14 42 34-14-28 26z"/><path d="M28 86q42-26 84 0v14q-42-22-84 0z"/><path d="M36 102q34-16 68 0v36c0 22-18 36-34 36s-34-14-34-36z"/><path d="M34 104c-16 22-12 52-20 86h112c-8-34-4-64-20-86l-4 60H38z"/></g><path d="M28 100q42-22 84 0M48 124h14M78 124h14M70 126v18M60 156h20" fill="none" stroke="#fff" stroke-width="3"/></svg>
+            <div class="slide-brand"><span class="duo"><svg><use href="#us"/></svg><svg><use href="#uk"/></svg></span><b data-brand></b></div>
+            <h2 id="slideTitle"></h2>
+            <div class="ribbon" data-module></div>
+          </div>
+        </div>
+
+        <div class="lesson-head">
+          <div><h1 data-title></h1><p><span data-course></span> · <span data-module></span></p></div>
+          <button class="pill" id="theater" aria-pressed="false"><svg class="i"><use href="#rect"/></svg>Modo teatro</button>
+        </div>
+        <div class="about">
+          <div><h2>Sobre esta aula</h2><p id="desc"></p><div class="materials" id="materials"></div></div>
+          <button class="pill" id="done"><svg class="i"><use href="#check"/></svg><span>Marcar como concluída</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="actions">
+        <a class="primary" id="cta" href="#"><svg class="i"><use href="#crown"/></svg><span id="ctaText"></span></a>
+        <button class="icon-btn" data-theme-btn><svg class="i"><use href="#moon"/></svg></button>
+        <button class="icon-btn" aria-label="Buscar"><svg class="i"><use href="#search"/></svg></button>
+        <button class="icon-btn" aria-label="Notificações"><svg class="i"><use href="#bell"/></svg></button>
+        <button class="avatar" data-account aria-label="Minha conta"><svg class="i"><use href="#user"/></svg></button>
+      </div>
+      <section class="card progress">
+        <div class="row"><h2>Meu progresso</h2><small id="count">0 / 36</small></div>
+        <div class="row"><div class="track"><i id="fill"></i></div><b id="pct">0%</b></div>
+      </section>
+      <section class="card modules">
+        <header><div class="row"><h2>Módulos</h2><small id="modCount"></small></div><div class="eyebrow" id="trackName"></div></header>
+        <div class="list" id="list"></div>
+        <footer><button id="prev"><svg class="i"><use href="#chev-l"/></svg>Anterior</button><button class="primary" id="next">Próxima<svg class="i"><use href="#chev"/></svg></button></footer>
+      </section>
+    </aside>
+
+    <section class="admin" id="logView" hidden>
+      <div class="admin-in log">
+        <div class="admin-top">
+          <button class="icon-btn" data-toggle aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true"><svg class="i"><use href="#panel"/></svg></button>
+          <h1>Registro de estudos</h1>
+          <button class="icon-btn" data-theme-btn><svg class="i"><use href="#moon"/></svg></button>
+        </div>
+        <div class="tabs" id="logTabs" hidden><button data-logtab="owner"></button><button data-logtab="mine">Meu registro</button></div>
+        <p class="log-intro" id="logWhere"></p>
+        <div class="bar-row" id="logBar"><button class="btn main-btn" id="logNew">Novo registro</button><a class="btn" href="https://ankiweb.net/decks" target="_blank" rel="noopener">Revisar no AnkiWeb</a><a class="btn" href="https://donisgtr.github.io/frases/" target="_blank" rel="noopener">Adicionar frases</a><button class="btn" id="logLogin" hidden>Entrar com Google</button></div>
+        <div id="logList"></div>
+        <div class="bar-row log-backup" id="logBackup"><button class="btn" id="logExport">Baixar backup</button><button class="btn" id="logImport">Importar backup</button><input type="file" id="logFile" accept=".json,application/json" hidden></div>
+      </div>
+    </section>
+
+    <section class="admin" id="phrView" hidden>
+      <div class="admin-in log">
+        <div class="admin-top">
+          <button class="icon-btn" data-toggle aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true"><svg class="i"><use href="#panel"/></svg></button>
+          <h1>Frases</h1>
+          <button class="icon-btn" data-theme-btn><svg class="i"><use href="#moon"/></svg></button>
+        </div>
+        <p class="log-intro" id="phrWhere"></p>
+        <div class="bar-row"><button class="btn main-btn" id="phrNew">Nova frase</button><button class="btn" id="phrRandom">Sortear uma frase</button><button class="btn" id="phrLogin" hidden>Entrar com Google</button></div>
+        <div class="bar-row" id="phrFilters"><input class="phr-search" id="phrSearch" type="search" placeholder="Buscar frase, autor ou #tag" aria-label="Buscar frase, autor ou #tag"><button class="chip" id="phrFav" aria-pressed="false"><svg class="i"><use href="#star"/></svg>Favoritas</button><span class="bar-row" id="phrTags" style="margin:0"></span></div>
+        <div id="phrPick" aria-live="polite"></div>
+        <div id="phrList"></div>
+        <div class="bar-row log-backup"><button class="btn" data-phrexp="txt">Baixar texto</button><button class="btn" data-phrexp="csv">Baixar planilha</button><button class="btn" data-phrexp="json">Baixar backup</button><button class="btn" id="phrImport">Importar backup</button><input type="file" id="phrFile" accept=".json,application/json" hidden></div>
+      </div>
+    </section>
+
+    <section class="admin" id="adminView" hidden>
+      <div class="admin-in">
+        <div class="admin-top">
+          <button class="icon-btn" data-toggle aria-label="Mostrar ou ocultar menu" aria-controls="sidebar" aria-expanded="true"><svg class="i"><use href="#panel"/></svg></button>
+          <h1>Painel ADM</h1>
+          <button class="icon-btn" data-theme-btn><svg class="i"><use href="#moon"/></svg></button>
+          <a class="btn" href="#aulas">Ver curso</a>
+        </div>
+        <div class="tabs" role="tablist"><button role="tab" data-tab="aulas">Aulas</button><button role="tab" data-tab="alunos">Alunos</button><button role="tab" data-tab="curso">Dados do curso</button><button role="tab" data-tab="backup">Backup</button></div>
+        <div id="adminBody"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="dlg"><form id="dlgForm" novalidate></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad = n => String(n).padStart(2,'0');
+
+/* ---------- Dados ---------- */
+// Conteúdo inicial. Depois da primeira alteração no painel, vale o que está salvo no navegador.
+const ex = n => Array.from({length:n},(_,i)=>({title:`Aula ${pad(i+1)} - Título da aula`}));
+const INITIAL = {
+  small:'CURSO ONLINE', brand:'Meu Curso', course:'Curso de Inglês', logo:'',
+  cta:'Liberar Curso Completo', ctaUrl:'', support:'', terms:'', privacy:'',
+  tracks:[
+    {name:'FUNDAÇÃO', modules:[
+      {title:'Módulo 1', lessons:ex(4)},
+      {title:'Módulo 2', lessons:ex(7)},
+      {title:'Módulo 3', locked:true, lessons:ex(8)},
+      {title:'Módulo 4', locked:true, lessons:ex(5)},
+      {title:'Módulo 5', locked:true, lessons:ex(4)},
+      {title:'Módulo 6', locked:true, lessons:ex(4)},
+      {title:'Módulo 7', locked:true, lessons:ex(4)}]},
+    {name:'IMERSÃO', locked:true, modules:[]},
+    {name:'PRÁTICA', locked:true, modules:[]}
+  ]
+};
+const TEXT = ['small','brand','course','logo','cta','ctaUrl','support','terms','privacy'];
+function normalize(d){
+  if(!d || !Array.isArray(d.tracks) || !d.tracks.length) throw Error('formato');
+  const str = v => typeof v==='string' ? v : '', arr = v => Array.isArray(v) ? v : [];
+  const out = Object.fromEntries(TEXT.map(k=>[k,str(d[k])])), seen = new Set();
+  const id = (v,alt) => { let x = str(v)||alt; if(seen.has(x)) x = uid(); seen.add(x); return x; };
+  out.tracks = d.tracks.map((t,a)=>({
+    name:str(t?.name)||'Trilha', locked:!!t?.locked,
+    modules:arr(t?.modules).map((m,b)=>({
+      title:str(m?.title)||'Módulo', locked:!!m?.locked,
+      lessons:arr(m?.lessons).map((l,c)=>({
+        id:id(l?.id,`t${a}m${b}l${c}`), title:str(l?.title)||'Aula', time:/^[\d:]*$/.test(str(l?.time))?str(l?.time):'',
+        video:str(l?.video), cover:str(l?.cover), desc:str(l?.desc), links:str(l?.links)
+      }))
+    }))
+  }));
+  return out;
+}
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch{ return false; } }
+};
+function loadData(){ try{ return normalize(store.get('curso.dados')); }catch{ return normalize(INITIAL); } }
+// Aberta direto do arquivo, a página funciona sozinha e salva no navegador. Pelo servidor, usa login e banco.
+const STATIC = document.documentElement.dataset.modo==='estatico'; // versão pública, sem login nem painel (veja site.mjs)
+// Login e banco do Firebase na versão pública. Com a configuração vazia, tudo fica só no navegador.
+// Estes dados são públicos por natureza: quem protege o banco são as regras em firebase/firestore.rules.
+const CLOUD = {apiKey:'AIzaSyCr_RCHseQndPopJg_UwxPVvuede4mcmng',authDomain:'registro-progresso-ingles.firebaseapp.com',projectId:'registro-progresso-ingles',appId:'1:610352549089:web:8c19b5331c3ed7dc83bba0'};
+// Conta cujo registro de estudos aparece para todos, só para leitura. Precisa ser a mesma das regras do banco.
+const OWNER = {uid:'',name:'Donis'};
+const CLOUD_SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const cloudOn = STATIC && !!CLOUD.projectId;
+const LOCAL = STATIC || !location.protocol.startsWith('http');
+let user = null, needsSetup = false, version = 0;
+let data = LOCAL && !STATIC ? loadData() : normalize(INITIAL);
+const saved = LOCAL && store.get('curso.progresso');
+let done = new Set(Array.isArray(saved)?saved:[]);
+const isAdmin = () => !STATIC && LOCAL || user?.role==='admin';
+const hasAll = () => user?.role==='admin' || !!user?.full;
+const isLocked = x => x.locked && !hasAll();
+async function api(method,path,body){
+  let res;
+  try{ res = await fetch('/api/'+path,method==='GET'?{}:{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}); }
+  catch{ throw Error('Sem conexão com o servidor.'); }
+  const out = await res.json().catch(()=>({}));
+  if(!res.ok) throw Error(out.error||'Algo deu errado. Tente de novo.');
+  return out;
+}
+function useState(s){
+  user = s.user; needsSetup = s.needsSetup; version = s.version; users = null;
+  data = normalize(s.course||INITIAL); done = new Set(s.progress);
+  render(); route();
+}
+let track = 0, currentId = null, openMods = new Set([0]), mediaKey = null;
+
+/* ---------- Utilidades ---------- */
+const seconds = t => t ? t.split(':').reduce((a,b)=>a*60+ +b,0) : 0;
+const count = (n,one,many) => `${n} ${n===1?one:many}`;
+function summary(m,locked=m.locked){
+  const min = Math.round(m.lessons.reduce((a,l)=>a+seconds(l.time),0)/60), h = Math.floor(min/60);
+  return [count(m.lessons.length,'aula','aulas'), min&&(h?`${h}h ${pad(min%60)}min`:`${min}min`), locked&&'Bloqueado'].filter(Boolean).join(' · ');
+}
+// Aceita só links web, e-mail e arquivos ao lado da página.
+function safeUrl(u){
+  u = (u||'').trim(); if(!u) return '';
+  try{ return ['http:','https:','mailto:',location.protocol].includes(new URL(u,location.href).protocol) ? u : ''; }catch{ return ''; }
+}
+function videoHtml(u){
+  let m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/), src = '';
+  if(m) src = `https://www.youtube-nocookie.com/embed/${m[1]}`;
+  else if(m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+)|.*[?&]h=(\w+))?/)) src = `https://player.vimeo.com/video/${m[1]}${m[2]||m[3]?`?h=${m[2]||m[3]}`:''}`;
+  if(src) return `<iframe src="${src}" title="Vídeo da aula" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  return safeUrl(u) ? `<video controls preload="metadata" src="${esc(u)}"></video>` : '';
+}
+const playable = () => data.tracks[track].modules.flatMap((m,mi)=>isLocked(m)?[]:m.lessons.map(l=>({...l,mi,mod:m.title})));
+const lessonNow = () => playable().find(l=>l.id===currentId);
+
+/* ---------- Página do curso ---------- */
+const setText = (attr,v) => document.querySelectorAll(`[${attr}]`).forEach(e=>e.textContent=v);
+const setLink = (id,u) => $(id).href = safeUrl(u)||'#';
+
+function render(){
+  if(!data.tracks[track] || isLocked(data.tracks[track])) track = Math.max(0,data.tracks.findIndex(t=>!isLocked(t)));
+  const t = data.tracks[track], flat = isLocked(t) ? [] : playable();
+  if(!flat.some(l=>l.id===currentId)) currentId = flat[0]?.id ?? null;
+  const i = flat.findIndex(l=>l.id===currentId), l = flat[i];
+
+  setText('data-small',data.small); setText('data-brand',data.brand); setText('data-course',data.course);
+  setText('data-title',l?l.title:'Nenhuma aula disponível'); setText('data-module',l?l.mod:t.name);
+  document.title = `${l?l.title:t.name} | ${data.course}`;
+  $('logoImg').hidden = !data.logo; $('logoLetter').hidden = !!data.logo; $('logoLetter').textContent = data.brand.trim()[0]?.toUpperCase()||'';
+  if(data.logo) $('logoImg').src = data.logo;
+  $('ctaText').textContent = data.cta; $('cta').hidden = !data.cta || hasAll();
+  $('navAdmin').hidden = !isAdmin();
+  $('navLogin').querySelector('span').textContent = user?'Sair':'Entrar/Criar conta';
+  setLink('cta',data.ctaUrl); setLink('support',data.support); setLink('terms',data.terms); setLink('privacy',data.privacy);
+
+  $('tracks').innerHTML = data.tracks.map((x,k)=>`<li><button data-track="${k}" class="${k===track&&!isLocked(x)?'on':''}" ${isLocked(x)?'disabled':''}>${esc(x.name)} ${isLocked(x)?icon('lock'):''}</button></li>`).join('');
+  $('trackName').textContent = t.name;
+  $('modCount').textContent = count(t.modules.length,'módulo','módulos');
+  $('list').innerHTML = t.modules.map((m,mi)=>{
+    const locked = isLocked(m)||isLocked(t), open = openMods.has(mi) && !locked;
+    const lessons = locked ? '' : `<ul class="lessons">${m.lessons.map(x=>`<li><button class="lesson ${x.id===currentId?'current':''} ${done.has(x.id)?'done':''}" data-lesson="${esc(x.id)}" ${x.id===currentId?'aria-current="true"':''}><i class="dot"></i><span>${esc(x.title)}</span><time>${esc(x.time)}</time></button></li>`).join('')}</ul>`;
+    return `<div class="module ${locked?'locked':''} ${open?'open':''}"><button class="mod-head" data-mod="${mi}" ${locked?'disabled':`aria-expanded="${open}"`}><span class="num">${locked?icon('lock'):pad(mi+1)}</span><span><h3>${esc(m.title)}</h3><small>${summary(m,locked)}</small></span>${icon('chev')}</button>${lessons}</div>`;
+  }).join('') || '<p class="empty">Nenhum módulo nesta trilha ainda.</p>';
+
+  const all = t.modules.flatMap(m=>m.lessons), n = all.filter(x=>done.has(x.id)).length, p = all.length?Math.round(n/all.length*100):0;
+  $('count').textContent = `${n} / ${all.length}`;
+  $('pct').textContent = $('fill').style.width = p+'%';
+  $('done').disabled = !l;
+  $('done').querySelector('span').textContent = l&&done.has(l.id)?'Aula concluída':'Marcar como concluída';
+  $('prev').disabled = i<=0; $('next').disabled = i<0 || i===flat.length-1;
+
+  $('desc').textContent = l?.desc || 'Esta aula ainda não tem descrição.';
+  $('materials').innerHTML = (l?.links||'').split('\n').map(r=>{
+    const k = r.lastIndexOf('|'), u = safeUrl(r.slice(k+1)), name = k<0?r:r.slice(0,k);
+    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(name.trim()||u)}</a>` : '';
+  }).join('');
+  $('slideTitle').textContent = l ? l.cover||l.title : 'Em breve';
+  $('slideTitle').classList.toggle('auto',!l?.cover);
+
+  const key = l ? [l.id,l.video,l.time].join('|') : '';
+  if(key!==mediaKey){ // só recarrega o vídeo quando a aula muda
+    mediaKey = key;
+    const html = l?.video ? videoHtml(l.video) : '';
+    $('media').innerHTML = html; $('media').hidden = !html;
+  }
+}
+function go(id){
+  currentId = id;
+  const l = lessonNow(); if(l) openMods.add(l.mi);
+  render();
+}
+function step(d){ const f = playable(), l = f[f.findIndex(x=>x.id===currentId)+d]; if(l) go(l.id); }
+
+$('list').onclick = e => {
+  const l = e.target.closest('[data-lesson]'), m = e.target.closest('[data-mod]');
+  if(l){ go(l.dataset.lesson); $('list').querySelector('.current')?.focus(); }
+  else if(m){
+    const k = +m.dataset.mod;
+    openMods.has(k)?openMods.delete(k):openMods.add(k);
+    render(); $('list').querySelector(`[data-mod="${k}"]`).focus();
+  }
+};
+$('tracks').onclick = e => {
+  const b = e.target.closest('[data-track]'); if(!b) return;
+  track = +b.dataset.track; openMods = new Set([0]); location.hash = 'aulas'; render();
+};
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('done').onclick = async () => {
+  if(!LOCAL && !user) return openLogin('Entre para salvar o seu progresso.');
+  if(cloudOn && user){
+    // A tela muda sozinha, porque o Firestore avisa na hora, e volta atrás se a gravação falhar.
+    const {F,db} = cloud, on = !done.has(currentId);
+    return sure(F.setDoc(F.doc(db,'users',user.uid),{progress:on?F.arrayUnion(currentId):F.arrayRemove(currentId)},{merge:true})).catch(e=>toast(e.message));
+  }
+  const id = currentId, flip = () => { done.has(id)?done.delete(id):done.add(id); render(); };
+  flip();
+  if(LOCAL) return store.set('curso.progresso',[...done]);
+  $('done').disabled = true;
+  try{ await api('PUT','progress',{lesson:id,done:done.has(id)}); }catch(e){ flip(); toast(e.message); }
+  $('done').disabled = !currentId;
+};
+$('theater').onclick = () => $('theater').setAttribute('aria-pressed',$('main').classList.toggle('theater'));
+const toggles = document.querySelectorAll('[data-toggle]');
+function collapse(c){ $('shell').classList.toggle('collapsed',c); toggles.forEach(x=>x.setAttribute('aria-expanded',!c)); }
+toggles.forEach(b=>b.onclick=()=>collapse(!$('shell').classList.contains('collapsed')));
+document.addEventListener('click',e=>{ if(e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+/* ---------- Tema ---------- */
+function setTheme(t){
+  document.documentElement.dataset.theme = t; store.set('curso.tema',t);
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>{
+    b.querySelector('use').setAttribute('href',t==='dark'?'#sun':'#moon');
+    b.title = t==='dark'?'Usar modo claro':'Usar modo escuro'; b.setAttribute('aria-label',b.title);
+  });
+}
+const flipTheme = () => setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+document.querySelectorAll('[data-theme-btn],#visual').forEach(b=>b.onclick=flipTheme);
+setTheme(document.documentElement.dataset.theme);
+
+/* ---------- Painel ADM ---------- */
+let aTab = 'aulas', aTrack = 0, toastTimer;
+function toast(msg,undo){
+  clearTimeout(toastTimer);
+  $('toast').innerHTML = `<span>${esc(msg)}</span>${undo?'<button>Desfazer</button>':''}`;
+  $('toast').hidden = false;
+  if(undo) $('toast').querySelector('button').onclick = undo;
+  toastTimer = setTimeout(()=>$('toast').hidden=true, undo?9000:3500);
+}
+// Aplica uma mudança, salva e redesenha. Se não conseguir salvar, volta atrás e lança o erro.
+let busy = false;
+async function save(fn,msg,canUndo){
+  if(busy) throw Error('Espere a alteração anterior terminar.');
+  busy = true;
+  const before = JSON.stringify(data);
+  try{
+    fn();
+    if(!LOCAL) version = (await api('PUT','course',{version,course:data})).version;
+    else if(!store.set('curso.dados',data)) throw Error('Não foi possível salvar: o armazenamento do navegador está cheio ou bloqueado.');
+  }catch(e){ data = JSON.parse(before); render(); renderAdmin(); throw e; }
+  finally{ busy = false; }
+  render(); renderAdmin();
+  if(msg) toast(msg, canUndo && (()=>change(()=>data=JSON.parse(before),'Alteração desfeita')));
+  return true;
+}
+const change = (...a) => save(...a).catch(e=>{ toast(e.message); return false; });
+function tools(kind,path,i,len,name){
+  const b = (act,label,ic,off) => `<button class="${act}" data-act="${act}" data-kind="${kind}" data-path="${path}" ${off?'disabled':''} title="${label}" aria-label="${label}: ${esc(name)}">${icon(ic)}</button>`;
+  return `<span class="tools">${b('up','Mover para cima','up',i===0)}${b('down','Mover para baixo','chev-d',i===len-1)}${b('edit','Editar','pencil')}${b('del','Excluir','trash')}</span>`;
+}
+let users = null, search = '';
+async function loadUsers(){
+  try{ users = await api('GET','users'); }catch(e){ users = null; toast(e.message); return; }
+  if(aTab==='alunos') renderUsers();
+}
+function renderUsers(){
+  const B = $('adminBody');
+  if(LOCAL){ B.innerHTML = '<p class="empty">As contas aparecem aqui quando a página é aberta pelo servidor.</p>'; return; }
+  if(!users){ B.innerHTML = '<p class="empty">Carregando contas…</p>'; loadUsers(); return; }
+  B.innerHTML = `<div class="bar-row"><label class="field" style="flex:1;min-width:200px"><input type="search" id="userSearch" placeholder="Buscar por nome ou e-mail" aria-label="Buscar por nome ou e-mail" value="${esc(search)}"></label><button class="btn main-btn" data-act="unew">Adicionar aluno</button></div><div class="a-mod" id="userList"></div>`;
+  drawUsers();
+}
+function drawUsers(){
+  const s = search.toLowerCase(), found = users.filter(u=>(u.name+' '+u.email).toLowerCase().includes(s));
+  const b = (u,act,label,ic) => `<button class="${act==='udel'?'del':''}" data-act="${act}" data-id="${u.id}" title="${label}" aria-label="${label}: ${esc(u.name)}">${icon(ic)}</button>`;
+  $('userList').innerHTML = found.map(u=>`<div class="a-row"><span class="a-name">${esc(u.name)}<small>${esc(u.email)} · ${u.role==='admin'?'Administrador':u.full?'Acesso completo':'Acesso gratuito'} · ${count(u.done,'aula concluída','aulas concluídas')}</small></span><span class="tools">${b(u,'uedit','Editar acesso','pencil')}${b(u,'upass','Gerar nova senha','key')}${b(u,'udel','Excluir conta','trash')}</span></div>`).join('')
+    || '<p class="empty">Nenhuma conta encontrada.</p>';
+}
+function userAction(act,id){
+  const u = users?.find(x=>x.id===id);
+  const FULL = {k:'full',label:'Acesso completo (abre as trilhas e os módulos bloqueados)',type:'check'};
+  if(act==='unew') return openForm('Adicionar aluno',[{k:'name',label:'Nome',req:1},{k:'email',label:'E-mail',type:'email',req:1},FULL],
+    async v=>{ const {password} = await api('POST','users',v); loadUsers(); showPassword(v.name,password); return 'keep'; },{submit:'Adicionar'});
+  if(!u) return;
+  if(act==='uedit') return openForm('Editar acesso',[{k:'name',label:'Nome',value:u.name,req:1},{...FULL,value:u.full},{k:'admin',label:'Administrador (pode usar este painel)',type:'check',value:u.role==='admin'}],
+    async v=>{ await api('PUT','users/'+id,v); if(id===user.id) useState(await api('GET','state')); else loadUsers(); toast('Acesso salvo'); });
+  if(act==='upass') return openForm('Gerar nova senha',[],async()=>{
+    const {password} = await api('POST',`users/${id}/password`); showPassword(u.name,password); return 'keep'; },{submit:'Gerar senha',note:`A senha atual de ${u.name} deixa de funcionar e a conta sai de todos os aparelhos.`});
+  if(act==='udel') return openForm('Excluir conta',[],async()=>{
+    await api('DELETE','users/'+id); if(id===user.id) useState(await api('GET','state')); else loadUsers(); toast('Conta excluída'); },{submit:'Excluir conta',note:`A conta de ${u.name} e todo o progresso dela serão apagados. Não dá para desfazer.`});
+}
+function showPassword(name,pass){
+  $('dlgForm').innerHTML = `<h2>Senha de ${esc(name)}</h2><p>Copie e envie para a pessoa. Esta senha não aparece de novo.</p><code class="secret">${esc(pass)}</code><p>Ela pode trocar a senha em "Meu Perfil".</p><div class="dlg-actions"><button class="btn main-btn">Pronto</button></div>`;
+  $('dlgForm').onsubmit = e => { e.preventDefault(); $('dlg').close(); };
+}
+const COURSE_FIELDS = [
+  {k:'brand',label:'Nome da marca'},{k:'small',label:'Texto acima do nome'},
+  {k:'course',label:'Nome do curso'},{k:'cta',label:'Texto do botão de compra'},
+  {k:'ctaUrl',label:'Link do botão de compra',url:1},{k:'support',label:'Link do suporte',url:1},
+  {k:'terms',label:'Link dos termos de uso',url:1},{k:'privacy',label:'Link da política de privacidade',url:1}
+];
+function renderAdmin(){
+  aTrack = Math.min(aTrack,data.tracks.length-1);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===aTab));
+  const t = data.tracks[aTrack], B = $('adminBody');
+  if(aTab==='aulas') B.innerHTML = `
+    <div class="bar-row">${data.tracks.map((x,i)=>`<button class="chip" data-act="track" data-path="${i}" aria-pressed="${i===aTrack}">${esc(x.name)}${x.locked?icon('lock'):''}</button>`).join('')}<button class="btn" data-act="new" data-kind="track">Nova trilha</button></div>
+    <div class="a-mod"><div class="a-row"><span class="a-name">Trilha ${esc(t.name)}<small>${count(t.modules.length,'módulo','módulos')} · ${t.locked?'Só para acesso completo':'Liberada para todos'}</small></span>${tools('track',aTrack,aTrack,data.tracks.length,t.name)}</div></div>
+    ${t.modules.map((m,mi)=>`<section class="a-mod">
+      <div class="a-row"><span class="num ${m.locked?'off':''}">${m.locked?icon('lock'):pad(mi+1)}</span><span class="a-name">${esc(m.title)}<small>${summary(m)}</small></span>${tools('module',mi,mi,t.modules.length,m.title)}</div>
+      ${m.lessons.map((l,li)=>`<div class="a-row"><span class="a-name">${esc(l.title)}<small>${esc(l.time||'Sem duração')} · ${l.video?'Com vídeo':'Sem vídeo'}</small></span>${tools('lesson',mi+'.'+li,li,m.lessons.length,l.title)}</div>`).join('')}
+      <div class="a-row"><button class="add" data-act="new" data-kind="lesson" data-path="${mi}">+ Adicionar aula</button></div></section>`).join('')}
+    <button class="btn main-btn" data-act="new" data-kind="module">Adicionar módulo</button>`;
+  if(aTab==='alunos') renderUsers();
+  if(aTab==='curso') B.innerHTML = `
+    <div class="box"><h2>Logo</h2><p>PNG, JPG, WebP ou SVG de até 500 KB.</p><div class="logo-edit"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Escolher logo">${data.logo?'<button class="btn" data-act="nologo">Remover logo</button>':''}</div></div>
+    <form class="box form" novalidate><h2>Textos e links</h2><div class="two">${COURSE_FIELDS.map(f=>fieldHtml({...f,value:data[f.k]})).join('')}</div><div><button class="btn main-btn">Salvar dados do curso</button></div></form>`;
+  if(aTab==='backup') B.innerHTML = `
+    <div class="box"><h2>Exportar</h2><p>Baixa um arquivo com todas as trilhas, módulos, aulas e dados do curso.</p><button class="btn main-btn" data-act="export">Baixar backup</button></div>
+    ${LOCAL?'':'<div class="box"><h2>Banco completo</h2><p>Baixa o curso, as contas e o progresso em um só arquivo. Guarde em lugar seguro: ele contém os dados dos alunos.</p><a class="btn" href="/api/backup" download>Baixar banco</a></div>'}
+    <div class="box"><h2>Importar</h2><p>Substitui o conteúdo atual pelo conteúdo de um backup.</p><input type="file" id="importFile" accept=".json,application/json" aria-label="Escolher backup"></div>
+    <div class="box"><h2>Restaurar conteúdo inicial</h2><p>Volta o curso ao conteúdo de exemplo.</p><button class="btn" data-act="reset">Restaurar</button></div>`;
+}
+
+/* Formulários */
+function fieldHtml(f){
+  if(f.type==='check') return `<label class="checkline"><input type="checkbox" name="${f.k}" ${f.value?'checked':''}>${f.label}</label>`;
+  const a = `name="${f.k}" ${f.req?'data-req':''} ${f.url?'data-url':''} ${f.time?'data-time':''} placeholder="${esc(f.ph)}" ${f.min?`data-min="${f.min}"`:''} ${f.ac?`autocomplete="${f.ac}"`:''}`;
+  const input = f.type==='area' ? `<textarea ${a}>${esc(f.value)}</textarea>`
+    : f.type==='select' ? `<select name="${f.k}">${f.options.map((o,i)=>`<option value="${i}" ${i===f.value?'selected':''}>${esc(o)}</option>`).join('')}</select>`
+    : `<input type="${f.type||'text'}" ${a} value="${esc(f.value)}">`;
+  return `<label class="field"><span>${f.label}</span>${input}${f.hint?`<small>${f.hint}</small>`:''}<small class="err" role="alert" hidden></small></label>`;
+}
+function readForm(form){
+  let bad = null; const out = {};
+  for(const el of form.elements){
+    if(!el.name) continue;
+    if(el.type==='checkbox'){ out[el.name] = el.checked; continue; }
+    const v = out[el.name] = el.type==='password' ? el.value : el.value.trim(), d = el.dataset;
+    const msg = 'req' in d && !v ? 'Preencha este campo.'
+      : d.min && v && v.length<+d.min ? `Use pelo menos ${d.min} caracteres.`
+      : el.type==='email' && !el.validity.valid ? 'Este e-mail não é válido.'
+      : 'url' in d && v && !safeUrl(v) ? 'Este link não é válido.'
+      : 'time' in d && v && !/^(\d{1,2}:)?\d{1,3}:[0-5]\d$/.test(v) ? 'Use minutos:segundos, como 14:32.' : '';
+    const err = el.closest('.field').querySelector('.err');
+    err.textContent = msg; err.hidden = !msg; el.setAttribute('aria-invalid',!!msg);
+    if(msg && !bad) bad = el;
+  }
+  if(bad){ bad.focus(); return null; }
+  return out;
+}
+function openForm(title,fields,onSave,{submit='Salvar',note='',extra=''}={}){
+  const F = $('dlgForm');
+  F.innerHTML = `<h2>${esc(title)}</h2>${note?`<p class="dlg-note">${esc(note)}</p>`:''}<div class="form">${fields.map(fieldHtml).join('')}</div><p class="form-err" role="alert" hidden></p><div class="dlg-actions">${extra}<button type="button" class="btn" id="cancel">Cancelar</button><button class="btn main-btn">${esc(submit)}</button></div>`;
+  $('cancel').onclick = () => $('dlg').close();
+  F.onsubmit = async e => {
+    e.preventDefault();
+    const v = readForm(F), b = F.querySelector('.main-btn'), err = F.querySelector('.form-err'); if(!v || b.disabled) return;
+    b.disabled = true; err.hidden = true;
+    try{ if(await onSave(v)!=='keep') $('dlg').close(); }
+    catch(x){ err.textContent = x.message; err.hidden = false; }
+    b.disabled = false;
+  };
+  if(!$('dlg').open) $('dlg').showModal();
+}
+
+/* Contas */
+const NAME = {k:'name',label:'Nome',req:1,ac:'name'}, MAIL = {k:'email',label:'E-mail',type:'email',req:1,ac:'username'};
+const NEWPASS = {k:'password',label:'Senha',type:'password',req:1,min:8,ac:'new-password',hint:'Pelo menos 8 caracteres'};
+const enter = path => async v => { const s = await api('POST',path,v); useState(s); toast(`Olá, ${s.user.name}!`); };
+function openLogin(note=''){
+  if(cloudOn){
+    if(!cloud) return toast(authReady?'Não foi possível carregar o login. Confira a internet e recarregue a página.':'O login ainda está carregando. Tente de novo em instantes.');
+    return openForm('Entrar',[],async()=>{
+      try{ const {user:u} = await cloud.A.signInWithPopup(cloud.auth,new cloud.A.GoogleAuthProvider()); toast(`Olá, ${u.displayName||'estudante'}!`); }
+      catch(e){ throw cloudError(e); }
+    },{submit:'Entrar com Google',note:'Seu progresso, seu registro de estudos e suas frases ficam na sua conta, em qualquer aparelho. O que já está salvo neste navegador vai junto.'});
+  }
+  if(LOCAL) return toast('O login funciona quando a página é aberta pelo servidor.');
+  if(needsSetup) return openSetup();
+  openForm('Entrar',[MAIL,{k:'password',label:'Senha',type:'password',req:1,ac:'current-password',hint:'Esqueceu a senha? Peça uma nova ao suporte.'}],enter('login'),
+    {submit:'Entrar',note,extra:'<button type="button" class="btn left" id="toRegister">Criar conta</button>'});
+  $('toRegister').onclick = openRegister;
+}
+function openRegister(){
+  openForm('Criar conta',[NAME,MAIL,NEWPASS],enter('register'),{submit:'Criar conta',extra:'<button type="button" class="btn left" id="toLogin">Já tenho conta</button>'});
+  $('toLogin').onclick = () => openLogin();
+}
+function openSetup(){
+  openForm('Criar administrador',[{k:'code',label:'Código do terminal',req:1,ac:'off',hint:'Aparece na janela em que o servidor foi ligado.'},NAME,MAIL,NEWPASS],enter('setup'),
+    {submit:'Criar administrador',note:'É o primeiro acesso. Esta conta vai cuidar do curso e dos alunos.'});
+}
+function openAccount(){
+  if(!user) return openLogin();
+  if(cloudOn){
+    openForm('Meu perfil',[],()=>{},{submit:'Fechar',note:`${user.name} · ${user.email}`,extra:'<button type="button" class="btn left" id="delAccount">Excluir conta</button>'});
+    $('cancel').hidden = true; $('delAccount').onclick = openDelete; return;
+  }
+  openForm('Meu perfil',[{...NAME,value:user.name},{k:'password',label:'Senha atual',type:'password',ac:'current-password',hint:'Só é necessária para trocar a senha.'},{k:'newPassword',label:'Nova senha',type:'password',min:8,ac:'new-password',hint:'Deixe em branco para manter a atual.'}],
+    async v=>{ useState(await api('PUT','account',v)); toast('Perfil salvo'); },{note:user.email});
+}
+document.querySelectorAll('[data-account]').forEach(b=>b.onclick=openAccount);
+$('navLogin').onclick = async () => {
+  if(!user) return openLogin();
+  if(cloudOn) return cloud.A.signOut(cloud.auth).then(()=>toast('Você saiu da conta'),e=>toast(cloudError(e).message));
+  try{ const s = await api('POST','logout'); history.replaceState(null,'','#aulas'); useState(s); toast('Você saiu da conta'); }catch(e){ toast(e.message); }
+};
+
+function edit(kind,path){
+  const T = data.tracks, M = T[aTrack].modules, isNew = path===undefined;
+  if(kind==='track'){
+    const o = isNew ? {name:'',locked:false} : T[path];
+    openForm(isNew?'Nova trilha':'Editar trilha',[{k:'name',label:'Nome da trilha',value:o.name,req:1},{k:'locked',label:'Bloqueada (só para quem tem acesso completo)',type:'check',value:o.locked}],
+      v=>save(()=>{ if(isNew) aTrack = T.push({...v,modules:[]})-1; else Object.assign(T[path],v); },'Trilha salva'));
+  }
+  if(kind==='module'){
+    const o = isNew ? {title:`Módulo ${M.length+1}`,locked:false} : M[path];
+    openForm(isNew?'Novo módulo':'Editar módulo',[{k:'title',label:'Nome do módulo',value:o.title,req:1},{k:'locked',label:'Bloqueado (só para quem tem acesso completo)',type:'check',value:o.locked}],
+      v=>save(()=>{ if(isNew) M.push({...v,lessons:[]}); else Object.assign(M[path],v); },'Módulo salvo'));
+  }
+  if(kind==='lesson'){
+    const [mi,li] = path.split('.').map(Number), fresh = li===undefined;
+    const o = fresh ? {title:`Aula ${pad(M[mi].lessons.length+1)} - `} : M[mi].lessons[li];
+    openForm(fresh?'Nova aula':'Editar aula',[
+      {k:'title',label:'Título da aula',value:o.title,req:1},
+      {k:'video',label:'Link do vídeo',value:o.video,url:1,hint:'YouTube, Vimeo ou arquivo de vídeo, como videos/aula1.mp4'},
+      {k:'time',label:'Duração',value:o.time,time:1,ph:'14:32'},
+      {k:'mod',label:'Módulo',type:'select',options:M.map(m=>m.title),value:mi},
+      {k:'desc',label:'Descrição',type:'area',value:o.desc},
+      {k:'links',label:'Materiais',type:'area',value:o.links,hint:'Um por linha: Nome | link'},
+      {k:'cover',label:'Texto da capa (opcional)',type:'area',value:o.cover,hint:'Aparece no lugar do vídeo enquanto a aula não tem um.'}
+    ],({mod,...v})=>save(()=>{
+      if(fresh) M[mod].lessons.push({id:uid(),...v});
+      else if(+mod===mi) Object.assign(M[mi].lessons[li],v);
+      else M[mod].lessons.push(Object.assign(M[mi].lessons.splice(li,1)[0],v));
+    },'Aula salva'));
+  }
+}
+$('adminBody').oninput = e => { if(e.target.id==='userSearch'){ search = e.target.value; drawUsers(); } };
+$('adminBody').onclick = async e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const {act,kind,path} = b.dataset;
+  if(act[0]==='u' && act!=='up') return userAction(act,+b.dataset.id);
+  if(act==='track'){ aTrack = +path; return renderAdmin(); }
+  if(act==='new'||act==='edit') return edit(kind,path);
+  if(act==='nologo') return change(()=>data.logo='','Logo removido',true);
+  if(act==='reset') return change(()=>{ data=normalize(INITIAL); aTrack=0; },'Conteúdo inicial restaurado',true);
+  if(act==='export'){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download = 'backup-curso.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); return;
+  }
+  const M = data.tracks[aTrack].modules, [x,y] = path.split('.').map(Number);
+  const list = kind==='track'?data.tracks:kind==='module'?M:M[x].lessons, i = kind==='lesson'?y:x;
+  if(act==='del'){
+    if(kind==='track' && list.length===1) return toast('O curso precisa ter pelo menos uma trilha.');
+    return change(()=>list.splice(i,1),{track:'Trilha excluída',module:'Módulo excluído',lesson:'Aula excluída'}[kind],true);
+  }
+  const j = i+(act==='up'?-1:1);
+  await change(()=>{ [list[i],list[j]] = [list[j],list[i]]; if(kind==='track') aTrack = j; });
+  const sel = a => `[data-act="${a}"][data-kind="${kind}"][data-path="${kind==='lesson'?x+'.'+j:j}"]`;
+  (document.querySelector(sel(act)+':not(:disabled)')||document.querySelector(sel('edit')))?.focus();
+};
+$('adminBody').onsubmit = e => {
+  e.preventDefault(); const v = readForm(e.target);
+  if(v) change(()=>Object.assign(data,v),'Dados do curso salvos');
+};
+$('adminBody').onchange = async e => {
+  const f = e.target.files?.[0]; if(!f) return;
+  if(e.target.id==='logoFile'){
+    if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) return toast('Escolha uma imagem PNG, JPG, WebP ou SVG.');
+    if(f.size>500*1024) return toast('A imagem passa de 500 KB. Escolha uma menor.');
+    const r = new FileReader();
+    r.onload = () => change(()=>data.logo=r.result,'Logo salvo');
+    r.readAsDataURL(f);
+  }
+  if(e.target.id==='importFile'){
+    try{ const d = normalize(JSON.parse(await f.text())); change(()=>{ data=d; aTrack=0; },'Backup importado',true); }
+    catch{ toast('Este arquivo não é um backup válido do curso.'); }
+  }
+};
+document.querySelector('#adminView .tabs').onclick = e => {
+  const b = e.target.closest('[data-tab]'); if(b){ aTab = b.dataset.tab; users = null; renderAdmin(); }
+};
+
+/* ---------- Registro de estudos ---------- */
+// [{id, date:'AAAA-MM-DD', videos, phrases, notes, created}], com um item por linha nos textos.
+// Sem login, fica no navegador de quem escreve. Com login, fica no Firestore.
+const LOG = 'curso.registro';
+const logClean = a => (Array.isArray(a)?a:[]).filter(x=>x && /^\d{4}-\d\d-\d\d$/.test(x.date) && !isNaN(new Date(x.date+'T12:00'))).map(x=>{
+  const s = k => typeof x[k]==='string' ? x[k] : '';
+  return {id:/^[\w-]{1,60}$/.test(x.id)?x.id:uid(),date:x.date,videos:s('videos'),phrases:s('phrases'),notes:s('notes'),created:Number.isSafeInteger(x.created)?x.created:0};
+});
+const logLocal = () => logClean(store.get(LOG));
+const logGet = () => cloudOn && user ? cloudLog||[] : logLocal();
+function logSave(list){ if(!store.set(LOG,list)) throw Error('Não foi possível salvar: o armazenamento do navegador está cheio ou bloqueado.'); }
+async function logPut(items){
+  if(cloudOn && user) return cloudPut(user.uid,items);
+  const list = logLocal();
+  for(const x of items){ const i = list.findIndex(y=>y.id===x.id); if(i<0) list.push(x); else list[i] = x; }
+  logSave(list); renderLog();
+}
+async function logDel(id){
+  if(cloudOn && user) return sure(cloud.F.deleteDoc(cloud.F.doc(cloud.db,'users',user.uid,'entries',id)));
+  logSave(logLocal().filter(x=>x.id!==id)); renderLog();
+}
+
+/* Firebase */
+let cloud = null, cloudLog = null, authReady = !cloudOn, stops = [];
+function cloudError(e){
+  const c = String(e?.code||'');
+  return Error(c.includes('popup-closed')||c.includes('cancelled-popup') ? 'A janela do Google foi fechada antes de terminar.'
+    : c.includes('popup-blocked') ? 'O navegador bloqueou a janela do Google. Libere os pop-ups deste site e tente de novo.'
+    : c.includes('resource-exhausted') ? 'O banco chegou ao limite gratuito de hoje. Tente de novo amanhã.'
+    : c.includes('permission-denied') ? 'O banco recusou esta gravação. Entre de novo e tente outra vez.'
+    : c.includes('network')||c.includes('unavailable') ? 'Sem conexão com a internet.'
+    : c ? 'Algo deu errado. Tente de novo.' : e?.message||'Algo deu errado. Tente de novo.');
+}
+// O Firestore guarda a gravação e espera a internet voltar. Aqui a pessoa é avisada em vez de ficar esperando.
+function sure(p){
+  let t;
+  const late = new Promise((_,no)=>t = setTimeout(()=>no(Error('A conexão está lenta. Deixe a página aberta: a alteração será enviada quando a internet voltar.')),navigator.onLine?12000:1500));
+  return Promise.race([p.catch(e=>{ throw cloudError(e); }),late]).finally(()=>clearTimeout(t));
+}
+const chunks = (a,n=400) => Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+async function cloudPut(id,items,col='entries'){
+  const {F,db} = cloud;
+  for(const part of chunks(items)){
+    const b = F.writeBatch(db);
+    part.forEach(({id:key,...x})=>b.set(F.doc(db,'users',id,col,key),x));
+    await sure(b.commit());
+  }
+}
+// Leva para a conta o que foi escrito antes do login. Só apaga do navegador o que o banco confirmou.
+async function cloudMerge(id){
+  const {F,db} = cloud, mine = logLocal(), prog = store.get('curso.progresso'), lessons = Array.isArray(prog)?prog:[];
+  if(mine.length){
+    const have = new Set((await F.getDocs(F.collection(db,'users',id,'entries'))).docs.map(d=>d.id));
+    await cloudPut(id,mine.filter(x=>!have.has(x.id)));
+    const moved = new Set(mine.map(x=>x.id)); logSave(logLocal().filter(x=>!moved.has(x.id)));
+  }
+  if(lessons.length){
+    await sure(F.setDoc(F.doc(db,'users',id),{progress:F.arrayUnion(...lessons)},{merge:true}));
+    store.set('curso.progresso',[]);
+  }
+}
+async function phrMerge(id){
+  const {F,db} = cloud, mine = phrLocal(); if(!mine.length) return;
+  const have = new Set((await F.getDocs(F.collection(db,'users',id,'phrases'))).docs.map(d=>d.id));
+  await cloudPut(id,mine.filter(x=>!have.has(x.id)),'phrases');
+  const moved = new Set(mine.map(x=>x.id)); phrSave(phrLocal().filter(x=>!moved.has(x.id)));
+}
+function cloudUser(u){
+  stops.forEach(f=>f()); stops = []; cloudPhr = null; phrOff = false; phrPick = null; cloudLog = null; authReady = true; logTab = null; ownerLog = null; ownerAsked = false; ownerFail = false;
+  if(!u){
+    user = null; const p = store.get('curso.progresso'); done = new Set(Array.isArray(p)?p:[]);
+    render(); renderLog(); renderPhr(); return;
+  }
+  user = {uid:u.uid,name:u.displayName||'Estudante',email:u.email||''}; done = new Set();
+  render(); renderLog(); renderPhr();
+  const {F,db} = cloud, fail = e => { cloudLog ??= []; renderLog(); toast(cloudError(e).message); };
+  stops = [
+    F.onSnapshot(F.doc(db,'users',u.uid),s=>{ done = new Set(s.data()?.progress||[]); render(); },fail),
+    F.onSnapshot(F.collection(db,'users',u.uid,'entries'),s=>{ cloudLog = logClean(s.docs.map(d=>({...d.data(),id:d.id}))); renderLog(); },fail),
+    F.onSnapshot(F.collection(db,'users',u.uid,'phrases'),s=>{
+      const first = !cloudPhr; cloudPhr = phrClean(s.docs.map(d=>({...d.data(),id:d.id}))); renderPhr();
+      if(first) phrMerge(u.uid).catch(e=>toast('As frases deste navegador ainda não foram para a conta. '+cloudError(e).message));
+    },e=>{
+      // Sem permissão: as regras do banco ainda não incluem as frases. Elas continuam neste navegador e sobem depois.
+      if(String(e?.code).includes('permission-denied')) phrOff = true; else { cloudPhr ??= []; toast(cloudError(e).message); }
+      renderPhr();
+    })
+  ];
+  cloudMerge(u.uid).catch(e=>toast('O que estava neste navegador ainda não foi para a conta. '+cloudError(e).message));
+}
+async function startCloud(){
+  try{
+    const [app,A,F] = await Promise.all(['app','auth','firestore'].map(n=>import(`${CLOUD_SDK}firebase-${n}.js`)));
+    const a = app.initializeApp(CLOUD);
+    cloud = {A,F,auth:A.getAuth(a),db:F.getFirestore(a)}; cloud.auth.languageCode = 'pt-BR';
+    A.onAuthStateChanged(cloud.auth,cloudUser);
+  }catch(e){ console.error(e); authReady = true; renderLog(); renderPhr(); }
+}
+function openDelete(){
+  openForm('Excluir conta',[],async()=>{
+    const {A,F,db,auth} = cloud, me = auth.currentUser, id = me.uid;
+    try{
+      await A.reauthenticateWithPopup(me,new A.GoogleAuthProvider()); // o Google pede para confirmar antes de excluir
+      const docs = (await F.getDocs(F.collection(db,'users',id,'entries'))).docs;
+      if(!phrOff) docs.push(...(await F.getDocs(F.collection(db,'users',id,'phrases'))).docs);
+      for(const part of chunks(docs)){ const b = F.writeBatch(db); part.forEach(d=>b.delete(d.ref)); await sure(b.commit()); }
+      await sure(F.deleteDoc(F.doc(db,'users',id)));
+      await A.deleteUser(me); toast('Conta excluída');
+    }catch(e){ throw cloudError(e); }
+  },{submit:'Excluir conta',note:'Seu progresso, seus registros e suas frases serão apagados. Não dá para desfazer. O Google vai pedir para você confirmar sua conta.'});
+}
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const lines = s => s.split('\n').map(x=>x.trim()).filter(Boolean);
+const cut = (s,k) => k<0 ? [s,''] : [s.slice(0,k).trim(),s.slice(k+1).trim()];
+function videoLine(s){
+  let [name,url] = cut(s,s.lastIndexOf('|'));
+  if(!url && /^https?:\/\//i.test(name)) url = name;
+  return safeUrl(url) && url ? `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name||url)}</a></li>` : `<li>${esc(s)}</li>`;
+}
+function phraseLine(s){ const [en,pt] = cut(s,s.indexOf('|')); return `<li><b lang="en">${esc(en)}</b>${esc(pt)}</li>`; }
+// Registro público do dono do site: quem visita vê os 100 dias mais recentes.
+let logTab = null, ownerLog = null, ownerAsked = false, ownerFail = false;
+const isOwner = () => !!OWNER.uid && user?.uid===OWNER.uid;
+async function loadOwner(){
+  if(ownerAsked || !cloud) return;
+  ownerAsked = true; ownerFail = false;
+  const {F,db} = cloud;
+  try{ ownerLog = logClean((await sure(F.getDocs(F.query(F.collection(db,'users',OWNER.uid,'entries'),F.orderBy('date','desc'),F.limit(100))))).docs.map(d=>({...d.data(),id:d.id}))); }
+  catch(e){ console.error(e); ownerFail = true; ownerAsked = false; }
+  renderLog(!ownerFail);
+}
+document.querySelector('#logTabs').onclick = e => { const b = e.target.closest('[data-logtab]'); if(b){ logTab = b.dataset.logtab; renderLog(); } };
+function renderLog(ask=true){
+  const on = cloudOn && !!user, both = false; // Exibir somente o registro local ou da conta conectada.
+  // Começa no registro público, a não ser que a pessoa já tenha o dela.
+  const tab = !both ? 'mine' : logTab || (on || logLocal().length ? 'mine' : 'owner'), pub = tab==='owner';
+  const wait = pub ? !ownerLog && !ownerFail && (!authReady || !!cloud) : !authReady || on && !cloudLog;
+  $('logTabs').hidden = !both || !authReady;
+  document.querySelectorAll('[data-logtab]').forEach(b=>{ b.setAttribute('aria-selected',b.dataset.logtab===tab); if(b.dataset.logtab==='owner') b.textContent = 'Registro do '+OWNER.name; });
+  $('logWhere').textContent = pub ? `Os vídeos que ${OWNER.name} viu e as frases que aprendeu em cada dia.`
+    : 'Anote os vídeos que viu e as frases que aprendeu em cada dia. '+(isOwner()?'Seu registro é público: qualquer pessoa que abrir o site pode ler.'
+    : on?'Seu registro fica salvo na sua conta, e só você vê.':'Seu registro fica salvo só neste navegador.'+(cloudOn?' Entre para usar em outros aparelhos.':''));
+  $('logNew').hidden = $('logBackup').hidden = pub;
+  $('logLogin').hidden = !cloudOn || on || !authReady;
+  if(pub && ask && !$('logView').hidden) loadOwner();
+  const list = (pub ? ownerLog||[] : logGet()).map((x,i)=>[x,i]).sort(([a,i],[b,j])=>b.date.localeCompare(a.date)||b.created-a.created||j-i).map(([x])=>x);
+  const part = (title,s,fn) => lines(s).length ? `<h3>${title}</h3><ul>${lines(s).map(fn).join('')}</ul>` : '';
+  $('logList').innerHTML = list.map(x=>{
+    const day = new Date(x.date+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    return `<article class="entry"><header><h2>${day}</h2>${pub?'':`<span class="tools"><button data-log="edit" data-id="${esc(x.id)}" title="Editar" aria-label="Editar: ${day}">${icon('pencil')}</button><button class="del" data-log="del" data-id="${esc(x.id)}" title="Excluir" aria-label="Excluir: ${day}">${icon('trash')}</button></span>`}</header>${part(pub?'Vídeos':'Vídeos que vi',x.videos,videoLine)}${part(pub?'Frases':'Frases que aprendi',x.phrases,phraseLine)}${x.notes?`<h3>Anotações</h3><p>${esc(x.notes)}</p>`:''}</article>`;
+  }).join('') || (wait?'<p class="empty">Carregando registros…</p>':'') || (pub?`<p class="empty">${ownerFail||!cloud?'Não foi possível carregar este registro. Recarregue a página.':OWNER.name+' ainda não publicou nenhum registro.'}</p>`:'') || '<p class="empty">Nenhum registro ainda. Clique em "Novo registro" para anotar o estudo de hoje.</p>';
+  $('logExport').disabled = !list.length;
+}
+function logForm(x){
+  openForm(x?'Editar registro':'Novo registro',[
+    {k:'date',label:'Data',type:'date',value:x?.date||today(),req:1},
+    {k:'videos',label:'Vídeos que vi',type:'area',value:x?.videos,hint:'Um por linha: nome | link'},
+    {k:'phrases',label:'Frases que aprendi',type:'area',value:x?.phrases,hint:'Uma por linha: frase | tradução'},
+    {k:'notes',label:'Anotações',type:'area',value:x?.notes}
+  ],async v=>{
+    if([v.videos,v.phrases,v.notes].some(s=>s.length>20000)) throw Error('Este registro é grande demais. Divida em dois.');
+    if(!v.videos && !v.phrases && !v.notes) throw Error('Escreva pelo menos um vídeo, uma frase ou uma anotação.');
+    await logPut([{id:x?.id||uid(),created:x?.created??Date.now(),...v}]); toast('Registro salvo');
+  });
+}
+$('logNew').onclick = () => logForm();
+$('logLogin').onclick = () => openLogin();
+$('logList').onclick = async e => {
+  const b = e.target.closest('[data-log]'); if(!b) return;
+  const x = logGet().find(x=>x.id===b.dataset.id); if(!x) return renderLog();
+  if(b.dataset.log==='edit') return logForm(x);
+  const owner = user?.uid;
+  try{ await logDel(x.id); }catch(err){ return toast(err.message); }
+  toast('Registro excluído',async()=>{
+    if(user?.uid!==owner) return toast('Entre na mesma conta para recuperar este registro.');
+    try{ await logPut([x]); toast('Registro recuperado'); }catch(err){ toast(err.message); }
+  });
+};
+$('logExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(logGet(),null,2)],{type:'application/json'}));
+  a.download = `registro-de-estudos-${today()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('logImport').onclick = () => $('logFile').click();
+$('logFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  let add; try{ add = logClean(JSON.parse(await f.text())); }catch{ add = []; }
+  if(!add.length) return toast('Este arquivo não é um backup do registro de estudos.');
+  // Junta com o que já existe: só entram os registros que ainda não estão aqui.
+  const ids = new Set(logGet().map(x=>x.id)), fresh = add.filter(x=>!ids.has(x.id));
+  try{ if(fresh.length) await logPut(fresh); toast(fresh.length?count(fresh.length,'registro importado','registros importados'):'Todos esses registros já estavam aqui'); }catch(err){ toast(err.message); }
+};
+
+/* Frases: adaptado de github.com/donisgtr/frases-whatsapp */
+const PHR = 'curso.frases';
+const tagList = s => [...new Set((Array.isArray(s)?s.join(' '):String(s||'')).toLowerCase().split(/[\s,;]+/).map(t=>t.replace(/^#+/,'').slice(0,40)).filter(Boolean))].slice(0,20);
+const phrClean = a => (Array.isArray(a)?a:[]).filter(x=>x && typeof x.text==='string' && x.text.trim()).map(x=>{
+  const s = (k,n) => typeof x[k]==='string' ? x[k].slice(0,n) : '';
+  const at = Number.isSafeInteger(x.created) ? x.created : Date.parse(x.createdAt)||0;
+  return {id:/^[\w-]{1,60}$/.test(x.id)&&typeof x.id==='string'?x.id:uid(),text:s('text',5000).trim(),translation:s('translation',5000),author:s('author',200),tags:tagList(x.tags).join(' '),favorite:!!(x.favorite??x.isFavorite),created:at};
+});
+let cloudPhr = null, phrOff = false, phrQuery = '', phrTag = '', phrFav = false, phrPick = null;
+const phrOn = () => cloudOn && !!user && !phrOff;
+const phrLocal = () => phrClean(store.get(PHR));
+const phrGet = () => phrOn() ? cloudPhr||[] : phrLocal();
+function phrSave(list){ if(!store.set(PHR,list)) throw Error('Não foi possível salvar: o armazenamento do navegador está cheio ou bloqueado.'); }
+async function phrPut(items){
+  if(phrOn()) return cloudPut(user.uid,items,'phrases');
+  const list = phrLocal();
+  for(const x of items){ const i = list.findIndex(y=>y.id===x.id); if(i<0) list.push(x); else list[i] = x; }
+  phrSave(list); renderPhr();
+}
+async function phrDel(id){
+  if(phrOn()) return sure(cloud.F.deleteDoc(cloud.F.doc(cloud.db,'users',user.uid,'phrases',id)));
+  phrSave(phrLocal().filter(x=>x.id!==id)); renderPhr();
+}
+// Entende "frase — Autor #tag1 #tag2". O autor precisa começar com maiúscula, para não confundir com um travessão no meio da frase.
+function phrParse(v){
+  const tags = tagList(v.tags); let author = v.author;
+  let text = v.text.replace(/(^|\s)#([\p{L}\p{N}_-]{1,40})/gu,(m,p,t)=>{ tags.push(t.toLowerCase()); return p==='\n'?'\n':''; }).trim();
+  const m = !author && text.match(/^([^]{4,}?)\s*(?:—|–|--)\s*(\p{Lu}[^\n—–]{1,59})$/u);
+  if(m){ text = m[1].trim(); author = m[2].trim(); }
+  if(/^"[^"]+"$|^“[^“”]+”$/.test(text)) text = text.slice(1,-1).trim();
+  return {text:text||v.text.trim(),translation:v.translation,author,tags:tagList(tags).join(' ')};
+}
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const phrShown = () => phrGet().filter(x=>{
+  const q = plain(phrQuery.trim()), tags = tagList(x.tags);
+  return (!phrFav || x.favorite) && (!phrTag || tags.includes(phrTag)) && (!q || plain([x.text,x.translation,x.author,...tags.map(t=>'#'+t)].join(' ')).includes(q));
+}).sort((a,b)=>b.created-a.created);
+const phrBody = x => `<p class="phr-text">${esc(x.text)}</p>${x.translation?`<p>${esc(x.translation)}</p>`:''}${x.author||x.tags?`<div class="phr-meta">${x.author?`<span>${esc(x.author)}</span>`:''}${tagList(x.tags).map(t=>`<button data-phrtag="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:''}`;
+function renderPhr(){
+  const all = phrGet(), wait = !authReady || phrOn() && !cloudPhr, tags = {};
+  all.forEach(x=>tagList(x.tags).forEach(t=>tags[t]=(tags[t]||0)+1));
+  if(phrTag && !tags[phrTag] && !wait) phrTag = '';
+  const list = phrShown();
+  $('phrWhere').textContent = 'Guarde aqui as frases que quer lembrar. '+(phrOn()?'Elas ficam salvas na sua conta, e só você vê.':'Elas ficam salvas só neste navegador.'+(cloudOn&&!user?' Entre para usar em outros aparelhos.':''));
+  $('phrLogin').hidden = !cloudOn || !!user || !authReady;
+  $('phrFilters').hidden = !all.length; $('phrRandom').disabled = !list.length;
+  document.querySelectorAll('[data-phrexp]').forEach(b=>b.disabled = !list.length);
+  $('phrFav').setAttribute('aria-pressed',phrFav);
+  $('phrTags').innerHTML = Object.entries(tags).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30).map(([t,n])=>`<button class="chip" data-phrtag="${esc(t)}" aria-pressed="${t===phrTag}">#${esc(t)} ${n}</button>`).join('');
+  const pick = phrPick && all.find(x=>x.id===phrPick);
+  $('phrPick').innerHTML = pick ? `<div class="phr-pick">${phrBody(pick)}<div class="bar-row"><button class="btn main-btn" data-phr="again">Sortear outra</button><button class="btn" data-phr="copy" data-id="${esc(pick.id)}">Copiar</button><button class="btn" data-phr="close">Fechar</button></div></div>` : '';
+  $('phrList').innerHTML = list.map(x=>`<article class="entry phr"><div>${phrBody(x)}</div><span class="tools"><button data-phr="fav" data-id="${esc(x.id)}" class="${x.favorite?'on':''}" aria-pressed="${x.favorite}" title="Favorita" aria-label="Favorita">${icon('star')}</button><button data-phr="copy" data-id="${esc(x.id)}" title="Copiar" aria-label="Copiar">${icon('copy')}</button><button data-phr="edit" data-id="${esc(x.id)}" title="Editar" aria-label="Editar">${icon('pencil')}</button><button class="del" data-phr="del" data-id="${esc(x.id)}" title="Excluir" aria-label="Excluir">${icon('trash')}</button></span></article>`).join('')
+    || `<p class="empty">${wait?'Carregando frases…':all.length?'Nenhuma frase encontrada com esse filtro.':'Nenhuma frase ainda. Clique em "Nova frase" para guardar a primeira.'}</p>`;
+}
+function phrForm(x){
+  openForm(x?'Editar frase':'Nova frase',[
+    {k:'text',label:'Frase',type:'area',value:x?.text,req:1,hint:x?'':'Pode escrever tudo junto: frase — Autor #tag'},
+    {k:'translation',label:'Tradução (opcional)',value:x?.translation},
+    {k:'author',label:'Autor (opcional)',value:x?.author},
+    {k:'tags',label:'Tags (opcional)',value:x?.tags,hint:'Separadas por espaço: trabalho viagem'}
+  ],async v=>{
+    if(!v.text.trim()) throw Error('Escreva a frase.');
+    if(v.text.length>5000 || v.translation.length>5000 || v.author.length>200) throw Error('O texto é grande demais.');
+    const f = x ? {...v,tags:tagList(v.tags).join(' ')} : phrParse(v);
+    await phrPut([{id:x?.id||uid(),favorite:x?.favorite||false,created:x?.created??Date.now(),...f}]); toast('Frase salva');
+  });
+}
+function phrDraw(){
+  const l = phrShown(), rest = l.filter(x=>x.id!==phrPick), from = rest.length?rest:l;
+  phrPick = from.length ? from[Math.floor(Math.random()*from.length)].id : null; renderPhr();
+}
+$('phrNew').onclick = () => phrForm();
+$('phrLogin').onclick = () => openLogin();
+$('phrRandom').onclick = () => { phrDraw(); $('phrPick').scrollIntoView({block:'nearest'}); };
+$('phrSearch').oninput = e => { phrQuery = e.target.value; renderPhr(); };
+$('phrFav').onclick = () => { phrFav = !phrFav; renderPhr(); };
+$('phrView').addEventListener('click',async e=>{
+  const t = e.target.closest('[data-phrtag]'); if(t){ phrTag = phrTag===t.dataset.phrtag?'':t.dataset.phrtag; return renderPhr(); }
+  const b = e.target.closest('[data-phr]'); if(!b) return;
+  const act = b.dataset.phr;
+  if(act==='again') return phrDraw();
+  if(act==='close'){ phrPick = null; return renderPhr(); }
+  const x = phrGet().find(x=>x.id===b.dataset.id); if(!x) return renderPhr();
+  if(act==='edit') return phrForm(x);
+  try{
+    if(act==='copy'){ try{ await navigator.clipboard.writeText(x.text+(x.author?' — '+x.author:'')); }catch{ throw Error('O navegador não deixou copiar.'); } return toast('Frase copiada'); }
+    if(act==='fav') return await phrPut([{...x,favorite:!x.favorite}]);
+    const owner = user?.uid; await phrDel(x.id);
+    toast('Frase excluída',async()=>{
+      if(user?.uid!==owner) return toast('Entre na mesma conta para recuperar esta frase.');
+      try{ await phrPut([x]); toast('Frase recuperada'); }catch(err){ toast(err.message); }
+    });
+  }catch(err){ toast(err.message); }
+});
+document.querySelectorAll('[data-phrexp]').forEach(b=>b.onclick = () => {
+  const l = phrShown(), k = b.dataset.phrexp, hash = x => tagList(x.tags).map(t=>'#'+t).join(' ');
+  // Um texto que começa com = + - @ viraria fórmula na planilha; o apóstrofo evita isso.
+  const cell = s => `"${String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`;
+  const [type,body] = k==='json' ? ['application/json',JSON.stringify(l,null,2)]
+    : k==='csv' ? ['text/csv','\uFEFF'+[['Frase','Tradução','Autor','Tags','Favorita'],...l.map(x=>[x.text,x.translation,x.author,hash(x),x.favorite?'Sim':'Não'])].map(r=>r.map(cell).join(';')).join('\r\n')]
+    : ['text/plain',l.map(x=>[x.text+(x.author?' — '+x.author:''),x.translation,hash(x)].filter(Boolean).join('\n')).join('\n\n')];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));
+  a.download = `frases-${today()}.${k}`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('phrImport').onclick = () => $('phrFile').click();
+$('phrFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  let add; try{ add = phrClean(JSON.parse(await f.text())); }catch{ add = []; }
+  if(!add.length) return toast('Este arquivo não é um backup de frases.');
+  const key = x => plain(x.text+'|'+x.author), seen = new Set(phrGet().flatMap(x=>[x.id,key(x)]));
+  const fresh = add.filter(x=>{ if(seen.has(x.id)||seen.has(key(x))) return false; seen.add(x.id); seen.add(key(x)); return true; });
+  try{ if(fresh.length) await phrPut(fresh); toast(fresh.length?count(fresh.length,'frase importada','frases importadas'):'Todas essas frases já estavam aqui'); }catch(err){ toast(err.message); }
+};
+
+function route(){
+  if(location.hash==='#admin' && !isAdmin()){ history.replaceState(null,'','#aulas'); if(!user && !STATIC) openLogin('Entre com uma conta de administrador.'); }
+  const adm = location.hash==='#admin', log = location.hash==='#registro', phr = location.hash==='#frases', other = adm||log||phr;
+  $('adminView').hidden = !adm; $('logView').hidden = !log; $('phrView').hidden = !phr;
+  document.querySelector('.content').hidden = document.querySelector('.side').hidden = other;
+  $('navAdmin').classList.toggle('active',adm); $('navRegistro').classList.toggle('active',log); $('navFrases').classList.toggle('active',phr); $('navAulas').classList.toggle('active',!other);
+  if(other) $('media').querySelector('video')?.pause();
+  if(adm) renderAdmin();
+  if(log) renderLog();
+  if(phr) renderPhr();
+  if(innerWidth<=760) collapse(true);
+}
+addEventListener('hashchange',route);
+matchMedia('(max-width:760px)').onchange = e => collapse(e.matches);
+addEventListener('storage',e=>{ if(e.key===LOG) renderLog(); if(e.key===PHR) renderPhr(); });
+addEventListener('storage',e=>{ if(LOCAL && !STATIC && e.key==='curso.dados' && !$('dlg').open){ data = loadData(); render(); renderAdmin(); } });
+if(STATIC){
+  if(cloudOn) startCloud(); else document.querySelectorAll('[data-account],#navLogin').forEach(e=>e.hidden=true);
+  fetch('curso.json',{cache:'no-cache'}).then(r=>r.ok?r.json():INITIAL).then(d=>data=normalize(d||INITIAL)).catch(()=>toast('Não foi possível carregar as aulas. Recarregue a página.')).finally(()=>{ render(); route(); });
+}
+else if(LOCAL){ render(); route(); }
+else{
+  $('shell').style.visibility = 'hidden';
+  api('GET','state').then(s=>{ useState(s); if(needsSetup) openSetup(); }).catch(e=>{ render(); route(); toast(e.message); }).finally(()=>$('shell').style.visibility='');
+}
+</script>
+</body>
+</html>
